@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag Lodhi | Founder's Office, GTM Teardowns &amp; AI Workflow Builder</title>
+<meta name="description" content="Chirag Lodhi. Founder's Office, GTM teardowns and AI workflow builder. Based in Indore, ready to relocate to Bengaluru.">
+<meta property="og:title" content="Chirag Lodhi | GTM Teardowns &amp; AI Workflow Builds">
+<meta property="og:description" content="Independent GTM and pricing teardowns for early-stage AI startups and live n8n/Supabase automation prototypes.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --border: #E5E7EB;
+    --ink: #111827;
+    --muted: #4B5563;
+    --accent: #0F172A;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+  }
+  a { color: var(--ink); }
+
+  header { padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .role {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .subline {
+    margin: 0 0 20px;
+    max-width: 680px;
+    color: var(--muted);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+  .links a {
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: color .15s, border-color .15s;
+  }
+  .links a:hover, .links a:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+  section { padding-top: 48px; }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    font-weight: 650;
+  }
+  .note {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 720px;
+  }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .pill {
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.4;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    margin-bottom: 14px;
+  }
+  h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .block { margin: 0 0 14px; }
+  .block + .block { padding-top: 14px; border-top: 1px solid var(--border); }
+  .label {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .block p { margin: 0; font-size: 14.5px; color: var(--ink); }
+  .scope {
+    margin: auto 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .grid-3 .card .block:last-of-type { margin-bottom: 18px; }
+
+  .repo {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .repo:hover, .repo:focus-visible { color: var(--accent); text-decoration: underline; }
+  .grid-2 .card .block:last-of-type { margin-bottom: 18px; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); text-decoration: underline; }
+
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .wrap { padding: 40px 18px 32px; }
+    h1 { font-size: 30px; }
+    section { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Chirag Lodhi</h1>
+    <p class="role">Founder's Office, GTM Teardowns &amp; AI Workflow Builder</p>
+    <p class="subline">21, Indore (ready to relocate to Bengaluru immediately). I audit early-stage AI startup funnels and build webhook-driven agent workflows.</p>
+    <ul class="links">
+      <li><a href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/chiraglodhi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+  </header>
+
+  <section id="teardowns">
+    <h2>Independent GTM &amp; Pricing Teardowns</h2>
+    <p class="note">Independent, unsolicited teardowns anonymized out of respect for each team. Unredacted PDFs shared privately on request.</p>
+    <div class="grid grid-3">
+
+      <article class="card">
+        <span class="pill">Voice AI Evaluation | GTM Audit</span>
+        <h3>Closing the Founder-Calendar Gate in Voice AI Sales</h3>
+        <div class="block">
+          <span class="label">Leaks caught</span>
+          <p>Pricing, docs, and security pages return 404. Compliance is listed as "working toward," and every CTA routes straight to the founder's calendar.</p>
+        </div>
+        <div class="block">
+          <span class="label">Fixes proposed</span>
+          <p>Publish a security brief, a starting price with a sample report, and an integrations quickstart.</p>
+        </div>
+        <p class="scope">2-Page Teardown &middot; Live Site + 5-Peer Benchmark &middot; PDF on request</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">AI Agent Tooling | Self-Serve Audit</span>
+        <h3>Removing Pricing and Migration Friction in Self-Serve</h3>
+        <div class="block">
+          <span class="label">Leaks caught</span>
+          <p>A paid tier is "coming soon," another plan stacks 16 meters with no calculator, and managed auth connections do not migrate.</p>
+        </div>
+        <div class="block">
+          <span class="label">Fixes proposed</span>
+          <p>Add a bill estimator, a migration runbook, and a controls comparison table.</p>
+        </div>
+        <p class="scope">2-Page Teardown &middot; Live Site + 4-Peer Benchmark &middot; PDF on request</p>
+      </article>
+
+      <article class="card">
+        <span class="pill">AI Observability | Pricing Audit</span>
+        <h3>Bridging the Free-to-Paid Cliff in Self-Serve Pricing</h3>
+        <div class="block">
+          <span class="label">Leaks caught</span>
+          <p>Nothing sits between the free tier and the first paid plan, and the company's own comparison shows a 7x price jump.</p>
+        </div>
+        <div class="block">
+          <span class="label">Fixes proposed</span>
+          <p>Launch a startup program, test a capped mid tier, and add metered overage.</p>
+        </div>
+        <p class="scope">3-Page Teardown &middot; Live Site + 3-Peer Benchmark &middot; PDF on request</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="prototypes">
+    <h2>Live AI Automation Prototypes</h2>
+    <div class="grid grid-2" style="margin-top:24px;">
+
+      <article class="card">
+        <span class="pill">AI Automation | Live Prototype</span>
+        <h3>WhatsApp Lead Follow-Up and Qualification for Real Estate</h3>
+        <div class="block">
+          <span class="label">What it does</span>
+          <p>Greets real-estate leads on WhatsApp in Hindi or English, qualifies them, and alerts Slack when one is ready to buy.</p>
+        </div>
+        <div class="block">
+          <span class="label">Stack &amp; guardrails</span>
+          <p>n8n, Supabase, OpenAI, and Slack on the Twilio WhatsApp Sandbox. Hardened prototype, not production. Code validates model output and decides hot leads, with webhook signature checks and duplicate filtering.</p>
+        </div>
+        <a class="repo" href="https://github.com/chiraglodhi/whatsapp-lead-followup-n8n" target="_blank" rel="noopener noreferrer">View GitHub Repo -&gt;</a>
+      </article>
+
+      <article class="card">
+        <span class="pill">AI Automation | Live Prototype</span>
+        <h3>Post-Call Voice AI to WhatsApp Reply Loop</h3>
+        <div class="block">
+          <span class="label">What it does</span>
+          <p>Classifies a customer's WhatsApp reply to a post-call follow-up and sends a fixed-template answer. Alerts a person on Slack when needed.</p>
+        </div>
+        <div class="block">
+          <span class="label">Stack &amp; guardrails</span>
+          <p>n8n, Supabase, OpenAI, and Slack on the Twilio WhatsApp Sandbox. Hardened prototype, not production. Model output is validated in code, customers receive only fixed templates, and opt-outs fail closed.</p>
+        </div>
+        <a class="repo" href="https://github.com/chiraglodhi/bolna-whatsapp-reply-loop" target="_blank" rel="noopener noreferrer">View GitHub Repo -&gt;</a>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    Chirag Lodhi | <a href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a> | <a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener noreferrer">linkedin.com/in/chiraglodhi</a>
+  </footer>
+
+</div>
+</body>
+</html>
