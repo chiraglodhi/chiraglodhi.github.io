@@ -3,278 +3,916 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chirag Lodhi | Founder's Office, GTM Teardowns &amp; AI Workflow Builder</title>
-<meta name="description" content="Chirag Lodhi. Founder's Office, GTM teardowns and AI workflow builder. Based in Indore, ready to relocate to Bengaluru.">
-<meta property="og:title" content="Chirag Lodhi | GTM Teardowns &amp; AI Workflow Builds">
+<title>Chirag Lodhi — Founder's Office, GTM Teardowns & AI Workflow Builder</title>
+<meta name="description" content="Chirag Lodhi. Independent GTM and pricing teardowns for early-stage AI startups, plus live n8n and Supabase AI workflow prototypes. Based in Indore, ready to relocate to Bengaluru.">
+<meta property="og:title" content="Chirag Lodhi | GTM Teardowns & AI Workflow Builds">
 <meta property="og:description" content="Independent GTM and pricing teardowns for early-stage AI startups and live n8n/Supabase automation prototypes.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FAFAFA;
-    --card: #FFFFFF;
-    --border: #E5E7EB;
-    --ink: #111827;
-    --muted: #4B5563;
-    --accent: #0F172A;
-    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --surface: #FFFFFF;
+    --ink: #111111;
+    --ink-soft: #1F2937;
+    --muted: #525252;
+    --muted-2: #737373;
+    --hairline: #E5E7EB;
+    --hairline-strong: #D4D4D8;
+    --accent: #059669;
+    --accent-soft: #ECFDF5;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
     font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
-  .wrap {
-    max-width: 960px;
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    min-height: 100vh;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 64px 24px 40px;
-  }
-  a { color: var(--ink); }
-
-  header { padding-bottom: 48px; border-bottom: 1px solid var(--border); }
-  h1 {
-    margin: 0 0 8px;
-    font-size: 36px;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-  }
-  .role {
-    margin: 0 0 12px;
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .subline {
-    margin: 0 0 20px;
-    max-width: 680px;
-    color: var(--muted);
-  }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
-  .links a {
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1px;
-    transition: color .15s, border-color .15s;
-  }
-  .links a:hover, .links a:focus-visible { color: var(--accent); border-color: var(--accent); }
-
-  section { padding-top: 48px; }
-  h2 {
-    margin: 0 0 8px;
-    font-size: 22px;
-    letter-spacing: -0.01em;
-    font-weight: 650;
-  }
-  .note {
-    margin: 0 0 24px;
-    color: var(--muted);
-    font-size: 15px;
-    max-width: 720px;
   }
 
-  .grid { display: grid; gap: 16px; }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .grid-2 { grid-template-columns: repeat(2, 1fr); }
-
-  .card {
+  /* ---------- Left (sticky identity) ---------- */
+  .left {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    padding: 72px 56px 48px;
     display: flex;
     flex-direction: column;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-    transition: border-color .15s;
+    justify-content: space-between;
+    border-right: 1px solid var(--hairline);
   }
-  .card:hover { border-color: var(--accent); }
-  .pill {
-    align-self: flex-start;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    line-height: 1.4;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #FFFFFF;
-    margin-bottom: 14px;
-  }
-  h3 {
-    margin: 0 0 16px;
-    font-size: 17px;
-    line-height: 1.35;
-    font-weight: 650;
+  .identity h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(42px, 4.4vw, 60px);
+    line-height: 1.02;
     letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    color: var(--ink);
   }
-  .block { margin: 0 0 14px; }
-  .block + .block { padding-top: 14px; border-top: 1px solid var(--border); }
-  .label {
-    display: block;
-    margin-bottom: 4px;
+  .identity .pitch {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(19px, 1.6vw, 22px);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin: 0 0 24px;
+    max-width: 34ch;
+  }
+  .identity .meta {
     font-family: var(--mono);
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
     color: var(--muted);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  .block p { margin: 0; font-size: 14.5px; color: var(--ink); }
-  .scope {
-    margin: auto 0 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
+  .meta .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  nav.sections {
+    margin: 48px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  nav.sections a {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: center;
+    padding: 10px 0;
     font-family: var(--mono);
     font-size: 11.5px;
-    line-height: 1.5;
-    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-2);
+    transition: color .18s ease;
+    position: relative;
   }
-  .grid-3 .card .block:last-of-type { margin-bottom: 18px; }
+  nav.sections a::before {
+    content: attr(data-num);
+    color: var(--muted-2);
+    font-size: 11px;
+    transition: color .18s ease;
+  }
+  nav.sections a .label {
+    position: relative;
+    padding-left: 0;
+  }
+  nav.sections a:hover { color: var(--ink); }
+  nav.sections a:hover::before { color: var(--ink); }
+  nav.sections a.active { color: var(--ink); }
+  nav.sections a.active::before { color: var(--accent); }
+  nav.sections a.active .label::after {
+    content: "";
+    position: absolute;
+    left: -14px; top: 50%;
+    width: 8px; height: 1px;
+    background: var(--accent);
+  }
 
-  .repo {
-    display: inline-block;
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: 14.5px;
-    font-weight: 600;
+  .left-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0; padding: 0;
+    list-style: none;
+  }
+  .links a {
+    font-size: 14px;
+    font-weight: 500;
     color: var(--ink);
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
     transition: color .15s;
   }
-  .repo:hover, .repo:focus-visible { color: var(--accent); text-decoration: underline; }
-  .grid-2 .card .block:last-of-type { margin-bottom: 18px; }
+  .links a:hover { color: var(--accent); }
+  .links a .arrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    transition: transform .2s ease, color .15s;
+  }
+  .links a:hover .arrow { transform: translateX(2px); color: var(--accent); }
+  .colophon {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-2);
+    margin-top: 8px;
+  }
 
-  footer {
-    margin-top: 64px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
+  /* ---------- Right (scrolling proof) ---------- */
+  .right {
+    padding: 72px 72px 96px;
+  }
+
+  section {
+    scroll-margin-top: 48px;
+  }
+  section + section {
+    margin-top: 128px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 44px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 2.8vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-head .count {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     color: var(--muted);
   }
-  footer a { color: var(--muted); text-decoration: none; }
-  footer a:hover { color: var(--ink); text-decoration: underline; }
 
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* ---------- Row (one piece of proof) ---------- */
+  .row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--hairline);
+    transition: opacity .25s ease;
+  }
+  .row:first-of-type { border-top: none; padding-top: 8px; }
+  .rows-wrap:hover .row { opacity: 0.48; }
+  .rows-wrap .row:hover { opacity: 1; }
 
-  @media (max-width: 860px) {
-    .grid-3 { grid-template-columns: 1fr; }
+  .row-index {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding-top: 4px;
   }
-  @media (max-width: 720px) {
-    .grid-2 { grid-template-columns: 1fr; }
-    .wrap { padding: 40px 18px 32px; }
-    h1 { font-size: 30px; }
-    section { padding-top: 40px; }
+  .row-index .k { color: var(--ink); display: block; margin-bottom: 4px; font-weight: 500; }
+
+  .row-body h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.1vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    margin: 0 0 20px;
+    color: var(--ink);
   }
+
+  .blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 32px;
+    margin: 0 0 24px;
+  }
+  .block .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .block p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+
+  .diagram-frame {
+    margin: 20px 0 24px;
+    padding: 24px 20px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+  }
+  .diagram-frame svg { display: block; width: 100%; height: auto; }
+  .diagram-caption {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-top: 12px;
+    text-align: left;
+  }
+
+  .row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .scope {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .cta {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline-strong);
+    padding-bottom: 1px;
+    transition: color .15s, border-color .15s;
+  }
+  .cta:hover { color: var(--accent); border-color: var(--accent); }
+  .cta .arrow { font-family: var(--mono); font-size: 11px; margin-left: 4px; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 3px 8px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+  }
+  .tag.warn { color: var(--warn); border-color: #F5D69A; background: var(--warn-soft); }
+
+  /* ---------- Contact ---------- */
+  .contact-body {
+    max-width: 58ch;
+  }
+  .contact-body p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin: 0 0 32px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+  }
+  .contact-item .label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .contact-item a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline-strong);
+    padding-bottom: 1px;
+    transition: color .15s, border-color .15s;
+  }
+  .contact-item a:hover { color: var(--accent); border-color: var(--accent); }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; max-width: 100%; }
+    .left {
+      position: static;
+      height: auto;
+      padding: 40px 22px 32px;
+      border-right: none;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .identity h1 { font-size: 40px; }
+    nav.sections { margin-top: 32px; }
+    .left-footer { margin-top: 32px; }
+    .right { padding: 48px 22px 64px; }
+    section + section { margin-top: 80px; }
+    .row { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+    .row-index { padding-top: 0; }
+    .blocks { grid-template-columns: 1fr; gap: 16px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .diagram-frame { padding: 16px 12px; }
+    footer { flex-direction: column; gap: 6px; }
+  }
+  @media (max-width: 420px) {
+    .identity h1 { font-size: 34px; }
+    .identity .pitch { font-size: 17px; }
+    .right { padding: 40px 18px 56px; }
+    .section-head h2 { font-size: 26px; }
+    .row-body h3 { font-size: 20px; }
+    .diagram-frame { padding: 14px 10px; }
+  }
+
+  /* ---------- SVG shared ---------- */
+  .svg-node-fill { fill: var(--surface); }
+  .svg-node-stroke { stroke: var(--hairline-strong); }
+  .svg-ink { fill: var(--ink); }
+  .svg-muted { fill: var(--muted); }
+  .svg-accent { fill: var(--accent); }
+  .svg-warn { fill: var(--warn); }
+  .svg-warn-fill { fill: var(--warn-soft); }
+  .svg-accent-fill { fill: var(--accent-soft); }
+  .svg-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .svg-body { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <h1>Chirag Lodhi</h1>
-    <p class="role">Founder's Office, GTM Teardowns &amp; AI Workflow Builder</p>
-    <p class="subline">21, Indore (ready to relocate to Bengaluru immediately). I audit early-stage AI startup funnels and build webhook-driven agent workflows.</p>
-    <ul class="links">
-      <li><a href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      <li><a href="https://github.com/chiraglodhi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-    </ul>
-  </header>
+<div class="layout">
 
-  <section id="teardowns">
-    <h2>Independent GTM &amp; Pricing Teardowns</h2>
-    <p class="note">Independent, unsolicited teardowns anonymized out of respect for each team. Unredacted PDFs shared privately on request.</p>
-    <div class="grid grid-3">
+  <!-- ============ LEFT: STICKY IDENTITY ============ -->
+  <aside class="left">
+    <div class="identity">
+      <h1>Chirag Lodhi</h1>
+      <p class="pitch">I audit early-stage AI startup funnels and build webhook-driven agent workflows.</p>
+      <p class="meta"><span class="dot"></span> Indore &nbsp;/&nbsp; Bengaluru-ready</p>
 
-      <article class="card">
-        <span class="pill">Voice AI Evaluation | GTM Audit</span>
-        <h3>Closing the Founder-Calendar Gate in Voice AI Sales</h3>
-        <div class="block">
-          <span class="label">Leaks caught</span>
-          <p>Pricing, docs, and security pages return 404. Compliance is listed as "working toward," and every CTA routes straight to the founder's calendar.</p>
-        </div>
-        <div class="block">
-          <span class="label">Fixes proposed</span>
-          <p>Publish a security brief, a starting price with a sample report, and an integrations quickstart.</p>
-        </div>
-        <p class="scope">2-Page Teardown &middot; Live Site + 5-Peer Benchmark &middot; PDF on request</p>
-      </article>
-
-      <article class="card">
-        <span class="pill">AI Agent Tooling | Self-Serve Audit</span>
-        <h3>Removing Pricing and Migration Friction in Self-Serve</h3>
-        <div class="block">
-          <span class="label">Leaks caught</span>
-          <p>A paid tier is "coming soon," another plan stacks 16 meters with no calculator, and managed auth connections do not migrate.</p>
-        </div>
-        <div class="block">
-          <span class="label">Fixes proposed</span>
-          <p>Add a bill estimator, a migration runbook, and a controls comparison table.</p>
-        </div>
-        <p class="scope">2-Page Teardown &middot; Live Site + 4-Peer Benchmark &middot; PDF on request</p>
-      </article>
-
-      <article class="card">
-        <span class="pill">AI Observability | Pricing Audit</span>
-        <h3>Bridging the Free-to-Paid Cliff in Self-Serve Pricing</h3>
-        <div class="block">
-          <span class="label">Leaks caught</span>
-          <p>Nothing sits between the free tier and the first paid plan, and the company's own comparison shows a 7x price jump.</p>
-        </div>
-        <div class="block">
-          <span class="label">Fixes proposed</span>
-          <p>Launch a startup program, test a capped mid tier, and add metered overage.</p>
-        </div>
-        <p class="scope">3-Page Teardown &middot; Live Site + 3-Peer Benchmark &middot; PDF on request</p>
-      </article>
-
+      <nav class="sections" aria-label="Sections">
+        <a href="#teardowns" data-num="01" class="nav-link"><span class="label">Teardowns</span></a>
+        <a href="#prototypes" data-num="02" class="nav-link"><span class="label">Prototypes</span></a>
+        <a href="#contact" data-num="03" class="nav-link"><span class="label">Contact</span></a>
+      </nav>
     </div>
-  </section>
 
-  <section id="prototypes">
-    <h2>Live AI Automation Prototypes</h2>
-    <div class="grid grid-2" style="margin-top:24px;">
-
-      <article class="card">
-        <span class="pill">AI Automation | Live Prototype</span>
-        <h3>WhatsApp Lead Follow-Up and Qualification for Real Estate</h3>
-        <div class="block">
-          <span class="label">What it does</span>
-          <p>Greets real-estate leads on WhatsApp in Hindi or English, qualifies them, and alerts Slack when one is ready to buy.</p>
-        </div>
-        <div class="block">
-          <span class="label">Stack &amp; guardrails</span>
-          <p>n8n, Supabase, OpenAI, and Slack on the Twilio WhatsApp Sandbox. Hardened prototype, not production. Code validates model output and decides hot leads, with webhook signature checks and duplicate filtering.</p>
-        </div>
-        <a class="repo" href="https://github.com/chiraglodhi/whatsapp-lead-followup-n8n" target="_blank" rel="noopener noreferrer">View GitHub Repo -&gt;</a>
-      </article>
-
-      <article class="card">
-        <span class="pill">AI Automation | Live Prototype</span>
-        <h3>Post-Call Voice AI to WhatsApp Reply Loop</h3>
-        <div class="block">
-          <span class="label">What it does</span>
-          <p>Classifies a customer's WhatsApp reply to a post-call follow-up and sends a fixed-template answer. Alerts a person on Slack when needed.</p>
-        </div>
-        <div class="block">
-          <span class="label">Stack &amp; guardrails</span>
-          <p>n8n, Supabase, OpenAI, and Slack on the Twilio WhatsApp Sandbox. Hardened prototype, not production. Model output is validated in code, customers receive only fixed templates, and opt-outs fail closed.</p>
-        </div>
-        <a class="repo" href="https://github.com/chiraglodhi/bolna-whatsapp-reply-loop" target="_blank" rel="noopener noreferrer">View GitHub Repo -&gt;</a>
-      </article>
-
+    <div class="left-footer">
+      <ul class="links">
+        <li><a href="mailto:chiraglodhi13@gmail.com">Email <span class="arrow">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow">↗</span></a></li>
+        <li><a href="https://github.com/chiraglodhi" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow">↗</span></a></li>
+      </ul>
+      <p class="colophon">v2 &middot; Dec 2026</p>
     </div>
-  </section>
+  </aside>
 
-  <footer>
-    Chirag Lodhi | <a href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a> | <a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener noreferrer">linkedin.com/in/chiraglodhi</a>
-  </footer>
+  <!-- ============ RIGHT: SCROLLING PROOF ============ -->
+  <main class="right">
 
+    <!-- ============ TEARDOWNS ============ -->
+    <section id="teardowns">
+      <div class="section-head">
+        <h2>Independent GTM &amp; Pricing Teardowns</h2>
+        <span class="count">03 pieces</span>
+      </div>
+
+      <div class="rows-wrap">
+
+        <!-- Teardown 01 -->
+        <article class="row">
+          <div class="row-index">
+            <span class="k">T / 01</span>
+            <span>Voice AI</span>
+          </div>
+          <div class="row-body">
+            <h3>Closing the founder-calendar gate in Voice AI sales</h3>
+
+            <div class="diagram-frame" aria-hidden="true">
+              <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img">
+                <!-- row 1 -->
+                <g>
+                  <rect x="0" y="12" width="400" height="48" rx="4" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="14" y="34" class="svg-label svg-muted">STAGE 01 / TRUST</text>
+                  <text x="14" y="52" class="svg-body svg-ink">Pricing, Docs, Security pages</text>
+                  <rect x="420" y="20" width="130" height="32" rx="16" class="svg-warn-fill" stroke="#F5D69A" stroke-width="1"/>
+                  <text x="485" y="40" text-anchor="middle" class="svg-label svg-warn">404 / MISSING</text>
+                </g>
+                <!-- connector -->
+                <path d="M 200 60 L 200 76" stroke="#D4D4D8" stroke-width="1" fill="none"/>
+                <!-- row 2 -->
+                <g>
+                  <rect x="0" y="80" width="400" height="48" rx="4" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="14" y="102" class="svg-label svg-muted">STAGE 02 / COMPLIANCE</text>
+                  <text x="14" y="120" class="svg-body svg-ink">SOC 2, HIPAA, PII posture</text>
+                  <rect x="420" y="88" width="130" height="32" rx="16" class="svg-warn-fill" stroke="#F5D69A" stroke-width="1"/>
+                  <text x="485" y="108" text-anchor="middle" class="svg-label svg-warn">WORKING TOWARD</text>
+                </g>
+                <!-- connector -->
+                <path d="M 200 128 L 200 144" stroke="#D4D4D8" stroke-width="1" fill="none"/>
+                <!-- row 3 -->
+                <g>
+                  <rect x="0" y="148" width="400" height="48" rx="4" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="14" y="170" class="svg-label svg-muted">STAGE 03 / CTA</text>
+                  <text x="14" y="188" class="svg-body svg-ink">Every CTA on site</text>
+                  <rect x="420" y="156" width="130" height="32" rx="16" fill="#F3F4F6" stroke="#D4D4D8" stroke-width="1"/>
+                  <text x="485" y="176" text-anchor="middle" class="svg-label svg-ink">FOUNDER CAL</text>
+                </g>
+              </svg>
+              <p class="diagram-caption">Broken trust funnel, every stage leaks before pricing conversation</p>
+            </div>
+
+            <div class="blocks">
+              <div class="block">
+                <p class="label">Leaks caught</p>
+                <p>Pricing, docs, and security pages return 404. Compliance is listed as "working toward," and every CTA routes straight to the founder's calendar.</p>
+              </div>
+              <div class="block">
+                <p class="label">Fixes proposed</p>
+                <p>Publish a security brief, a starting price with a sample report, and an integrations quickstart.</p>
+              </div>
+            </div>
+
+            <div class="row-meta">
+              <span class="scope">2-page teardown &middot; Live site + 5-peer benchmark</span>
+              <a class="cta" href="mailto:chiraglodhi13@gmail.com?subject=Teardown%2001%20%E2%80%94%20PDF%20request">Request PDF <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Teardown 02 -->
+        <article class="row">
+          <div class="row-index">
+            <span class="k">T / 02</span>
+            <span>AI Agent Tooling</span>
+          </div>
+          <div class="row-body">
+            <h3>Removing pricing and migration friction in self-serve</h3>
+
+            <div class="diagram-frame" aria-hidden="true">
+              <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img">
+                <!-- Left: 16 stacked meters (4x4) -->
+                <g>
+                  <text x="0" y="14" class="svg-label svg-muted">PLAN B / 16 METERS, NO CALCULATOR</text>
+                  <g>
+                    <!-- 4 columns x 4 rows = 16 small meter bars -->
+                    <!-- col 1 -->
+                    <rect x="0"  y="32" width="80" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="0"  y="52" width="60" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="0"  y="72" width="72" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="0"  y="92" width="50" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <!-- col 2 -->
+                    <rect x="88" y="32" width="72" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="88" y="52" width="80" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="88" y="72" width="54" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="88" y="92" width="68" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <!-- col 3 -->
+                    <rect x="176" y="32" width="56" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="176" y="52" width="76" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="176" y="72" width="64" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="176" y="92" width="80" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <!-- col 4 -->
+                    <rect x="264" y="32" width="68" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="264" y="52" width="54" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="264" y="72" width="78" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                    <rect x="264" y="92" width="60" height="14" rx="2" fill="#F3F4F6" stroke="#E5E7EB"/>
+                  </g>
+                  <!-- no calculator overlay -->
+                  <g transform="translate(0,124)">
+                    <rect x="0" y="0" width="342" height="30" rx="4" fill="#FEF3C7" stroke="#F5D69A"/>
+                    <text x="12" y="20" class="svg-label svg-warn">NO CALCULATOR &middot; NO SAMPLE BILL</text>
+                  </g>
+                </g>
+                <!-- Right: locked managed auth -->
+                <g transform="translate(400,32)">
+                  <text x="0" y="-18" class="svg-label svg-muted">UPGRADE PATH</text>
+                  <rect x="0" y="0" width="150" height="122" rx="4" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <!-- padlock -->
+                  <g transform="translate(60,24)">
+                    <rect x="0" y="10" width="30" height="24" rx="3" fill="#B45309"/>
+                    <path d="M 6 10 L 6 6 A 9 9 0 0 1 24 6 L 24 10" fill="none" stroke="#B45309" stroke-width="2.5"/>
+                    <circle cx="15" cy="21" r="2.5" fill="#FEF3C7"/>
+                  </g>
+                  <text x="75" y="80" text-anchor="middle" class="svg-body svg-ink">Managed auth</text>
+                  <text x="75" y="98" text-anchor="middle" class="svg-label svg-warn">DOES NOT MIGRATE</text>
+                </g>
+              </svg>
+              <p class="diagram-caption">Self-serve math is unreadable, upgrade path is locked by non-portable auth</p>
+            </div>
+
+            <div class="blocks">
+              <div class="block">
+                <p class="label">Leaks caught</p>
+                <p>A paid tier is "coming soon," another plan stacks 16 meters with no calculator, and managed auth connections do not migrate.</p>
+              </div>
+              <div class="block">
+                <p class="label">Fixes proposed</p>
+                <p>Add a bill estimator, a migration runbook, and a controls comparison table.</p>
+              </div>
+            </div>
+
+            <div class="row-meta">
+              <span class="scope">2-page teardown &middot; Live site + 4-peer benchmark</span>
+              <a class="cta" href="mailto:chiraglodhi13@gmail.com?subject=Teardown%2002%20%E2%80%94%20PDF%20request">Request PDF <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Teardown 03 -->
+        <article class="row">
+          <div class="row-index">
+            <span class="k">T / 03</span>
+            <span>AI Observability</span>
+          </div>
+          <div class="row-body">
+            <h3>Bridging the free-to-paid cliff in self-serve pricing</h3>
+
+            <div class="diagram-frame" aria-hidden="true">
+              <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img">
+                <!-- axis baseline -->
+                <line x1="0" y1="190" x2="560" y2="190" stroke="#E5E7EB" stroke-width="1"/>
+                <!-- Free bar (short) -->
+                <g>
+                  <rect x="40" y="150" width="90" height="40" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+                  <text x="85" y="140" text-anchor="middle" class="svg-label svg-ink">FREE</text>
+                  <text x="85" y="208" text-anchor="middle" class="svg-label svg-muted">1x</text>
+                </g>
+                <!-- Empty gap region -->
+                <g>
+                  <rect x="170" y="40" width="220" height="150" fill="url(#gapPattern)" opacity="0.6"/>
+                  <defs>
+                    <pattern id="gapPattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="8" stroke="#E5E7EB" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <text x="280" y="108" text-anchor="middle" class="svg-label svg-warn">NO MID TIER</text>
+                  <text x="280" y="126" text-anchor="middle" class="svg-label svg-muted">NO STARTUP PROGRAM</text>
+                  <!-- dashed vertical boundaries -->
+                  <line x1="170" y1="40" x2="170" y2="190" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 3"/>
+                  <line x1="390" y1="40" x2="390" y2="190" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 3"/>
+                </g>
+                <!-- Paid bar (tall, 7x) -->
+                <g>
+                  <rect x="430" y="50" width="90" height="140" rx="2" fill="#111111"/>
+                  <text x="475" y="40" text-anchor="middle" class="svg-label svg-ink">PAID</text>
+                  <text x="475" y="208" text-anchor="middle" class="svg-label svg-muted">7x JUMP</text>
+                </g>
+              </svg>
+              <p class="diagram-caption">Company's own comparison shows nothing between free and first paid plan</p>
+            </div>
+
+            <div class="blocks">
+              <div class="block">
+                <p class="label">Leaks caught</p>
+                <p>Nothing sits between the free tier and the first paid plan, and the company's own comparison shows a 7x price jump.</p>
+              </div>
+              <div class="block">
+                <p class="label">Fixes proposed</p>
+                <p>Launch a startup program, test a capped mid tier, and add metered overage.</p>
+              </div>
+            </div>
+
+            <div class="row-meta">
+              <span class="scope">3-page teardown &middot; Live site + 3-peer benchmark</span>
+              <a class="cta" href="mailto:chiraglodhi13@gmail.com?subject=Teardown%2003%20%E2%80%94%20PDF%20request">Request PDF <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ PROTOTYPES ============ -->
+    <section id="prototypes">
+      <div class="section-head">
+        <h2>Live AI Automation Prototypes</h2>
+        <span class="count">02 builds</span>
+      </div>
+
+      <div class="rows-wrap">
+
+        <!-- Prototype 01 -->
+        <article class="row">
+          <div class="row-index">
+            <span class="k">P / 01</span>
+            <span>WhatsApp Follow-up</span>
+          </div>
+          <div class="row-body">
+            <h3>WhatsApp lead follow-up and qualification for real estate</h3>
+
+            <div class="diagram-frame" aria-hidden="true">
+              <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" role="img">
+                <!-- Guardrail labels (top) -->
+                <text x="98"  y="24" text-anchor="middle" class="svg-label svg-accent">WEBHOOK SIG CHECK</text>
+                <text x="238" y="24" text-anchor="middle" class="svg-label svg-accent">DEDUP</text>
+                <text x="378" y="24" text-anchor="middle" class="svg-label svg-accent">CODE VALIDATOR</text>
+                <text x="518" y="24" text-anchor="middle" class="svg-label svg-accent">HOT-LEAD ROUTING</text>
+
+                <!-- Nodes -->
+                <g>
+                  <!-- WhatsApp -->
+                  <rect x="12"  y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="56"  y="88" text-anchor="middle" class="svg-body svg-ink">WhatsApp</text>
+                  <text x="56"  y="104" text-anchor="middle" class="svg-label svg-muted">TWILIO</text>
+                  <!-- n8n -->
+                  <rect x="152" y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="196" y="88" text-anchor="middle" class="svg-body svg-ink">n8n</text>
+                  <text x="196" y="104" text-anchor="middle" class="svg-label svg-muted">ORCHESTRATOR</text>
+                  <!-- Supabase -->
+                  <rect x="292" y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="336" y="88" text-anchor="middle" class="svg-body svg-ink">Supabase</text>
+                  <text x="336" y="104" text-anchor="middle" class="svg-label svg-muted">STATE</text>
+                  <!-- OpenAI -->
+                  <rect x="432" y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="476" y="88" text-anchor="middle" class="svg-body svg-ink">OpenAI</text>
+                  <text x="476" y="104" text-anchor="middle" class="svg-label svg-muted">QUALIFY</text>
+                  <!-- Slack -->
+                  <rect x="572" y="60" width="56" height="56" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+                  <text x="600" y="88" text-anchor="middle" class="svg-body svg-ink">Slack</text>
+                  <text x="600" y="104" text-anchor="middle" class="svg-label svg-accent">ALERT</text>
+                </g>
+
+                <!-- Arrows -->
+                <g stroke="#111" stroke-width="1" fill="none">
+                  <path d="M 100 88 L 150 88"/>
+                  <path d="M 240 88 L 290 88"/>
+                  <path d="M 380 88 L 430 88"/>
+                  <path d="M 520 88 L 570 88"/>
+                </g>
+                <g fill="#111">
+                  <polygon points="150,88 144,85 144,91"/>
+                  <polygon points="290,88 284,85 284,91"/>
+                  <polygon points="430,88 424,85 424,91"/>
+                  <polygon points="570,88 564,85 564,91"/>
+                </g>
+
+                <!-- Language note (bottom) -->
+                <text x="320" y="152" text-anchor="middle" class="svg-label svg-muted">GREETS LEADS IN HINDI OR ENGLISH &middot; HARDENED PROTOTYPE, NOT PRODUCTION</text>
+              </svg>
+              <p class="diagram-caption">Webhook-driven agent flow with code-level guardrails at every hop</p>
+            </div>
+
+            <div class="blocks">
+              <div class="block">
+                <p class="label">What it does</p>
+                <p>Greets real-estate leads on WhatsApp in Hindi or English, qualifies them, and alerts Slack when one is ready to buy.</p>
+              </div>
+              <div class="block">
+                <p class="label">Stack and guardrails</p>
+                <p>n8n, Supabase, OpenAI, and Slack on the Twilio WhatsApp Sandbox. Hardened prototype, not production. Code validates model output and decides hot leads, with webhook signature checks and duplicate filtering.</p>
+              </div>
+            </div>
+
+            <div class="row-meta">
+              <span class="tag">n8n</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">OpenAI</span>
+              <span class="tag warn">Sandbox</span>
+              <a class="cta" href="https://github.com/chiraglodhi/whatsapp-lead-followup-n8n" target="_blank" rel="noopener noreferrer">View repo <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Prototype 02 -->
+        <article class="row">
+          <div class="row-index">
+            <span class="k">P / 02</span>
+            <span>Post-Call Reply Loop</span>
+          </div>
+          <div class="row-body">
+            <h3>Post-call Voice AI to WhatsApp reply loop</h3>
+
+            <div class="diagram-frame" aria-hidden="true">
+              <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" role="img">
+                <!-- Guardrail labels -->
+                <text x="98"  y="24" text-anchor="middle" class="svg-label svg-accent">WEBHOOK SIG CHECK</text>
+                <text x="238" y="24" text-anchor="middle" class="svg-label svg-accent">DEDUP</text>
+                <text x="378" y="24" text-anchor="middle" class="svg-label svg-accent">CODE VALIDATOR</text>
+                <text x="518" y="24" text-anchor="middle" class="svg-label svg-accent">FIXED TEMPLATES</text>
+
+                <!-- Nodes -->
+                <g>
+                  <rect x="12"  y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="56"  y="88" text-anchor="middle" class="svg-body svg-ink">WhatsApp</text>
+                  <text x="56"  y="104" text-anchor="middle" class="svg-label svg-muted">REPLY IN</text>
+
+                  <rect x="152" y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="196" y="88" text-anchor="middle" class="svg-body svg-ink">n8n</text>
+                  <text x="196" y="104" text-anchor="middle" class="svg-label svg-muted">ROUTER</text>
+
+                  <rect x="292" y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="336" y="88" text-anchor="middle" class="svg-body svg-ink">Supabase</text>
+                  <text x="336" y="104" text-anchor="middle" class="svg-label svg-muted">OPT-OUT STATE</text>
+
+                  <rect x="432" y="60" width="88" height="56" rx="6" class="svg-node-fill svg-node-stroke" stroke-width="1"/>
+                  <text x="476" y="88" text-anchor="middle" class="svg-body svg-ink">OpenAI</text>
+                  <text x="476" y="104" text-anchor="middle" class="svg-label svg-muted">CLASSIFY</text>
+
+                  <rect x="572" y="60" width="56" height="56" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+                  <text x="600" y="88" text-anchor="middle" class="svg-body svg-ink">Slack</text>
+                  <text x="600" y="104" text-anchor="middle" class="svg-label svg-accent">HANDOFF</text>
+                </g>
+
+                <!-- Arrows -->
+                <g stroke="#111" stroke-width="1" fill="none">
+                  <path d="M 100 88 L 150 88"/>
+                  <path d="M 240 88 L 290 88"/>
+                  <path d="M 380 88 L 430 88"/>
+                  <path d="M 520 88 L 570 88"/>
+                </g>
+                <g fill="#111">
+                  <polygon points="150,88 144,85 144,91"/>
+                  <polygon points="290,88 284,85 284,91"/>
+                  <polygon points="430,88 424,85 424,91"/>
+                  <polygon points="570,88 564,85 564,91"/>
+                </g>
+
+                <text x="320" y="152" text-anchor="middle" class="svg-label svg-muted">CUSTOMERS SEE ONLY FIXED TEMPLATES &middot; OPT-OUT FAILS CLOSED</text>
+              </svg>
+              <p class="diagram-caption">Classified reply then templated response, with human handoff when needed</p>
+            </div>
+
+            <div class="blocks">
+              <div class="block">
+                <p class="label">What it does</p>
+                <p>Classifies a customer's WhatsApp reply to a post-call follow-up and sends a fixed-template answer. Alerts a person on Slack when needed.</p>
+              </div>
+              <div class="block">
+                <p class="label">Stack and guardrails</p>
+                <p>n8n, Supabase, OpenAI, and Slack on the Twilio WhatsApp Sandbox. Hardened prototype, not production. Model output is validated in code, customers receive only fixed templates, and opt-outs fail closed.</p>
+              </div>
+            </div>
+
+            <div class="row-meta">
+              <span class="tag">n8n</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">OpenAI</span>
+              <span class="tag warn">Sandbox</span>
+              <a class="cta" href="https://github.com/chiraglodhi/bolna-whatsapp-reply-loop" target="_blank" rel="noopener noreferrer">View repo <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <span class="count">Bengaluru-ready</span>
+      </div>
+
+      <div class="contact-body">
+        <p>Open to Founder's Office, Chief of Staff, and Founding GTM roles at early-stage AI startups. Ready to relocate to Bengaluru immediately.</p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <p class="label">Email</p>
+            <a href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <p class="label">LinkedIn</p>
+            <a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener noreferrer">linkedin.com/in/chiraglodhi</a>
+          </div>
+          <div class="contact-item">
+            <p class="label">GitHub</p>
+            <a href="https://github.com/chiraglodhi" target="_blank" rel="noopener noreferrer">github.com/chiraglodhi</a>
+          </div>
+          <div class="contact-item">
+            <p class="label">Based</p>
+            <a href="#">Indore, relocating to Bengaluru</a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>Chirag Lodhi</span>
+        <span>Dec 2026 &middot; v2</span>
+      </footer>
+    </section>
+
+  </main>
 </div>
+
+<script>
+  // Active section highlighting in left nav
+  (function () {
+    var links = document.querySelectorAll('nav.sections a.nav-link');
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').replace('#', '');
+      map[id] = a;
+    });
+    var sections = document.querySelectorAll('main.right section');
+
+    function setActive(id) {
+      links.forEach(function (a) { a.classList.remove('active'); });
+      if (map[id]) map[id].classList.add('active');
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        // pick the entry closest to the top that is intersecting
+        var visible = entries
+          .filter(function (e) { return e.isIntersecting; })
+          .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+        if (visible.length) setActive(visible[0].target.id);
+      }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+      sections.forEach(function (s) { io.observe(s); });
+    }
+
+    // default
+    setActive('teardowns');
+
+    // smooth scroll
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').replace('#', '');
+        var el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.replaceState(null, '', '#' + id);
+        }
+      });
+    });
+  })();
+</script>
+
 </body>
 </html>
