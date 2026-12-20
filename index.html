@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="Chirag Lodhi — Founder's Office &amp; GTM Generalist">
 <meta name="twitter:description" content="I find where AI startups lose buyers, then write the fix.">
 <meta name="twitter:image" content="https://chiraglodhi.github.io/og.png">
-<script>try{var t=localStorage.getItem('cl-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
+<script>try{var t=localStorage.getItem('cl-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}else{document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
 :root{
   --bg:#F5F2ED;--surface:#FCFAF6;--panel:#EDE6DB;--ink:#1C1612;--muted:#625648;
   --line:rgba(28,22,18,.12);--line2:rgba(28,22,18,.26);--accent:#945A1E;--leak:#B03A22;
-  --glow:rgba(233,168,87,.28);--grain:.06;
+  --glow:rgba(233,168,87,.28);--grain:.06;--teal:#2A7F6F;
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -32,7 +32,7 @@
 [data-theme="dark"]{
   --bg:#120F0D;--surface:#1B1714;--panel:#221D19;--ink:#F3EDE4;--muted:#A69B8D;
   --line:rgba(243,237,228,.10);--line2:rgba(243,237,228,.24);--accent:#C88A4B;--leak:#E4694E;
-  --glow:rgba(200,138,75,.22);--grain:.09;
+  --glow:rgba(200,138,75,.22);--grain:.09;--teal:#2A7F6F;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -59,7 +59,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-
 .brand{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:-.01em}
 nav.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:15px;font-weight:500}
 nav.links a.l{color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
-nav.links a.l:hover{color:var(--ink)}
+nav.links a.l:hover{color:var(--teal)}
 .themebtn{width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);transition:transform .25s ease}
 .themebtn:hover{transform:rotate(-12deg)}
 .themebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -77,6 +77,8 @@ nav.links a.l:hover{color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn.line{border:1px solid var(--line2);font-weight:500}
 .btn:hover{transform:translateY(-2px)}
+.btn.solid:hover{background:var(--teal);color:#fff}
+.btn.line:hover{border-color:var(--teal);color:var(--teal)}
 .strip{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted)}
 .route{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;transform:translateY(12px);box-shadow:0 30px 60px -40px rgba(60,35,10,.35)}
 .route .rows{display:flex;flex-direction:column;gap:10px;margin-top:20px;font-family:var(--mono);font-size:14px}
@@ -92,7 +94,7 @@ nav.links a.l:hover{color:var(--ink)}
 .sechead h2{font-size:clamp(38px,5.4vw,60px);line-height:1.04;max-width:640px;margin-top:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin-top:44px}
 .card{display:flex;flex-direction:column;padding:32px;border-radius:24px;background:var(--surface);border:1px solid var(--line);transition:transform .25s ease}
-.card:hover{transform:translateY(-3px)}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px -8px rgba(42,127,111,.18)}
 .card.alt{background:var(--panel)}
 .num{font-family:var(--serif);font-size:clamp(110px,15vw,160px);line-height:.95;letter-spacing:-.04em;margin:18px 0 0}
 .num .x{color:var(--leak)}
@@ -144,7 +146,7 @@ nav.links a.l:hover{color:var(--ink)}
 
 /* prototypes */
 .proto{display:block;padding:32px;border-radius:24px;background:var(--surface);border:1px solid var(--line);transition:transform .25s ease}
-.proto:hover{transform:translateY(-3px)}
+.proto:hover{transform:translateY(-4px);box-shadow:0 12px 32px -8px rgba(42,127,111,.18)}
 .proto h3{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin-top:12px}
 .proto .stack{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--accent);line-height:1.8}
 .proto .tag{display:inline-block;margin-top:14px;padding:5px 10px;border-radius:999px;border:1px dashed var(--line2);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
@@ -157,6 +159,11 @@ footer.end h2 em{color:var(--accent)}
 footer.end .c{display:flex;flex-direction:column;font-size:16px;font-weight:500}
 footer.end .c a{display:inline-flex;align-items:center;min-height:44px}
 footer.end .c a+a{color:var(--muted)}
+
+/* ticker */
+.ticker{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.ticker span{color:var(--teal)}
+.deadpan{margin-top:28px;font-size:14px;color:var(--muted);font-style:italic}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -205,16 +212,17 @@ footer.end .c a+a{color:var(--muted)}
 <main id="main">
 <section class="hero" id="top">
   <div>
-    <div class="mono eyebrow">Founder's Office &amp; GTM generalist</div>
+    <div class="mono eyebrow" title="yes, I had to Google what GTM meant once too">Founder's Office &amp; GTM generalist</div>
     <h1>I find where AI startups <em>lose buyers</em>, then write the fix.</h1>
     <p class="sub">Three teardowns of public AI companies, plus two working follow-up prototypes.</p>
     <div class="ctas">
       <a class="btn solid" href="#teardowns">Read the teardowns</a>
       <a class="btn line" href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a>
     </div>
-    <div class="strip mono"><span>3 audits</span><span>·</span><span>checked Dec 14–15, 2026</span><span>·</span><span>2 prototypes</span></div>
+    <div class="strip mono"><span>3 audits</span><span>·</span><span>2 prototypes</span><span>·</span><span>0 stock photos of handshakes</span></div>
+    <div class="ticker"><span>currently:</span> in Indore. <span>soon:</span> Bengaluru. <span>eventually:</span> wherever the Series A is.</div>
   </div>
-  <aside class="route" aria-label="Audit 01 route check">
+  <aside class="route" aria-label="Audit 01 route check" title="this is the part where most portfolios would have a testimonial from their mom">
     <div class="mono muted">Route check · Audit 01 · Dec 14, 2026</div>
     <div class="rows">
       <div class="r"><span>/pricing</span><span class="pill">404</span></div>
@@ -291,7 +299,7 @@ footer.end .c a+a{color:var(--muted)}
     <div class="about rv">
       <div class="mono eyebrow">About</div>
       <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">About <em style="color:var(--accent)">me.</em></h2>
-      <p>I'm Chirag, a Founder's Office and GTM generalist based in Indore, ready to relocate to Bengaluru. Around Dec 14–15, 2026 I audited three public AI startups, looking at pricing pages, docs and sign-up flows to see where a buyer gets stuck, and wrote down what I'd change.</p>
+      <p><span title="YouTube University, class of 2024">I'm Chirag, a Founder's Office and GTM generalist</span> based in Indore, ready to relocate to Bengaluru. Around Dec 14–15, 2026 I audited three public AI startups, looking at pricing pages, docs and sign-up flows to see where a buyer gets stuck, and wrote down what I'd change.</p>
       <p>I've also built two hardened sandbox prototypes for WhatsApp follow-up with n8n, Supabase, OpenAI, Slack and the Twilio WhatsApp Sandbox. They are prototypes, not production systems.</p>
       <p>I'm looking for a paid Founder's Office or GTM role at an early-stage AI company.</p>
     </div>
@@ -309,7 +317,7 @@ footer.end .c a+a{color:var(--muted)}
 
 <section class="sec" id="prototypes">
   <div class="rv">
-    <div class="mono eyebrow">Prototypes</div>
+    <div class="mono eyebrow" title="built these instead of sleeping">Prototypes</div>
     <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">Sandbox prototypes, <em style="color:var(--accent)">both open source.</em></h2>
   </div>
   <div class="cards">
@@ -339,6 +347,7 @@ footer.end .c a+a{color:var(--muted)}
     <a href="https://www.linkedin.com/in/chiraglodhi">LinkedIn →</a>
     <a href="https://github.com/chiraglodhi">GitHub →</a>
   </div>
+  <p class="deadpan">This entire site is one HTML file. I have opinions about that.</p>
 </footer>
 </div>
 
