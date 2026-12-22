@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrowhead AI — Founder's Office Work Sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2ED;--ink:#1C1917;--bronze:#945A1E;--line:#E5DFD5;--card:#FFFFFF;--red:#A32D22;--amber:#8A5A00;--espresso:#1A1614;--espresso-border:#2E2824;--espresso-text:#F5F2ED;--green:#3B7A57}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+
+/* ── Status bar ── */
+.status-bar{background:var(--espresso);color:var(--espresso-text);font:11px/1 'JetBrains Mono',monospace;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;padding:8px 24px;gap:12px;flex-wrap:wrap}
+.status-bar .left,.status-bar .right{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.status-bar .right{color:#A8A29E}
+
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 56px}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.01em}
+h2{font-size:30px;margin-bottom:6px}
+a{color:var(--bronze)}
+
+/* ── Header ── */
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line)}
+header>div{flex:1 1 0;min-width:280px}
+.sub{margin-top:6px;color:#57534E;font-size:14px;font-weight:500}
+.stat-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.stat-strip span{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.03em;color:#78716C;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 12px;white-space:nowrap}
+.btn{display:inline-block;font:600 13px 'Plus Jakarta Sans',sans-serif;border:1px solid var(--bronze);border-radius:8px;padding:10px 16px;background:var(--bronze);color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.btn:hover{opacity:.85}
+
+/* ── Section eyebrows ── */
+.eyebrow{font:600 12px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--bronze);margin-bottom:14px}
+
+section{margin-top:52px}
+.note{color:#57534E;margin-bottom:20px;font-size:14px}
+
+/* ── Architecture strip ── */
+.arch-strip{font:11px/1.4 'JetBrains Mono',monospace;color:#78716C;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:16px;white-space:nowrap;overflow-x:auto;letter-spacing:.02em}
+
+/* ── Grid ── */
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+
+/* ── Scenario buttons ── */
+.scenarios{display:flex;flex-direction:column;gap:10px}
+.scenario{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:600 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.scenario:hover:not(:disabled),.scenario[aria-pressed="true"]{border-color:var(--bronze)}
+.scenario:disabled{cursor:wait;opacity:.6}
+.scenario.loading{opacity:1}
+.spinner{display:none;flex:none;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--bronze);border-radius:50%;animation:spin .7s linear infinite}
+.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.caption{font:400 11px/1.4 'JetBrains Mono',monospace;color:#A8A29E;margin-top:10px;letter-spacing:.02em}
+
+/* ── Dark console panel ── */
+.console{background:var(--espresso);border:1px solid var(--espresso-border);border-radius:12px;padding:20px;color:var(--espresso-text)}
+.console .label{color:#A8A29E}
+.console .note{color:#78716C}
+.console pre{background:#241F1C;border-color:var(--espresso-border);color:var(--espresso-text)}
+.console .pills .pill{border-width:1.5px}
+.console .CRITICAL{color:#EF4444;background:rgba(239,68,68,.12);border-color:#EF4444}
+.console .HIGH{color:#F59E0B;background:rgba(245,158,11,.1);border-color:#F59E0B}
+.console .MEDIUM{color:#D97706;background:rgba(217,119,6,.1);border-color:#D97706}
+.console .LOW,.console .plain{color:#A8A29E;background:rgba(168,162,158,.08);border-color:#78716C}
+.console .error{border-color:var(--red);background:rgba(163,45,34,.12);color:#FCA5A5}
+.console .emailhead .label{color:#A8A29E}
+.console .copy{background:transparent;color:var(--bronze);border:1px solid var(--bronze)}
+.console p:not(.label):not(.note){color:var(--espresso-text)}
+
+.label{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#78716C;margin:16px 0 6px}
+.label:first-child{margin-top:0}
+pre{font:12.5px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:600 12px 'JetBrains Mono',monospace;border:1px solid currentColor;border-radius:999px;padding:4px 12px;overflow-wrap:anywhere}
+.CRITICAL{color:var(--red);background:#FBEDEB}
+.HIGH{color:var(--amber);background:#FDF3DC}
+.MEDIUM{color:var(--bronze);background:#F6EEE4}
+.LOW,.plain{color:#57534E;background:var(--bg)}
+.error{border:1px solid var(--red);background:#FBEDEB;border-radius:8px;padding:12px;color:var(--red)}
+.emailhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}
+.emailhead .label{margin:0}
+.copy{background:var(--card);color:var(--bronze);padding:5px 12px;font-size:12px;border-radius:8px;cursor:pointer}
+
+/* ── ABM War Room ── */
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.filter-pill{font:500 12px/1 'Plus Jakarta Sans',sans-serif;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card);color:#57534E;cursor:pointer;transition:all .15s;white-space:nowrap}
+.filter-pill:hover{border-color:var(--bronze);color:var(--bronze)}
+.filter-pill.active{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.tablecard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+th{font:600 11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em;color:#78716C}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+.trai-badge{display:inline-block;font:600 11px/1 'JetBrains Mono',monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 7px;margin-right:4px;white-space:nowrap}
+.dm-link{display:inline-flex;align-items:center;gap:4px;font:500 12px/1 'Plus Jakarta Sans',sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;text-decoration:none;color:var(--bronze);margin:2px 0;white-space:nowrap;transition:border-color .15s}
+.dm-link:hover{border-color:var(--bronze)}
+
+footer{margin-top:52px;padding-top:24px;border-top:1px solid var(--line)}
+footer h2{font-size:24px}
+@media(max-width:980px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:1px solid var(--line);padding:10px 0}
+  tbody tr:last-child{border-bottom:0}
+  td{border:0;padding:5px 16px}
+  td::before{content:attr(data-label);display:block;font:600 10px 'JetBrains Mono',monospace;text-transform:uppercase;color:#78716C}
+  .status-bar{font-size:10px;padding:6px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Status bar -->
+<div class="status-bar">
+  <div class="left"><span class="status-dot"></span> LIVE N8N BACKEND CONNECTED</div>
+  <div class="right">PREPARED FOR ARROWHEAD AI · DEC 2026</div>
+</div>
+
+<div class="wrap">
+<header>
+  <div>
+    <h1>Arrowhead AI — Founder's Office Work Sample</h1>
+    <p class="sub">Built by Chirag Lodhi — Live n8n Telephony &amp; TRAI Triage + 6-Account Trigger ABM</p>
+    <div class="stat-strip">
+      <span>0 LLM Nodes · Deterministic Compliance</span>
+      <span>4 Live Webhook Scenarios</span>
+      <span>6 Non-Client Targets · 12 Decision-Makers</span>
+    </div>
+  </div>
+  <a class="btn" href="https://docs.google.com/spreadsheets/d/1MzHH34UDLKHHlpXiQW08QRXrOxLxIM2T5JlGyfzlQFU/edit" target="_blank" rel="noopener">View Google Sheet ↗</a>
+</header>
+
+<section>
+  <p class="eyebrow">01 / CHARTER 1 — TELEPHONY &amp; TRAI TRIAGE</p>
+  <h2>Live Telephony &amp; TRAI Triage Simulator</h2>
+  <p class="note">Click any scenario below to fire a live simulated call-event webhook to the n8n workflow. Every run logs to the Incident_Log tab in the linked Google Sheet.</p>
+  <pre class="arch-strip">Webhook (POST) → Number_Registry Lookup → Deterministic JS Rules → Incident_Log + NOC Email Draft</pre>
+  <div class="grid">
+    <div>
+      <div class="scenarios" id="scenarios"></div>
+      <p class="caption">Runs in ~2s · Logs to Incident_Log</p>
+      <p class="label">Request payload</p>
+      <pre id="payload">Select a scenario.</pre>
+    </div>
+    <div class="console" id="output">
+      <p class="note" style="margin:0">The workflow's reply appears here.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">02 / CHARTER 2 — TRIGGER-BASED ABM WAR ROOM</p>
+  <h2>6-Account Trigger-Based ABM War Room</h2>
+  <p class="note">6 verified non-client accounts across BFSI and Healthcare (excluded all 19+ public Arrowhead clients).</p>
+  <div class="filter-pills" id="filters"></div>
+  <div class="tablecard">
+    <table>
+      <thead><tr><th>Company</th><th>Vertical</th><th>Buying trigger</th><th>Investor overlap or signal</th><th>TRAI series</th><th>Decision makers</th></tr></thead>
+      <tbody id="accounts"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <h2>v1 Scope &amp; Production Next Steps</h2>
+  <p>Built on simulated call-event webhooks and demo CRM rows. Before production: add HMAC webhook signature verification, connect live Exotel/Ozonetel/CRM APIs, wire Slack alerts, and add calendar-date validation alongside 24-hour HH:MM checks.</p>
+</footer>
+</div>
+
+<script>
+const ENDPOINT = 'https://damon52.app.n8n.cloud/webhook/arrowhead-telephony-triage';
+
+const SCENARIOS = [
+  ['Spam Spike (Exotel 1600)', {event_type:'spam_spike',call_sid:'CA_T1',caller_id:'1600-88101',custom_field:'NBFC_01|COL_30DPD',answer_rate_15m:22}],
+  ['TRAI + RBI Breach (Ozonetel 9 PM)', {event_type:'trai_violation',call_sid:'CA_T2',caller_id:'1600-88102',custom_field:'BANK_02|EMI_REM',detected_keyword:'pre-approved loan offer',call_hour_ist:21}],
+  ['Callback Block: Paid Lead (LD_101)', {event_type:'callback_request',call_sid:'CA_T3',caller_id:'1600-88101',lead_id:'LD_101',requested_callback_time:'2026-12-23 11:00'}],
+  ["Callback Block: Vague Time 'Friday' (LD_102)", {event_type:'callback_request',call_sid:'CA_T4',caller_id:'1600-88101',lead_id:'LD_102',requested_callback_time:'Friday'}]
+];
+
+const li = slug => 'https://www.linkedin.com/in/' + slug + '/';
+const ACCOUNTS = [
+  ['Techfino','NBFC (MSME & Edu Loans)','BFSI','Raised Rs 65 Cr Series A (Jun 2025), expanding to 60 Tier II/III branches','Shared investor: Ritesh Banglani (Stellaris Partner on Arrowhead & Techfino) & Vardhan Dharnidharka','1600','BFSI Service',[['Rajesh Panda','rajesh-panda-72451811'],['Jayaprakash Patra','jayaprakash-patra-47764a']],true],
+  ['Propelld / Edgro','Education Lending Fintech (RBI NBFC)','BFSI','$30M Series D (Jun 2025), Rs 1,200 Cr annual disbursals, 2,000+ institutes','Shared investor: Ritesh Banglani (Stellaris Partner on Arrowhead & Propelld)','1600','BFSI Service',[['Bibhu Prasad Das','bibhu-prasad-das-cfa'],['Brijesh Samantaray','brijeshsamantaray']],true],
+  ['LenDenClub','P2P Lending (RBI NBFC-P2P)','BFSI','Active hiring for Telecallers (55-120 team size) & Head of Collections','High Volume Hiring Signal (3.12 Cr loans disbursed)','1600','BFSI Service',[['Bhavin Patel','bhavinpatel2022'],['Dipesh Karki','deepeshkarkee']],false],
+  ['MediBuddy','Digital Healthcare','Healthcare','Active hiring for Tele-Collections & Support Ops Mgr (JD explicitly mentions Voicebot automation)','Warmest Buying Signal + New Head of Ops (Shalabh Shrivastava, Sep 2026)','1601','Entrackr reports FY25 rev Rs 725 Cr; clears Rs 500 Cr TRAI threshold',[['Satish Kannan','satishkannan16'],['Shalabh Shrivastava','shalabh-shrivastava01']],false],
+  ['Truemeds','E-Pharmacy / Telehealth','Healthcare','Active hiring for Customer Support & SME Telesales ($58.4M rev, ~2,800 staff)','High Volume Hiring Signal','1601','renewals (borderline Rs 500 Cr threshold); 140 for outbound telesales',[['Akshat Nayyar','akshat-nayyar'],['Dr. Kunal Wani','kunalwani']],false],
+  ['PlatinumRx','Online Pharmacy / Telehealth','Healthcare','$6M Series A led by Stellaris (Sep 2025), targeting 1M customers','Shared investor: Vardhan Dharnidharka (Stellaris VP on Arrowhead & PlatinumRx)','Standard/140','Below Rs 500 Cr TRAI 1601 threshold',[['Ashutosh Pandey','ashutosh-pandey-4ab09b23'],['Piyush Kumar','piyush-kumar-iimc-cems']],true]
+];
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+const output = document.getElementById('output');
+const payloadBox = document.getElementById('payload');
+const buttons = SCENARIOS.map(([name, payload]) => {
+  const button = el('button', 'scenario');
+  button.type = 'button';
+  button.setAttribute('aria-pressed', 'false');
+  button.append(el('span', '', name), el('span', 'spinner'));
+  button.addEventListener('click', () => run(button, payload));
+  document.getElementById('scenarios').append(button);
+  return button;
+});
+
+async function run(button, payload) {
+  buttons.forEach(b => { b.disabled = true; b.setAttribute('aria-pressed', String(b === button)); });
+  button.classList.add('loading');
+  payloadBox.textContent = JSON.stringify(payload, null, 2);
+  output.replaceChildren(el('p', 'note', 'Waiting for the workflow...'));
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const response = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!data.decision_or_action) throw new Error('Unexpected reply');
+    render(data);
+  } catch (error) {
+    const detail = error.name === 'AbortError' ? 'No reply within 30 seconds.' : error.message;
+    output.replaceChildren(el('div', 'error',
+      'The live workflow did not return a result (' + detail + '). Try again, or open the Google Sheet to see earlier runs.'));
+  } finally {
+    clearTimeout(timer);
+    button.classList.remove('loading');
+    buttons.forEach(b => { b.disabled = false; });
+  }
+}
+
+function render(data) {
+  const severity = data.severity || (data.decision_or_action === 'BLOCK_CALLBACK' ? 'MEDIUM' : '');
+  const pills = el('div', 'pills');
+  if (severity) {
+    const known = ['CRITICAL','HIGH','MEDIUM','LOW'].includes(severity);
+    pills.append(el('span', 'pill ' + (known ? severity : 'plain'), severity));
+  }
+  pills.append(el('span', 'pill plain', data.decision_or_action));
+
+  output.replaceChildren(
+    el('p', 'label', 'Decision'), pills,
+    el('p', 'label', 'Reason'), el('p', '', data.reason || 'No reason returned.')
+  );
+
+  if (data.escalation_email_draft) {
+    const head = el('div', 'emailhead');
+    const copy = el('button', 'btn copy', 'Copy Email');
+    copy.type = 'button';
+    const email = el('pre', '', data.escalation_email_draft);
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(data.escalation_email_draft);
+        copy.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(email);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        copy.textContent = 'Selected - press Ctrl+C';
+      }
+      setTimeout(() => { copy.textContent = 'Copy Email'; }, 2500);
+    });
+    head.append(el('p', 'label', 'Escalation email draft'), copy);
+    output.append(head, email);
+  }
+}
+
+/* ── ABM Table with filters ── */
+const HEADINGS = ['Company','Vertical','Buying trigger','Investor overlap or signal','TRAI series','Decision makers'];
+const VERTICALS = ['All','BFSI','Healthcare','Stellaris Overlap'];
+const verticalCounts = {All:6, BFSI:3, Healthcare:3, 'Stellaris Overlap': ACCOUNTS.filter(a => a[8]).length};
+let activeFilter = 'All';
+
+const filtersContainer = document.getElementById('filters');
+VERTICALS.forEach(v => {
+  const pill = el('button', 'filter-pill' + (v === 'All' ? ' active' : ''), v + ' (' + verticalCounts[v] + ')');
+  pill.type = 'button';
+  pill.dataset.filter = v;
+  pill.addEventListener('click', () => {
+    activeFilter = v;
+    filtersContainer.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.filter === v));
+    renderTable();
+  });
+  filtersContainer.append(pill);
+});
+
+function renderTable() {
+  const tbody = document.getElementById('accounts');
+  tbody.innerHTML = '';
+  ACCOUNTS.forEach(account => {
+    const [company, vertical, sector, trigger, signal, traiCode, traiNote, dms, stellaris] = account;
+    if (activeFilter === 'BFSI' && sector !== 'BFSI') return;
+    if (activeFilter === 'Healthcare' && sector !== 'Healthcare') return;
+    if (activeFilter === 'Stellaris Overlap' && !stellaris) return;
+
+    const row = el('tr');
+    // Company
+    const c1 = el('td'); c1.dataset.label = HEADINGS[0]; c1.textContent = company; row.append(c1);
+    // Vertical
+    const c2 = el('td'); c2.dataset.label = HEADINGS[1]; c2.textContent = vertical; row.append(c2);
+    // Buying trigger
+    const c3 = el('td'); c3.dataset.label = HEADINGS[2]; c3.textContent = trigger; row.append(c3);
+    // Signal
+    const c4 = el('td'); c4.dataset.label = HEADINGS[3]; c4.textContent = signal; row.append(c4);
+    // TRAI series
+    const c5 = el('td'); c5.dataset.label = HEADINGS[4];
+    const badge = el('span', 'trai-badge', traiCode);
+    c5.append(badge);
+    if (traiNote) { const note = document.createTextNode(' ' + traiNote); c5.append(note); }
+    row.append(c5);
+    // Decision makers
+    const c6 = el('td'); c6.dataset.label = HEADINGS[5];
+    dms.forEach(([name, slug]) => {
+      const link = el('a', 'dm-link');
+      link.href = li(slug);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = name + ' ↗';
+      c6.append(link);
+    });
+    row.append(c6);
+
+    tbody.append(row);
+  });
+}
+
+renderTable();
+
+/* Pre-populate payload with Scenario 1 JSON (no auto-fire) */
+payloadBox.textContent = JSON.stringify(SCENARIOS[0][1], null, 2);
+</script>
+</body>
+</html>
