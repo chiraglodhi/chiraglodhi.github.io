@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Growth Agent — Agnost AI · Chirag Lodhi</title>
+<title>Founder's Office — Agnost AI · Chirag Lodhi</title>
 <!-- LinkedIn: https://www.linkedin.com/in/chiraglodhi -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,24 +70,42 @@ a{color:inherit;text-decoration:none}
 .section-head h2 em{font-style:italic;color:var(--vermilion)}
 .section-desc{font-size:.88rem;color:rgba(20,18,16,.5);max-width:600px;margin-bottom:36px}
 
-/* FILTER PILLS */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filters button{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:7px 16px;border:1px solid rgba(20,18,16,.15);border-radius:var(--rad);background:transparent;color:rgba(20,18,16,.5);cursor:pointer;transition:all .2s}
-.filters button.active{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
-.filters button:hover:not(.active){border-color:var(--ink);color:var(--ink)}
+/* CHARTER CARDS */
+.charters{display:grid;grid-template-columns:1fr;gap:16px}
+.charter{border:1px solid rgba(20,18,16,.1);border-radius:var(--rad);background:var(--canvas);position:relative;transition:border-color .25s}
+.charter:hover{border-color:rgba(20,18,16,.3)}
+.charter-header{padding:28px 24px 0;position:relative}
+.charter-num{font-family:var(--serif);font-size:3.2rem;color:rgba(20,18,16,.28);position:absolute;top:16px;right:20px;line-height:1}
+.charter-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--emerald);border:1px solid rgba(27,77,62,.2);border-radius:var(--rad);padding:3px 8px;display:inline-block;margin-bottom:14px}
+.charter h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:6px;line-height:1.3}
+.charter .charter-sub{font-size:.82rem;color:rgba(20,18,16,.55);line-height:1.55;padding:0 24px 20px}
+.charter-body{padding:0 24px 28px}
 
-/* BENTO GRID */
-.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.card{border:1px solid rgba(20,18,16,.1);border-radius:var(--rad);padding:28px 24px;background:var(--canvas);position:relative;transition:border-color .25s}
-.card:hover{border-color:rgba(20,18,16,.3)}
-.card-num{font-family:var(--serif);font-size:3.2rem;color:rgba(20,18,16,.28);position:absolute;top:16px;right:20px;line-height:1}
-.card-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--emerald);border:1px solid rgba(27,77,62,.2);border-radius:var(--rad);padding:3px 8px;display:inline-block;margin-bottom:14px}
-.card h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:8px;line-height:1.3}
-.card p{font-size:.82rem;color:rgba(20,18,16,.55);line-height:1.55;margin-bottom:14px}
-.card-metric{font-family:var(--mono);font-size:.68rem;color:var(--vermilion)}
-.card-metric span{color:rgba(20,18,16,.35)}
-.card-evolution{font-family:var(--mono);font-size:.65rem;color:rgba(20,18,16,.35);margin-top:8px}
-.card-evolution strong{color:var(--brass);font-weight:500}
+/* OBJECTION PILLS */
+.objection-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.objection-pill{font-family:var(--mono);font-size:.68rem;letter-spacing:.03em;padding:8px 14px;border:1px solid rgba(20,18,16,.15);border-radius:var(--rad);background:transparent;color:rgba(20,18,16,.5);cursor:pointer;transition:all .2s;text-align:left;line-height:1.4}
+.objection-pill.active{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.objection-pill:hover:not(.active){border-color:var(--ink);color:var(--ink)}
+.counter-card{border:1px solid rgba(20,18,16,.08);border-radius:var(--rad);padding:16px;background:rgba(20,18,16,.02);font-size:.82rem;color:rgba(20,18,16,.65);line-height:1.6}
+
+/* OPS RHYTHM */
+.ops-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.ops-step{border:1px solid rgba(20,18,16,.08);border-radius:var(--rad);padding:16px;background:rgba(20,18,16,.02)}
+.ops-step-num{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+.ops-step-text{font-size:.8rem;color:rgba(20,18,16,.6);line-height:1.5}
+.jump-link{font-family:var(--mono);font-size:.72rem;color:var(--vermilion);text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:opacity .2s}
+.jump-link:hover{opacity:.7}
+
+/* TRIAGE TOGGLE */
+.triage-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.triage-pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;padding:8px 14px;border:1px solid rgba(20,18,16,.15);border-radius:var(--rad);background:transparent;color:rgba(20,18,16,.5);cursor:pointer;transition:all .2s;text-align:left;line-height:1.4}
+.triage-pill.active{background:var(--emerald);color:var(--canvas);border-color:var(--emerald)}
+.triage-pill:hover:not(.active){border-color:var(--emerald);color:var(--emerald)}
+.triage-card{border:1px solid rgba(20,18,16,.08);border-radius:var(--rad);padding:16px;background:rgba(20,18,16,.02)}
+.triage-row{margin-bottom:12px}
+.triage-row:last-child{margin-bottom:0}
+.triage-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.triage-text{font-size:.8rem;color:rgba(20,18,16,.6);line-height:1.5}
 
 /* LEDGER TABLE */
 .ledger{width:100%;border-collapse:collapse;margin-top:4px}
@@ -104,6 +122,10 @@ a{color:inherit;text-decoration:none}
 .source-link{font-family:var(--mono);font-size:.62rem;color:rgba(20,18,16,.35);text-decoration:underline;text-underline-offset:2px}
 .source-link:hover{color:var(--vermilion)}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:7px 16px;border:1px solid rgba(20,18,16,.15);border-radius:var(--rad);background:transparent;color:rgba(20,18,16,.5);cursor:pointer;transition:all .2s}
+.filters button.active{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.filters button:hover:not(.active){border-color:var(--ink);color:var(--ink)}
 
 /* SIMULATOR — DARK */
 .sim-wrap{background:var(--ink);color:var(--canvas);padding:clamp(48px,6vw,80px) clamp(16px,4vw,48px)}
@@ -144,13 +166,13 @@ a{color:inherit;text-decoration:none}
 /* RESPONSIVE */
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:32px}
-  .bento{grid-template-columns:1fr 1fr;gap:12px}
+  .ops-steps{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .bento{grid-template-columns:1fr}
   .nav-links{display:none}
   .ledger{font-size:.75rem}
   .ledger td,.ledger th{padding:10px 8px}
+  .objection-pills,.triage-pills{flex-direction:column}
 }
 </style>
 </head>
@@ -158,9 +180,9 @@ a{color:inherit;text-decoration:none}
 
 <!-- NAV -->
 <nav class="nav">
-  <div class="nav-left"><span class="status-dot"></span> Growth Agent · Agnost AI</div>
+  <div class="nav-left"><span class="status-dot"></span> Founder's Office · Agnost AI</div>
   <div class="nav-links">
-    <a href="#bets">Bets</a>
+    <a href="#charters">Charters</a>
     <a href="#targets">Targets</a>
     <a href="#sim">Simulator</a>
   </div>
@@ -170,9 +192,9 @@ a{color:inherit;text-decoration:none}
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-left">
-      <div class="kicker">Proof of Work — Growth Lead, Bengaluru</div>
-      <h1>You sent cakes &amp; donuts.<br><em>Here's Week 1.</em></h1>
-      <p class="subtitle">Six unconventional US growth bets for Agnost AI with 48–72h kill switches, seven source-backed accounts burning frontier margin, and the exact agent loops to automate what hits.</p>
+      <div class="kicker">Proof of Work — Founder's Office / GTM Intern, Bengaluru</div>
+      <h1>Two founders. Too many GTM loops.<br><em>Here's Day 1.</em></h1>
+      <p class="subtitle">Three operational charters built to take outbound research, competitive objection prep, and stalled-trace follow-ups off Shubham and Parth's plate — backed by seven verified target accounts and a live pre-call brief console.</p>
       <div class="mcp-block">
         <code>claude mcp add --transport http agnost-ai https://mcp.agnost.ai/mcp</code>
         <button onclick="copyMCP()">Copy</button>
@@ -181,82 +203,88 @@ a{color:inherit;text-decoration:none}
     <div class="hero-right">
       <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>operating rules</span></div>
       <div class="terminal-body">
-        <div class="rule"><span class="rule-num">01</span> <span class="rule-text">Every claim sourced — pricing pages, docs, changelogs, public posts</span></div>
-        <div class="rule"><span class="rule-num">02</span> <span class="rule-text">Kill metric on every bet — <span class="emphasis">if the number doesn't move in 48–72h, we stop</span></span></div>
-        <div class="rule"><span class="rule-num">03</span> <span class="rule-text">Ship velocity over polish — week-one learnings beat month-one decks</span></div>
-        <div class="rule"><span class="rule-num">04</span> <span class="rule-text">Founder time is the bottleneck — <span class="emphasis">turn winning experiments into permanent agents</span></span></div>
+        <div class="rule"><span class="rule-num">01</span> <span class="rule-text">Every claim sourced — public funding rounds, docs, and verified metrics only</span></div>
+        <div class="rule"><span class="rule-num">02</span> <span class="rule-text">Protect founder hours — <span class="emphasis">show up with pre-call briefs, not open-ended questions</span></span></div>
+        <div class="rule"><span class="rule-num">03</span> <span class="rule-text">Close the activation gap — <span class="emphasis">track stalled signups before Parth gets pulled off engineering</span></span></div>
+        <div class="rule"><span class="rule-num">04</span> <span class="rule-text">Turn manual GTM loops into repeatable n8n / MCP workflows</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 01 · BETS -->
-<section class="section" id="bets">
+<!-- 01 · CHARTERS -->
+<section class="section" id="charters">
   <div class="section-num">01</div>
-  <div class="section-head"><h2>Growth <em>Bets</em></h2></div>
-  <p class="section-desc">Six experiments across developer-native adoption, ecosystem expansion, and physical+digital GTM. Each one has a 48–72h kill metric and an agent evolution path.</p>
+  <div class="section-head"><h2>Founder's Office <em>Charters</em></h2></div>
+  <p class="section-desc">Three operational charters I'd own on Day 1 — competitive deal support, outbound pipeline, and first-trace activation ops.</p>
 
-  <div class="filters" id="bet-filters">
-    <button class="active" onclick="filterCards('all')">All</button>
-    <button onclick="filterCards('developer-native')">Developer-Native</button>
-    <button onclick="filterCards('ecosystem')">Ecosystem</button>
-    <button onclick="filterCards('physical+digital')">Physical+Digital</button>
-  </div>
+  <div class="charters">
 
-  <div class="bento" id="bento-grid">
-
-    <div class="card" data-cat="developer-native">
-      <div class="card-num">01</div>
-      <span class="card-tag">Developer-Native</span>
-      <h3>Public Agent Stress-Test PR Drop</h3>
-      <p>Open a PR on a popular open-source AI agent repo (e.g. CrewAI, AutoGen) showing where agents silently fail under load — using Agnost's trace-import and auto-eval to surface the failures no one else caught.</p>
-      <div class="card-metric">Kill metric: <span>15+ PR reactions/comments &amp; 3 maintainer engagements in 72h</span></div>
-      <div class="card-evolution">Agent evolution → <strong>auto-detect agent repos trending on GitHub, run Agnost eval, draft PR, post</strong></div>
+    <!-- CHARTER 01 -->
+    <div class="charter">
+      <div class="charter-header">
+        <div class="charter-num">01</div>
+        <span class="charter-tag">Deal Support</span>
+        <h3>Competitive Deal Support</h3>
+      </div>
+      <div class="charter-sub">Handling the 3 objections every AI-agent founder raises on a first call with Agnost.</div>
+      <div class="charter-body">
+        <div class="objection-pills" id="objection-pills">
+          <button class="objection-pill active" onclick="showObjection(0)">"Why not just use Langfuse?"</button>
+          <button class="objection-pill" onclick="showObjection(1)">"Why is there a $0 to $499/mo jump past Free?"</button>
+          <button class="objection-pill" onclick="showObjection(2)">"We already built internal evals / use Braintrust."</button>
+        </div>
+        <div class="counter-card" id="counter-card">Langfuse logs traces well, but engineering still has to manually write and maintain eval suites. Agnost imports existing Langfuse/OpenTelemetry traces in one step, auto-generates evals for silent failures, and opens Auto-Improve PRs.</div>
+      </div>
     </div>
 
-    <div class="card" data-cat="ecosystem">
-      <div class="card-num">02</div>
-      <span class="card-tag">Ecosystem</span>
-      <h3>Langfuse / Braintrust Migration Teardown</h3>
-      <p>Publish a side-by-side teardown showing what Agnost catches that Langfuse and Braintrust miss — silent failures, auto-evals on imported traces, and the Auto-Improve PR loop that neither offers.</p>
-      <div class="card-metric">Kill metric: <span>500 unique readers &amp; 20 Agnost sign-ups attributed to teardown in 7 days</span></div>
-      <div class="card-evolution">Agent evolution → <strong>auto-import user's Langfuse/Braintrust traces into Agnost, run diff eval, generate migration report</strong></div>
+    <!-- CHARTER 02 -->
+    <div class="charter">
+      <div class="charter-header">
+        <div class="charter-num">02</div>
+        <span class="charter-tag">Outbound Pipeline</span>
+        <h3>Outbound Pipeline &amp; Pre-Call Dossiers</h3>
+      </div>
+      <div class="charter-sub">Zero founder time spent researching prospects before a 15-minute call.</div>
+      <div class="charter-body">
+        <div class="ops-steps">
+          <div class="ops-step">
+            <div class="ops-step-num">01</div>
+            <div class="ops-step-text">Qualify high-volume agent teams (Tier 1 Seed–B vs. Tier 2 Enterprise)</div>
+          </div>
+          <div class="ops-step">
+            <div class="ops-step-num">02</div>
+            <div class="ops-step-text">Map the exact silent-failure or margin trigger from public filings/docs</div>
+          </div>
+          <div class="ops-step">
+            <div class="ops-step-num">03</div>
+            <div class="ops-step-text">Hand Shubham a 30-second pre-call brief (wired directly to Section 02 &amp; 03 below)</div>
+          </div>
+        </div>
+        <a class="jump-link" href="#targets">Jump to 7 Verified Targets ↓</a>
+      </div>
     </div>
 
-    <div class="card" data-cat="developer-native">
-      <div class="card-num">03</div>
-      <span class="card-tag">Developer-Native</span>
-      <h3>Cursor / Claude Code MCP Trojan Horse</h3>
-      <p>Ship 3 open-source&nbsp;<code>.cursorrules</code> &amp; Claude Code debugging templates for agent loops and extraction drift — with Agnost's existing 1-command MCP setup baked in.</p>
-      <div class="card-metric">Kill metric: <span>100 MCP installs &amp; 30 weekly active trace sessions in 2 weeks</span></div>
-      <div class="card-evolution">Agent evolution → <strong>auto-detect IDE agent runs, pipe traces, surface failure alerts inline in editor</strong></div>
-    </div>
-
-    <div class="card" data-cat="physical+digital">
-      <div class="card-num">04</div>
-      <span class="card-tag">Physical+Digital</span>
-      <h3>"Agent Autopsy Receipt" Office Drop</h3>
-      <p>Print a thermal-receipt-style teardown of a prospect's agent failures (from public traces or demo data) and mail it to 10 SF/NYC engineering offices via print-mail API — the receipt links to a live Agnost dashboard showing the full autopsy.</p>
-      <div class="card-metric">Kill metric: <span>10 US office drops → 3 dashboard opens → 1 booked call in 72h</span></div>
-      <div class="card-evolution">Agent evolution → <strong>auto-generate receipt PDF from Agnost eval, trigger print, track QR scan to dashboard open</strong></div>
-    </div>
-
-    <div class="card" data-cat="developer-native">
-      <div class="card-num">05</div>
-      <span class="card-tag">Developer-Native</span>
-      <h3>Silent Failure Live Benchmark</h3>
-      <p>Run a live, public benchmark that continuously stress-tests top AI agent frameworks and publishes a leaderboard of silent failure rates — powered by Agnost's auto-eval engine. Updated weekly.</p>
-      <div class="card-metric">Kill metric: <span>1,000 unique visitors &amp; 3 framework maintainer engagements in 2 weeks</span></div>
-      <div class="card-evolution">Agent evolution → <strong>auto-run weekly eval suite, update leaderboard, post changelog to X/LinkedIn</strong></div>
-    </div>
-
-    <div class="card" data-cat="ecosystem">
-      <div class="card-num">06</div>
-      <span class="card-tag">Ecosystem</span>
-      <h3>Voice AI Hallucination Bounty</h3>
-      <p>Launch a bounty program where voice AI builders (Retell, Bland, Vapi users) submit production traces — Agnost runs auto-evals and pays $50 per novel hallucination pattern discovered. Builds the training corpus.</p>
-      <div class="card-metric">Kill metric: <span>30 trace submissions &amp; 10 novel hallucination patterns catalogued in 2 weeks</span></div>
-      <div class="card-evolution">Agent evolution → <strong>auto-ingest submitted traces, run hallucination classifier, flag novel patterns, notify submitter</strong></div>
+    <!-- CHARTER 03 -->
+    <div class="charter">
+      <div class="charter-header">
+        <div class="charter-num">03</div>
+        <span class="charter-tag">Activation Ops</span>
+        <h3>First-Trace Activation Ops (Unblocking Parth)</h3>
+      </div>
+      <div class="charter-sub">Signups don't convert until a team pipes in their first 10K production traces.</div>
+      <div class="charter-body">
+        <div class="triage-pills" id="triage-pills">
+          <button class="triage-pill active" onclick="showTriage(0)">Stage 1: Signed Up, 0 Traces (24h)</button>
+          <button class="triage-pill" onclick="showTriage(1)">Stage 2: Traces In, No Eval Set (48h)</button>
+          <button class="triage-pill" onclick="showTriage(2)">Stage 3: Setup Friction Logged</button>
+        </div>
+        <div class="triage-card" id="triage-card">
+          <div class="triage-row"><div class="triage-label">Trigger Condition</div><div class="triage-text">Account created 24+ hours ago with zero traces ingested.</div></div>
+          <div class="triage-row"><div class="triage-label">Founder's Office Action</div><div class="triage-text">Send a 3-line unblocking nudge pointing to <code style="font-family:var(--mono);font-size:.78rem;color:var(--brass)">claude mcp add</code> or the Langfuse trace-import one-step.</div></div>
+          <div class="triage-row"><div class="triage-label">Handoff Rule to Parth</div><div class="triage-text">Only escalate real SDK/OTel integration bugs with reproducible logs — never routine onboarding questions.</div></div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -294,7 +322,7 @@ a{color:inherit;text-decoration:none}
 <section class="sim-wrap" id="sim">
   <div class="sim-inner">
     <div class="section-num">03</div>
-    <div class="section-head"><h2>Growth <em>Simulator</em></h2></div>
+    <div class="section-head"><h2>Pre-Call Brief <em>Simulator</em></h2></div>
     <p class="section-desc">Pick a target and a hook. The agent builds a founder-ready brief from verified data.</p>
 
     <div class="chip-group">
@@ -306,7 +334,7 @@ a{color:inherit;text-decoration:none}
       <div class="chips" id="hook-chips"></div>
     </div>
 
-    <button class="run-btn" onclick="runSim()">Run Growth Agent ↵</button>
+    <button class="run-btn" onclick="runSim()">Generate Pre-Call Brief ↵</button>
 
     <div class="sim-output" id="sim-output"></div>
   </div>
@@ -318,9 +346,7 @@ a{color:inherit;text-decoration:none}
     <span>Built by Chirag Lodhi · December 2026</span>
     <div class="footer-links">
       <a href="mailto:chiraglodhi13@gmail.com">Email</a>
-      <!-- TODO: update LinkedIn URL -->
       <a href="https://www.linkedin.com/in/chiraglodhi" target="_blank">LinkedIn</a>
-      <!-- TODO: update GitHub URL -->
       <a href="https://github.com/chiraglodhi" target="_blank">GitHub</a>
     </div>
   </div>
@@ -392,11 +418,28 @@ function setActive(type,val){
 
 function copyMCP(){const b=event.target;navigator.clipboard.writeText("claude mcp add --transport http agnost-ai https://mcp.agnost.ai/mcp");b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1800)}
 
-function filterCards(cat){
-  document.querySelectorAll("#bet-filters button").forEach(b=>b.classList.remove("active"));
-  event.target.classList.add("active");
-  document.querySelectorAll(".bento .card").forEach(c=>{c.style.display=(cat==="all"||c.dataset.cat===cat)?"":"none"});
+/* CHARTER INTERACTIVITY */
+const OBJECTIONS=[
+  "Langfuse logs traces well, but engineering still has to manually write and maintain eval suites. Agnost imports existing Langfuse/OpenTelemetry traces in one step, auto-generates evals for silent failures, and opens Auto-Improve PRs.",
+  "On raw trace volume alone (100K traces), Pro looks steep vs. pure tracing tools. Frame Pro around <em>replaced QA engineering hours</em> + Auto-Improve PRs, and use the free 100K-event tier as a 48-hour silent-failure audit wedge before talking pricing.",
+  "Internal evals only test failure modes you already know about. Agnost watches live production traces to catch <em>unknown</em> silent failures (wrong tool calls, format drift, hallucinated refunds) and turns them into regression tests automatically."
+];
+function showObjection(idx){
+  document.querySelectorAll("#objection-pills .objection-pill").forEach((p,i)=>p.classList.toggle("active",i===idx));
+  document.getElementById("counter-card").innerHTML=OBJECTIONS[idx];
 }
+
+const TRIAGE_STAGES=[
+  {trigger:"Account created 24+ hours ago with zero traces ingested.",action:'Send a 3-line unblocking nudge pointing to <code style="font-family:var(--mono);font-size:.78rem;color:var(--brass)">claude mcp add</code> or the Langfuse trace-import one-step.',handoff:"Only escalate real SDK/OTel integration bugs with reproducible logs — never routine onboarding questions."},
+  {trigger:"Traces ingested but zero eval sets created after 48 hours.",action:"Send a quick-start eval template pre-configured for their trace schema — one click to activate Agnost's auto-eval on their most common agent failure patterns.",handoff:"Escalate only if eval setup fails due to unsupported trace format or schema mismatch — log the exact error for Parth."},
+  {trigger:"User logged a setup friction ticket or abandoned the onboarding flow mid-step.",action:"Review the friction log, reproduce the blocker, and reply with a specific fix or workaround within 4 hours. If it's a docs gap, ship a docs PR same day.",handoff:"Escalate to Parth only if the friction is a confirmed product bug (broken API, SDK crash) with a reproducible test case attached."}
+];
+function showTriage(idx){
+  document.querySelectorAll("#triage-pills .triage-pill").forEach((p,i)=>p.classList.toggle("active",i===idx));
+  const s=TRIAGE_STAGES[idx];
+  document.getElementById("triage-card").innerHTML=`<div class="triage-row"><div class="triage-label">Trigger Condition</div><div class="triage-text">${s.trigger}</div></div><div class="triage-row"><div class="triage-label">Founder's Office Action</div><div class="triage-text">${s.action}</div></div><div class="triage-row"><div class="triage-label">Handoff Rule to Parth</div><div class="triage-text">${s.handoff}</div></div>`;
+}
+
 function filterTable(tier){
   document.querySelectorAll("#tier-filters button").forEach(b=>b.classList.remove("active"));
   event.target.classList.add("active");
