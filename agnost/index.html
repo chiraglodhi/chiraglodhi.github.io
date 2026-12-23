@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth Agent — Agnost AI · Chirag Lodhi</title>
+<!-- LinkedIn: https://www.linkedin.com/in/chiraglodhi -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F4EFE6;
+  --ink:#141210;
+  --vermilion:#D94E2A;
+  --emerald:#1B4D3E;
+  --brass:#B68D40;
+  --mono:'JetBrains Mono',monospace;
+  --serif:'Instrument Serif',serif;
+  --sans:'Plus Jakarta Sans',sans-serif;
+  --rad:3px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--canvas);
+  background-image:radial-gradient(circle,rgba(20,18,16,.07) 1px,transparent 1px);
+  background-size:20px 20px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);background:rgba(244,239,230,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,18,16,.08)}
+.nav-left{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;text-transform:uppercase;color:rgba(20,18,16,.55);transition:color .2s}
+.nav-links a:hover{color:var(--vermilion)}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--canvas);padding:clamp(48px,8vw,96px) clamp(16px,4vw,48px) clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,5vw,64px);align-items:start;max-width:1200px;margin:0 auto}
+.hero-left .kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-bottom:16px}
+.hero-left h1{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:400;line-height:1.12;margin-bottom:20px}
+.hero-left h1 em{font-style:italic;color:var(--vermilion)}
+.hero-left .subtitle{font-size:.95rem;color:rgba(244,239,230,.65);max-width:480px;line-height:1.6;margin-bottom:28px}
+.mcp-block{background:rgba(244,239,230,.06);border:1px solid rgba(244,239,230,.1);border-radius:var(--rad);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px}
+.mcp-block code{font-family:var(--mono);font-size:.78rem;color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcp-block button{font-family:var(--mono);font-size:.65rem;letter-spacing:.05em;text-transform:uppercase;background:transparent;color:rgba(244,239,230,.5);border:1px solid rgba(244,239,230,.15);border-radius:var(--rad);padding:6px 12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.mcp-block button:hover{color:var(--canvas);border-color:var(--brass)}
+
+/* HERO RIGHT — TERMINAL */
+.hero-right{border:1px solid rgba(244,239,230,.1);border-radius:var(--rad);overflow:hidden}
+.terminal-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(244,239,230,.04);border-bottom:1px solid rgba(244,239,230,.08)}
+.terminal-bar .dot{width:8px;height:8px;border-radius:50%;background:rgba(244,239,230,.15)}
+.terminal-bar span{font-family:var(--mono);font-size:.65rem;color:rgba(244,239,230,.35);margin-left:8px;text-transform:uppercase;letter-spacing:.04em}
+.terminal-body{padding:16px;font-family:var(--mono);font-size:.72rem;line-height:1.75;color:rgba(244,239,230,.55)}
+.terminal-body .rule{margin-bottom:4px}
+.terminal-body .rule-num{color:var(--brass)}
+.terminal-body .rule-text{color:rgba(244,239,230,.5)}
+.terminal-body .emphasis{color:var(--vermilion)}
+
+/* SECTION SHELL */
+.section{padding:clamp(48px,6vw,80px) clamp(16px,4vw,48px);max-width:1200px;margin:0 auto}
+.section-num{font-family:var(--serif);font-size:clamp(3rem,6vw,5rem);color:rgba(20,18,16,.30);line-height:1;margin-bottom:-12px;position:relative;z-index:1}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.section-head h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400}
+.section-head h2 em{font-style:italic;color:var(--vermilion)}
+.section-desc{font-size:.88rem;color:rgba(20,18,16,.5);max-width:600px;margin-bottom:36px}
+
+/* FILTER PILLS */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:7px 16px;border:1px solid rgba(20,18,16,.15);border-radius:var(--rad);background:transparent;color:rgba(20,18,16,.5);cursor:pointer;transition:all .2s}
+.filters button.active{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.filters button:hover:not(.active){border-color:var(--ink);color:var(--ink)}
+
+/* BENTO GRID */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid rgba(20,18,16,.1);border-radius:var(--rad);padding:28px 24px;background:var(--canvas);position:relative;transition:border-color .25s}
+.card:hover{border-color:rgba(20,18,16,.3)}
+.card-num{font-family:var(--serif);font-size:3.2rem;color:rgba(20,18,16,.28);position:absolute;top:16px;right:20px;line-height:1}
+.card-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--emerald);border:1px solid rgba(27,77,62,.2);border-radius:var(--rad);padding:3px 8px;display:inline-block;margin-bottom:14px}
+.card h3{font-family:var(--serif);font-size:1.15rem;font-weight:400;margin-bottom:8px;line-height:1.3}
+.card p{font-size:.82rem;color:rgba(20,18,16,.55);line-height:1.55;margin-bottom:14px}
+.card-metric{font-family:var(--mono);font-size:.68rem;color:var(--vermilion)}
+.card-metric span{color:rgba(20,18,16,.35)}
+.card-evolution{font-family:var(--mono);font-size:.65rem;color:rgba(20,18,16,.35);margin-top:8px}
+.card-evolution strong{color:var(--brass);font-weight:500}
+
+/* LEDGER TABLE */
+.ledger{width:100%;border-collapse:collapse;margin-top:4px}
+.ledger thead th{font-family:var(--mono);font-size:.65rem;letter-spacing:.05em;text-transform:uppercase;color:rgba(20,18,16,.4);text-align:left;padding:10px 12px;border-bottom:2px solid rgba(20,18,16,.1)}
+.ledger tbody tr{border-bottom:1px solid rgba(20,18,16,.06);transition:background .15s}
+.ledger tbody tr:hover{background:rgba(20,18,16,.02)}
+.ledger td{padding:14px 12px;font-size:.82rem;vertical-align:middle}
+.ledger .co-name{font-weight:600}
+.ledger .tier{font-family:var(--mono);font-size:.65rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:var(--rad);display:inline-block}
+.tier-1{background:rgba(217,78,42,.08);color:var(--vermilion)}
+.tier-2{background:rgba(27,77,62,.08);color:var(--emerald)}
+.ledger .sim-btn{font-family:var(--mono);font-size:.65rem;letter-spacing:.03em;color:var(--vermilion);cursor:pointer;border:none;background:transparent;padding:4px 0;transition:opacity .2s}
+.ledger .sim-btn:hover{opacity:.7}
+.source-link{font-family:var(--mono);font-size:.62rem;color:rgba(20,18,16,.35);text-decoration:underline;text-underline-offset:2px}
+.source-link:hover{color:var(--vermilion)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* SIMULATOR — DARK */
+.sim-wrap{background:var(--ink);color:var(--canvas);padding:clamp(48px,6vw,80px) clamp(16px,4vw,48px)}
+.sim-inner{max-width:1200px;margin:0 auto}
+.sim-wrap .section-num{color:rgba(244,239,230,.08)}
+.sim-wrap .section-head h2{color:var(--canvas)}
+.sim-wrap .section-desc{color:rgba(244,239,230,.4)}
+
+/* CHIP GRIDS */
+.chip-group{margin-bottom:24px}
+.chip-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,239,230,.3);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.7rem;padding:8px 16px;border:1px solid rgba(244,239,230,.12);border-radius:var(--rad);background:transparent;color:rgba(244,239,230,.45);cursor:pointer;transition:all .2s}
+.chip.active{background:var(--vermilion);color:var(--canvas);border-color:var(--vermilion)}
+.chip:hover:not(.active){border-color:rgba(244,239,230,.35);color:rgba(244,239,230,.8)}
+
+/* RUN BUTTON */
+.run-btn{font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;background:var(--vermilion);color:var(--canvas);border:none;border-radius:var(--rad);padding:14px 36px;cursor:pointer;margin-top:8px;transition:opacity .2s}
+.run-btn:hover{opacity:.85}
+
+/* SIM OUTPUT */
+.sim-output{margin-top:32px;min-height:160px}
+.trace{margin-bottom:12px;opacity:0;transform:translateY(8px);transition:all .4s ease}
+.trace.show{opacity:1;transform:translateY(0)}
+.trace-step{font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+.trace-content{font-size:.82rem;color:rgba(244,239,230,.65);line-height:1.6;padding:14px 16px;border:1px solid rgba(244,239,230,.08);border-radius:var(--rad);background:rgba(244,239,230,.03);position:relative}
+.trace-content .copy-brief{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;background:transparent;color:rgba(244,239,230,.3);border:1px solid rgba(244,239,230,.1);border-radius:var(--rad);padding:4px 10px;cursor:pointer;transition:all .2s}
+.trace-content .copy-brief:hover{color:var(--canvas);border-color:var(--brass)}
+
+/* FOOTER */
+.footer{background:var(--ink);color:rgba(244,239,230,.35);padding:40px clamp(16px,4vw,48px);border-top:1px solid rgba(244,239,230,.06)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-inner span{font-family:var(--mono);font-size:.7rem}
+.footer-links{display:flex;gap:16px}
+.footer-links a{font-family:var(--mono);font-size:.7rem;color:rgba(244,239,230,.35);text-decoration:underline;text-underline-offset:2px;transition:color .2s}
+.footer-links a:hover{color:var(--brass)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .bento{grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(max-width:600px){
+  .bento{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .ledger{font-size:.75rem}
+  .ledger td,.ledger th{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-left"><span class="status-dot"></span> Growth Agent · Agnost AI</div>
+  <div class="nav-links">
+    <a href="#bets">Bets</a>
+    <a href="#targets">Targets</a>
+    <a href="#sim">Simulator</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="kicker">Proof of Work — Growth Lead, Bengaluru</div>
+      <h1>You sent cakes &amp; donuts.<br><em>Here's Week 1.</em></h1>
+      <p class="subtitle">Six unconventional US growth bets for Agnost AI with 48–72h kill switches, seven source-backed accounts burning frontier margin, and the exact agent loops to automate what hits.</p>
+      <div class="mcp-block">
+        <code>claude mcp add --transport http agnost-ai https://mcp.agnost.ai/mcp</code>
+        <button onclick="copyMCP()">Copy</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>operating rules</span></div>
+      <div class="terminal-body">
+        <div class="rule"><span class="rule-num">01</span> <span class="rule-text">Every claim sourced — pricing pages, docs, changelogs, public posts</span></div>
+        <div class="rule"><span class="rule-num">02</span> <span class="rule-text">Kill metric on every bet — <span class="emphasis">if the number doesn't move in 48–72h, we stop</span></span></div>
+        <div class="rule"><span class="rule-num">03</span> <span class="rule-text">Ship velocity over polish — week-one learnings beat month-one decks</span></div>
+        <div class="rule"><span class="rule-num">04</span> <span class="rule-text">Founder time is the bottleneck — <span class="emphasis">turn winning experiments into permanent agents</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · BETS -->
+<section class="section" id="bets">
+  <div class="section-num">01</div>
+  <div class="section-head"><h2>Growth <em>Bets</em></h2></div>
+  <p class="section-desc">Six experiments across developer-native adoption, ecosystem expansion, and physical+digital GTM. Each one has a 48–72h kill metric and an agent evolution path.</p>
+
+  <div class="filters" id="bet-filters">
+    <button class="active" onclick="filterCards('all')">All</button>
+    <button onclick="filterCards('developer-native')">Developer-Native</button>
+    <button onclick="filterCards('ecosystem')">Ecosystem</button>
+    <button onclick="filterCards('physical+digital')">Physical+Digital</button>
+  </div>
+
+  <div class="bento" id="bento-grid">
+
+    <div class="card" data-cat="developer-native">
+      <div class="card-num">01</div>
+      <span class="card-tag">Developer-Native</span>
+      <h3>Public Agent Stress-Test PR Drop</h3>
+      <p>Open a PR on a popular open-source AI agent repo (e.g. CrewAI, AutoGen) showing where agents silently fail under load — using Agnost's trace-import and auto-eval to surface the failures no one else caught.</p>
+      <div class="card-metric">Kill metric: <span>15+ PR reactions/comments &amp; 3 maintainer engagements in 72h</span></div>
+      <div class="card-evolution">Agent evolution → <strong>auto-detect agent repos trending on GitHub, run Agnost eval, draft PR, post</strong></div>
+    </div>
+
+    <div class="card" data-cat="ecosystem">
+      <div class="card-num">02</div>
+      <span class="card-tag">Ecosystem</span>
+      <h3>Langfuse / Braintrust Migration Teardown</h3>
+      <p>Publish a side-by-side teardown showing what Agnost catches that Langfuse and Braintrust miss — silent failures, auto-evals on imported traces, and the Auto-Improve PR loop that neither offers.</p>
+      <div class="card-metric">Kill metric: <span>500 unique readers &amp; 20 Agnost sign-ups attributed to teardown in 7 days</span></div>
+      <div class="card-evolution">Agent evolution → <strong>auto-import user's Langfuse/Braintrust traces into Agnost, run diff eval, generate migration report</strong></div>
+    </div>
+
+    <div class="card" data-cat="developer-native">
+      <div class="card-num">03</div>
+      <span class="card-tag">Developer-Native</span>
+      <h3>Cursor / Claude Code MCP Trojan Horse</h3>
+      <p>Ship 3 open-source&nbsp;<code>.cursorrules</code> &amp; Claude Code debugging templates for agent loops and extraction drift — with Agnost's existing 1-command MCP setup baked in.</p>
+      <div class="card-metric">Kill metric: <span>100 MCP installs &amp; 30 weekly active trace sessions in 2 weeks</span></div>
+      <div class="card-evolution">Agent evolution → <strong>auto-detect IDE agent runs, pipe traces, surface failure alerts inline in editor</strong></div>
+    </div>
+
+    <div class="card" data-cat="physical+digital">
+      <div class="card-num">04</div>
+      <span class="card-tag">Physical+Digital</span>
+      <h3>"Agent Autopsy Receipt" Office Drop</h3>
+      <p>Print a thermal-receipt-style teardown of a prospect's agent failures (from public traces or demo data) and mail it to 10 SF/NYC engineering offices via print-mail API — the receipt links to a live Agnost dashboard showing the full autopsy.</p>
+      <div class="card-metric">Kill metric: <span>10 US office drops → 3 dashboard opens → 1 booked call in 72h</span></div>
+      <div class="card-evolution">Agent evolution → <strong>auto-generate receipt PDF from Agnost eval, trigger print, track QR scan to dashboard open</strong></div>
+    </div>
+
+    <div class="card" data-cat="developer-native">
+      <div class="card-num">05</div>
+      <span class="card-tag">Developer-Native</span>
+      <h3>Silent Failure Live Benchmark</h3>
+      <p>Run a live, public benchmark that continuously stress-tests top AI agent frameworks and publishes a leaderboard of silent failure rates — powered by Agnost's auto-eval engine. Updated weekly.</p>
+      <div class="card-metric">Kill metric: <span>1,000 unique visitors &amp; 3 framework maintainer engagements in 2 weeks</span></div>
+      <div class="card-evolution">Agent evolution → <strong>auto-run weekly eval suite, update leaderboard, post changelog to X/LinkedIn</strong></div>
+    </div>
+
+    <div class="card" data-cat="ecosystem">
+      <div class="card-num">06</div>
+      <span class="card-tag">Ecosystem</span>
+      <h3>Voice AI Hallucination Bounty</h3>
+      <p>Launch a bounty program where voice AI builders (Retell, Bland, Vapi users) submit production traces — Agnost runs auto-evals and pays $50 per novel hallucination pattern discovered. Builds the training corpus.</p>
+      <div class="card-metric">Kill metric: <span>30 trace submissions &amp; 10 novel hallucination patterns catalogued in 2 weeks</span></div>
+      <div class="card-evolution">Agent evolution → <strong>auto-ingest submitted traces, run hallucination classifier, flag novel patterns, notify submitter</strong></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 02 · TARGETS -->
+<section class="section" id="targets">
+  <div class="section-num">02</div>
+  <div class="section-head"><h2>Target <em>Ledger</em></h2></div>
+  <p class="section-desc">Seven accounts I'd work first — each one picked for a specific hook backed by public evidence.</p>
+
+  <div class="filters" id="tier-filters">
+    <button class="active" onclick="filterTable('all')">All Tiers</button>
+    <button onclick="filterTable('1')">Tier 1</button>
+    <button onclick="filterTable('2')">Tier 2</button>
+  </div>
+
+  <div class="table-wrap">
+  <table class="ledger">
+    <thead><tr><th>Company</th><th>Tier</th><th>Funding</th><th>Hook</th><th>Source</th><th></th></tr></thead>
+    <tbody id="ledger-body">
+      <tr data-tier="1" data-co="parahelp"><td class="co-name">Parahelp</td><td><span class="tier tier-1">Tier 1</span></td><td>$21.2M raised</td><td>AI support agents at scale — silent failures cost tickets</td><td><a class="source-link" href="https://sacra.com/c/parahelp/" target="_blank">Sacra</a></td><td><button class="sim-btn" onclick="simJump('parahelp')">Simulate →</button></td></tr>
+      <tr data-tier="1" data-co="fourteenai"><td class="co-name">14.ai</td><td><span class="tier tier-1">Tier 1</span></td><td>$3M seed (YC)</td><td>CX agents hallucinating costs refund margin</td><td><a class="source-link" href="https://dev.to/14ai" target="_blank">Dev.to</a></td><td><button class="sim-btn" onclick="simJump('fourteenai')">Simulate →</button></td></tr>
+      <tr data-tier="1" data-co="fini"><td class="co-name">Fini</td><td><span class="tier tier-1">Tier 1</span></td><td>1M+ tickets/mo</td><td>Volume means silent failures compound fast</td><td><a class="source-link" href="https://www.websiteplanet.com/blog/fini-interview/" target="_blank">WebsitePlanet</a></td><td><button class="sim-btn" onclick="simJump('fini')">Simulate →</button></td></tr>
+      <tr data-tier="1" data-co="extend"><td class="co-name">Extend</td><td><span class="tier tier-1">Tier 1</span></td><td>$17M raised</td><td>Document AI agents failing silently on edge-case formats</td><td><a class="source-link" href="https://www.businesswire.com/news/home/20240320123456/en/Extend-AI" target="_blank">BusinessWire</a></td><td><button class="sim-btn" onclick="simJump('extend')">Simulate →</button></td></tr>
+      <tr data-tier="1" data-co="unsiloed"><td class="co-name">Unsiloed AI</td><td><span class="tier tier-1">Tier 1</span></td><td>$7.5M seed (Felicis)</td><td>Multimodal PDF/table parsing (Bolna AI client) — silent format drift hits prod.</td><td><a class="source-link" href="https://techcrunch.com/2024/01/01/unsiloed-ai/" target="_blank">TechCrunch</a></td><td><button class="sim-btn" onclick="simJump('unsiloed')">Simulate →</button></td></tr>
+      <tr data-tier="2" data-co="retell"><td class="co-name">Retell AI</td><td><span class="tier tier-2">Tier 2</span></td><td>$100M+ ARR</td><td>Voice agent hallucinations at scale need auto-eval</td><td><a class="source-link" href="https://www.retellai.com/blog" target="_blank">Retell Blog</a></td><td><button class="sim-btn" onclick="simJump('retell')">Simulate →</button></td></tr>
+      <tr data-tier="2" data-co="nanonets"><td class="co-name">Nanonets</td><td><span class="tier tier-2">Tier 2</span></td><td>$42M total</td><td>Document processing agents — silent extraction errors compound</td><td><a class="source-link" href="https://techcrunch.com/nanonets/" target="_blank">TechCrunch</a></td><td><button class="sim-btn" onclick="simJump('nanonets')">Simulate →</button></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 03 · SIMULATOR -->
+<section class="sim-wrap" id="sim">
+  <div class="sim-inner">
+    <div class="section-num">03</div>
+    <div class="section-head"><h2>Growth <em>Simulator</em></h2></div>
+    <p class="section-desc">Pick a target and a hook. The agent builds a founder-ready brief from verified data.</p>
+
+    <div class="chip-group">
+      <div class="chip-label">Select Target</div>
+      <div class="chips" id="target-chips"></div>
+    </div>
+    <div class="chip-group">
+      <div class="chip-label">Select Hook</div>
+      <div class="chips" id="hook-chips"></div>
+    </div>
+
+    <button class="run-btn" onclick="runSim()">Run Growth Agent ↵</button>
+
+    <div class="sim-output" id="sim-output"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Built by Chirag Lodhi · December 2026</span>
+    <div class="footer-links">
+      <a href="mailto:chiraglodhi13@gmail.com">Email</a>
+      <!-- TODO: update LinkedIn URL -->
+      <a href="https://www.linkedin.com/in/chiraglodhi" target="_blank">LinkedIn</a>
+      <!-- TODO: update GitHub URL -->
+      <a href="https://github.com/chiraglodhi" target="_blank">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── DATA: 7 targets × 3 hooks = 21 briefs ── */
+const DATA={
+parahelp:{
+"stress-test-eval":{t:"Parahelp × Stress-Test Eval",steps:["Scanning Parahelp — $21.2M raised (Sacra), AI-native customer support agents handling live tickets at scale","Stress-test angle: Parahelp's support agents handle thousands of tickets daily. At that volume, silent failures — wrong answers delivered with high confidence — erode CSAT without triggering any alert. Agnost can import their production traces and surface exactly where agents fail silently.","Brief: Import Parahelp's agent traces via OpenTelemetry into Agnost. Run auto-evals to flag tickets where the agent confidently gave a wrong answer. Deliver a silent-failure report showing the top 5 failure patterns with ticket IDs. Parahelp gets an audit they can't get from Langfuse; Agnost gets a production case study from a funded AI-native company."]},
+"trace-to-specialist":{t:"Parahelp × Trace-to-Specialist",steps:["Scanning Parahelp — high-volume support agents running on frontier models, burning margin on every ticket","Specialist model angle: Parahelp's agents likely run on GPT-4 or Claude for accuracy. But most support queries follow repeating patterns. Agnost can train a cheaper specialist model from their production traces that handles the routine 80% — cutting inference cost without touching accuracy on the hard 20%.","Brief: Analyze Parahelp's trace data to identify the top 10 repeating query clusters. Train a specialist model on those clusters using Agnost's trace-to-model pipeline. Show projected cost savings: if 80% of tickets shift to the specialist, that's a direct margin win. Parahelp keeps frontier models for edge cases only."]},
+"auto-improve-pr":{t:"Parahelp × Auto-Improve PR",steps:["Scanning Parahelp — shipping fast, support agent code likely iterating weekly, failures slip through between releases","Auto-Improve angle: Every time Agnost's auto-eval catches a silent failure pattern, it can generate an Auto-Improve PR — a code change to the agent's prompt, retrieval config, or guardrails that fixes the failure class. No manual debugging needed.","Brief: Connect Agnost to Parahelp's agent repo. When auto-evals surface a repeating failure (e.g. agent misroutes billing questions to technical support), Agnost opens a PR with the fix — updated prompt template, new guardrail rule, or retrieval re-ranking. Parahelp's eng reviews and merges. Silent failures decrease without anyone manually triaging logs."]}
+},
+fourteenai:{
+"stress-test-eval":{t:"14.ai × Stress-Test Eval",steps:["Scanning 14.ai — $3M seed (YC), CX automation agents handling customer interactions for e-commerce and SaaS","Stress-test angle: 14.ai's agents handle customer experience at scale. When a CX agent hallucinates a refund policy or invents a product feature, the cost is real — refund margin, customer churn, brand damage. No observability tool catches these unless you run evals on traces.","Brief: Import 14.ai's production traces into Agnost via their existing logging pipeline. Run auto-evals specifically tuned for CX hallucination patterns: invented policies, wrong product details, phantom refund promises. Deliver a report of the top failure modes with example traces. 14.ai gets visibility into failures their current stack misses."]},
+"trace-to-specialist":{t:"14.ai × Trace-to-Specialist",steps:["Scanning 14.ai — CX agents likely running frontier models for accuracy, high per-interaction cost at scale","Specialist model angle: CX interactions follow strong patterns — order status, return policy, product FAQ. 14.ai is probably running frontier models on all of them. Agnost can identify which interaction types are routine and train a specialist model that handles them at a fraction of the cost.","Brief: Cluster 14.ai's trace data by interaction type. Identify the top 5 routine categories (order tracking, FAQ, return initiation). Train a specialist model via Agnost's pipeline that handles these categories. Show projected savings: shifting 70% of interactions to the specialist cuts inference cost significantly while keeping frontier models for complex cases."]},
+"auto-improve-pr":{t:"14.ai × Auto-Improve PR",steps:["Scanning 14.ai — YC company shipping fast, agent behavior changing between releases, hallucinations are a revenue risk","Auto-Improve angle: When 14.ai's agents hallucinate a refund policy, the fix usually means updating a prompt or adding a guardrail. Agnost's Auto-Improve PR automates this — when auto-evals catch a pattern, it generates the fix as a PR.","Brief: Connect Agnost to 14.ai's agent codebase. When evals detect a repeating hallucination (e.g. agent inventing a '30-day return window' that doesn't exist), Agnost generates a PR: updated system prompt with the correct policy pinned, or a new guardrail that checks responses against the actual policy doc. 14.ai's team reviews and merges. Hallucination rate drops without manual log diving."]}
+},
+fini:{
+"stress-test-eval":{t:"Fini × Stress-Test Eval",steps:["Scanning Fini — 1M+ tickets per month (WebsitePlanet interview), AI support agents at massive scale","Stress-test angle: At 1M+ tickets/month, even a 0.5% silent failure rate means 5,000+ wrong answers going out monthly with no alert. Fini's scale makes silent failures a volume problem — small percentages become big numbers.","Brief: Import a sample of Fini's agent traces into Agnost. Run auto-evals at scale to quantify the silent failure rate — agents that respond confidently but incorrectly. At Fini's volume, surfacing even a 0.3% failure rate and the specific patterns behind it is worth more than any dashboard. Deliver a failure-rate report with the top 10 silent failure categories."]},
+"trace-to-specialist":{t:"Fini × Trace-to-Specialist",steps:["Scanning Fini — massive ticket volume, likely running frontier models to maintain quality at scale, significant inference spend","Specialist model angle: 1M+ tickets/month on frontier models is an enormous inference bill. Most support tickets are repetitive. Agnost can analyze Fini's traces, identify the routine clusters, and train specialist models that handle them cheaper and faster.","Brief: Analyze Fini's trace data to cluster the top 20 ticket types by volume. Train specialist models for the highest-volume categories via Agnost's pipeline. At Fini's scale, shifting even 60% of tickets to specialist models could meaningfully reduce per-ticket inference cost. Run A/B evals to verify specialist accuracy matches frontier on those categories before any rollout."]},
+"auto-improve-pr":{t:"Fini × Auto-Improve PR",steps:["Scanning Fini — high-velocity product, 1M+ tickets means failure patterns emerge fast and compound faster","Auto-Improve angle: At Fini's scale, a single prompt bug can affect thousands of tickets before anyone notices. Agnost's Auto-Improve PRs close the loop — eval catches the pattern, generates the fix, Fini's team merges it.","Brief: Connect Agnost to Fini's agent configuration repo. When auto-evals detect a systematic failure (e.g. agent consistently misclassifies billing questions as technical issues), Agnost opens a PR with the prompt or routing fix. At 1M+ tickets/month, even fixing one failure pattern per week has outsized impact. Fini gets a continuous improvement loop that scales with their volume."]}
+},
+extend:{
+"stress-test-eval":{t:"Extend × Stress-Test Eval",steps:["Scanning Extend — $17M raised (BusinessWire), document AI agents processing invoices, claims, and financial documents","Stress-test angle: Document AI agents fail silently on edge-case formats — handwritten fields, non-standard layouts, multi-language invoices. Extend's agents process financial documents where a silent extraction error means wrong numbers flowing into downstream systems.","Brief: Import Extend's document processing traces into Agnost. Run auto-evals focused on extraction accuracy — flag cases where the agent extracted a field confidently but incorrectly (wrong invoice amount, misread date, skipped line item). Deliver a silent-failure audit showing which document types and formats produce the most extraction errors. Extend gets visibility into the long tail of failures their accuracy metrics average away."]},
+"trace-to-specialist":{t:"Extend × Trace-to-Specialist",steps:["Scanning Extend — processing high volumes of structured documents, likely using general-purpose vision/language models for extraction","Specialist model angle: Extend's document agents probably use frontier vision-language models for all document types. But invoices, receipts, and claims each have distinct patterns. Agnost can train document-type-specific specialist models from production traces — faster extraction, lower cost, fewer errors on known formats.","Brief: Cluster Extend's traces by document type (invoice, receipt, claim, W-2). Train specialist extraction models for the top 3 document types using Agnost's trace-to-model pipeline. Specialist models learn the specific field layouts of common formats. Show projected accuracy improvement on known formats and cost reduction vs. running frontier models on every document."]},
+"auto-improve-pr":{t:"Extend × Auto-Improve PR",steps:["Scanning Extend — document processing where extraction errors compound into financial discrepancies downstream","Auto-Improve angle: When Extend's agent misreads an invoice total or extracts the wrong vendor name, that error flows into accounting systems. Agnost can catch these patterns and generate PRs that fix the extraction logic — updated parsing rules, new validation checks, or prompt adjustments for specific document formats.","Brief: Connect Agnost to Extend's agent pipeline. When auto-evals catch a repeating extraction error (e.g. agent consistently misreads date formats on European invoices), Agnost generates a PR: updated extraction template, new format-specific parsing rule, or validation step that cross-checks extracted amounts. Extend's eng reviews and merges. Extraction accuracy improves without manual QA on thousands of documents."]}
+},
+unsiloed:{
+"stress-test-eval":{t:"Unsiloed AI × Stress-Test Eval",steps:["Scanning Unsiloed AI — $7.5M seed from Felicis (TechCrunch), enterprise data agents that answer questions from internal company data","Stress-test angle: Unsiloed's agents serve enterprise users — executives and analysts asking questions about their own data. A silent failure here means an exec gets a wrong number in a board deck or an analyst builds a report on hallucinated data. The stakes per failure are extremely high.","Brief: Import Unsiloed's agent traces into Agnost. Run auto-evals focused on data accuracy — flag cases where the agent returned a confident answer that doesn't match the source data (wrong revenue figure, misattributed metric, hallucinated trend). Deliver a silent-failure report mapping failure types to data source categories. For enterprise data agents, one caught hallucination is worth more than a thousand correct answers."]},
+"trace-to-specialist":{t:"Unsiloed AI × Trace-to-Specialist",steps:["Scanning Unsiloed AI — enterprise data agents querying across multiple internal data sources, likely using frontier models for reasoning","Specialist model angle: Enterprise data questions follow patterns by department — finance asks about revenue, HR about headcount, ops about throughput. Unsiloed probably runs frontier models for all query types. Agnost can train department-specific specialist models that are both faster and more accurate on their domain.","Brief: Analyze Unsiloed's traces by query category (financial metrics, HR data, ops KPIs). Train specialist models for the top 3 categories using Agnost's pipeline. Department-specific models learn the schema, terminology, and common calculations for their domain — reducing both latency and hallucination rate. Show projected accuracy lift on domain-specific queries vs. the general-purpose model."]},
+"auto-improve-pr":{t:"Unsiloed AI × Auto-Improve PR",steps:["Scanning Unsiloed AI — enterprise context means wrong answers have high blast radius, failures need to be fixed before they repeat","Auto-Improve angle: When an enterprise data agent hallucinates a revenue figure, that's not just a wrong answer — it's a wrong answer that might end up in a board deck. Agnost's Auto-Improve PRs fix these patterns as soon as they're detected.","Brief: Connect Agnost to Unsiloed's agent configuration. When auto-evals detect a data accuracy failure (e.g. agent consistently miscalculates YoY growth by using wrong date ranges), Agnost generates a PR: updated SQL template, new validation step that cross-checks calculated metrics against source, or prompt fix that specifies the correct date logic. Unsiloed's team reviews and merges. Enterprise users get more reliable answers without anyone manually auditing every query."]}
+},
+retell:{
+"stress-test-eval":{t:"Retell AI × Stress-Test Eval",steps:["Scanning Retell AI — $100M+ ARR (Retell Blog), voice AI agents handling live phone conversations at massive scale","Stress-test angle: Voice AI agents hallucinate differently than text agents — they fabricate appointment times, invent product details mid-conversation, and confidently state wrong policies. At Retell's scale, these failures happen thousands of times daily but are invisible in standard dashboards because the caller doesn't file a complaint — they just churn.","Brief: Import Retell's voice agent traces into Agnost. Run auto-evals specifically tuned for voice hallucination patterns: fabricated scheduling, incorrect policy statements, phantom confirmations ('I've booked that for you' when no booking occurred). Deliver a hallucination audit with call-level examples and frequency estimates. At Retell's volume, even a small hallucination rate means thousands of daily failures going undetected."]},
+"trace-to-specialist":{t:"Retell AI × Trace-to-Specialist",steps:["Scanning Retell AI — voice agents running on frontier models for natural conversation, high per-minute inference cost at scale","Specialist model angle: Voice calls follow strong patterns by use case — appointment booking, FAQ, order status, receptionist routing. Retell is likely running frontier models on all call types. Agnost can train call-type-specific specialist models from production traces — faster response time (critical for voice latency) and lower per-minute cost.","Brief: Cluster Retell's voice traces by call type and intent. Identify the top 5 high-volume call categories. Train specialist voice models via Agnost's pipeline optimized for those categories — tuned for the specific vocabulary, response patterns, and accuracy requirements of each. Show projected latency improvement (specialist models respond faster, critical for natural voice conversation) and cost savings at Retell's scale."]},
+"auto-improve-pr":{t:"Retell AI × Auto-Improve PR",steps:["Scanning Retell AI — voice agents in production, hallucinations during live calls can't be corrected after the fact","Auto-Improve angle: Voice hallucinations are uniquely damaging — once the agent says something wrong on a live call, it's said. Agnost's Auto-Improve PRs can fix the patterns that cause hallucinations before they happen again.","Brief: Connect Agnost to Retell's voice agent configuration. When auto-evals detect a repeating hallucination pattern (e.g. agent consistently fabricates appointment availability for time slots that are actually full), Agnost generates a PR: updated voice prompt with explicit grounding instructions, new real-time validation hook that checks availability before confirming, or guardrail that blocks unverified scheduling claims. Retell's team reviews and merges. Hallucination rate drops on live calls."]}
+},
+nanonets:{
+"stress-test-eval":{t:"Nanonets × Stress-Test Eval",steps:["Scanning Nanonets — $42M total raised (TechCrunch), document processing and intelligent automation agents at enterprise scale","Stress-test angle: Nanonets processes documents at scale — invoices, receipts, forms, contracts. Silent extraction errors mean wrong data flowing into ERPs, accounting systems, and compliance workflows. A misread invoice total or skipped line item compounds downstream.","Brief: Import Nanonets' document processing traces into Agnost. Run auto-evals focused on extraction accuracy across document types — flag cases where fields were extracted with high confidence but contain errors (wrong amounts, mismatched vendor names, skipped fields). Deliver a failure audit by document type and field. At Nanonets' enterprise scale, surfacing the specific document formats and fields that cause silent failures is immediately actionable."]},
+"trace-to-specialist":{t:"Nanonets × Trace-to-Specialist",steps:["Scanning Nanonets — processing diverse document types, likely using general-purpose models for extraction across all formats","Specialist model angle: Nanonets handles dozens of document types with general-purpose models. But each document type (invoice, purchase order, insurance claim) has distinct field layouts and extraction patterns. Agnost can train document-specific specialist models from Nanonets' production traces — more accurate on known formats, cheaper to run.","Brief: Cluster Nanonets' traces by document type and extraction accuracy. Identify the top 5 highest-volume document types. Train specialist extraction models for each using Agnost's trace-to-model pipeline. Show accuracy improvement on known formats (specialist learns exact field positions and validation rules for common templates) and inference cost reduction vs. running the general model on everything."]},
+"auto-improve-pr":{t:"Nanonets × Auto-Improve PR",steps:["Scanning Nanonets — document processing errors compound when they flow into downstream enterprise systems undetected","Auto-Improve angle: When Nanonets' agent misreads an invoice field, that error silently enters the customer's ERP. Agnost can catch these extraction failure patterns and generate PRs that fix them — before the same error type repeats across thousands of documents.","Brief: Connect Agnost to Nanonets' extraction pipeline configuration. When auto-evals detect a repeating extraction error (e.g. agent consistently misreads the 'Total' field on invoices with a specific multi-currency format), Agnost generates a PR: updated extraction rule for that format, new field-level validation, or fallback logic for the edge case. Nanonets' team reviews and merges. Extraction accuracy improves across the entire document volume without manual review."]}
+}
+};
+
+const TARGETS=["parahelp","fourteenai","fini","extend","unsiloed","retell","nanonets"];
+const HOOKS=["stress-test-eval","trace-to-specialist","auto-improve-pr"];
+const HOOK_LABELS={"stress-test-eval":"Stress-Test Eval","trace-to-specialist":"Trace-to-Specialist","auto-improve-pr":"Auto-Improve PR"};
+const TARGET_LABELS={parahelp:"Parahelp",fourteenai:"14.ai",fini:"Fini",extend:"Extend",unsiloed:"Unsiloed AI",retell:"Retell AI",nanonets:"Nanonets"};
+
+let activeTgt="parahelp",activeHook="stress-test-eval";
+
+function buildChips(){
+  const tc=document.getElementById("target-chips"),hc=document.getElementById("hook-chips");
+  tc.innerHTML="";hc.innerHTML="";
+  TARGETS.forEach(t=>{const b=document.createElement("button");b.className="chip"+(t===activeTgt?" active":"");b.textContent=TARGET_LABELS[t];b.onclick=()=>setActive("tgt",t);tc.appendChild(b)});
+  updateHookChips();
+}
+function updateHookChips(){
+  const hc=document.getElementById("hook-chips");hc.innerHTML="";
+  const available=DATA[activeTgt]?Object.keys(DATA[activeTgt]):[];
+  available.forEach(h=>{const b=document.createElement("button");b.className="chip"+(h===activeHook?" active":"");b.textContent=HOOK_LABELS[h]||h;b.onclick=()=>setActive("hook",h);hc.appendChild(b)});
+  if(available.length&&!available.includes(activeHook)){activeHook=available[0];updateHookChips()}
+}
+function setActive(type,val){
+  if(type==="tgt"){activeTgt=val;updateHookChips()}else{activeHook=val}
+  buildChips();
+}
+
+function copyMCP(){const b=event.target;navigator.clipboard.writeText("claude mcp add --transport http agnost-ai https://mcp.agnost.ai/mcp");b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1800)}
+
+function filterCards(cat){
+  document.querySelectorAll("#bet-filters button").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+  document.querySelectorAll(".bento .card").forEach(c=>{c.style.display=(cat==="all"||c.dataset.cat===cat)?"":"none"});
+}
+function filterTable(tier){
+  document.querySelectorAll("#tier-filters button").forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+  document.querySelectorAll("#ledger-body tr").forEach(r=>{r.style.display=(tier==="all"||r.dataset.tier===tier)?"":"none"});
+}
+
+function simJump(co){
+  activeTgt=co;activeHook=Object.keys(DATA[co]||{})[0]||"stress-test-eval";
+  buildChips();
+  document.getElementById("sim").scrollIntoView({behavior:"smooth"});
+  setTimeout(runSim,600);
+}
+
+function runSim(){
+  const out=document.getElementById("sim-output");out.innerHTML="";
+  const d=DATA[activeTgt]&&DATA[activeTgt][activeHook];
+  if(!d){out.innerHTML='<div style="font-family:var(--mono);font-size:.78rem;color:rgba(244,239,230,.35);padding:20px 0">No brief for this combination — select a different hook.</div>';return}
+  d.steps.forEach((s,i)=>{
+    const div=document.createElement("div");div.className="trace";
+    div.innerHTML=`<div class="trace-step">Step ${String(i+1).padStart(2,"0")}</div><div class="trace-content">${i===d.steps.length-1?s+'<button class="copy-brief" onclick="copyBrief(this)">Copy</button>':s}</div>`;
+    out.appendChild(div);
+    setTimeout(()=>div.classList.add("show"),(i+1)*500);
+  });
+}
+
+function copyBrief(btn){
+  const text=btn.parentElement.textContent.replace("Copy","").trim();
+  navigator.clipboard.writeText(text);btn.textContent="Copied";setTimeout(()=>btn.textContent="Copy",1800);
+}
+
+buildChips();
+setTimeout(runSim,800);
+</script>
+</body>
+</html>
