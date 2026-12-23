@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day-0 Operator Brief — Chirag → Tal Boss</title>
+<meta property="og:title" content="Day-0 Operator Brief — Chirag → Tal Boss by Grapevine">
+<meta property="og:description" content="Took 3 things off your desk today. A warm BLR founder pipeline, a product-ops activation fix, and three zero-ad GTM growth loops.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chiraglodhi.github.io/tal/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* — Design: Single-theme editorial. Dark espresso hero, warm cream canvas, vermilion accents. Swiss grid with editorial serif headlines. — */
+:root {
+  --espresso: #141210;
+  --cream: #F5F2ED;
+  --surface: #FFFFFF;
+  --border: rgba(20, 18, 16, 0.12);
+  --ink: #141210;
+  --muted: #6B655E;
+  --vermilion: #FF4D00;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--vermilion); color: #fff; }
+</style>
+
+<!-- ═══ STICKY NAV ═══ -->
+<style>
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink);
+}
+.nav-brand span { color: var(--muted); }
+.nav-tabs {
+  display: flex; gap: 4px; list-style: none;
+}
+.nav-tab {
+  font-family: var(--font-mono);
+  font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-tab:hover, .nav-tab.active {
+  color: var(--ink);
+  background: rgba(20,18,16,0.06);
+}
+.nav-pill {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.nav-pill::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+@media (max-width: 680px) {
+  .nav-tabs { display: none; }
+  .nav-inner { height: 46px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Chirag <span>→</span> Tal Boss</div>
+    <ul class="nav-tabs">
+      <li><a class="nav-tab active" href="#pipeline">01 / Pipeline</a></li>
+      <li><a class="nav-tab" href="#activation">02 / Activation Fix</a></li>
+      <li><a class="nav-tab" href="#gtm">03 / Zero-Ad GTM</a></li>
+    </ul>
+    <div class="nav-pill">Dec 2026 · BLR</div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<style>
+.hero {
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 80px 24px 72px;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: end;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.2vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--vermilion);
+}
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(245,242,237,0.55);
+  margin-top: 20px;
+  max-width: 480px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: rgba(245,242,237,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stat {
+  background: var(--espresso);
+  padding: 20px 16px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--cream);
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,242,237,0.4);
+  margin-top: 8px;
+}
+@media (max-width: 768px) {
+  .hero { padding: 56px 20px 48px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+  .hero-stats { max-width: 360px; }
+}
+</style>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Your desk is full.<br>I took <em>three</em> things off it.</h1>
+      <p class="hero-sub">A Day-0 operator brief for Gaurika at Tal Boss — warm pipeline, an onboarding fix, and three growth loops that cost nothing.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">06</div>
+        <div class="stat-label">Warm BLR<br>Founders</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">01</div>
+        <div class="stat-label">Real<br>Onboarding Fix</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">03</div>
+        <div class="stat-label">Zero-Ad<br>Growth Loops</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 01 — PIPELINE ═══ -->
+<style>
+.section {
+  max-width: 1200px; margin: 0 auto;
+  padding: 72px 24px;
+  scroll-margin-top: 60px;
+}
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--vermilion);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  text-wrap: balance;
+  margin-bottom: 8px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+/* filters */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 24px;
+}
+.filter-pill {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-pill:hover { border-color: var(--ink); color: var(--ink); }
+.filter-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+/* bento grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex; flex-direction: column;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bento-card:hover {
+  border-color: rgba(20,18,16,0.25);
+  box-shadow: 0 2px 12px rgba(20,18,16,0.06);
+}
+.card-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.card-company {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 700;
+  color: var(--ink);
+}
+.card-stage {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--vermilion);
+  background: rgba(255,77,0,0.08);
+  border-radius: 4px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.card-founder {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.card-roles {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin-bottom: 10px;
+}
+.role-pill {
+  font-family: var(--font-mono);
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+.card-signal {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+.dm-box {
+  margin-top: 14px;
+  background: #F5F2ED;
+  border: 1px solid rgba(20,18,16,0.10);
+  border-radius: 6px;
+  padding: 12px 14px 10px;
+}
+.dm-box-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.dm-box-text {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.copy-btn {
+  margin-top: 10px;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.copy-btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.copy-btn.copied {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fff;
+}
+@media (max-width: 680px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 20px; }
+}
+</style>
+
+<section class="section" id="pipeline">
+  <div class="section-eyebrow">01 / Pipeline</div>
+  <h2 class="section-title">Warm BLR Founder Pipeline</h2>
+  <p class="section-desc">Six founders actively hiring in Bengaluru right now — with a ready-to-send DM for each. Not scraped, not templated. Each pitch hooks into a real, public hiring signal.</p>
+
+  <div class="filters">
+    <button class="filter-pill active" data-filter="all">All</button>
+    <button class="filter-pill" data-filter="yc">YC-Backed</button>
+    <button class="filter-pill" data-filter="seed">Seed</button>
+    <button class="filter-pill" data-filter="eng">Hiring Eng</button>
+    <button class="filter-pill" data-filter="gtm">Hiring GTM/Ops</button>
+  </div>
+
+  <div class="bento-grid" id="pipeline-grid">
+
+    <div class="bento-card" data-tags="seed eng gtm">
+      <div class="card-meta">
+        <span class="card-company">Clientell AI</span>
+        <span class="card-stage">Seed $1M+</span>
+      </div>
+      <div class="card-founder">Aryan Tripathi</div>
+      <div class="card-roles">
+        <span class="role-pill">Founder's Office</span>
+        <span class="role-pill">GTM Eng Intern</span>
+        <span class="role-pill">Fwd Deployed Eng</span>
+      </div>
+      <p class="card-signal">15+ open roles in HSR Layout, including a Founder's Office role posted 7 days ago.</p>
+      <div class="dm-box">
+        <div class="dm-box-label">Outreach DM</div>
+        <div class="dm-box-text">Hey Aryan, saw Clientell has 15+ roles open in HSR right now, including Founder's Office. If you're tired of sifting through generic job-board resumes, happy to get you direct access to BLR builders on Tal Boss.</div>
+      </div>
+      <button class="copy-btn" data-pitch="Hey Aryan, saw Clientell has 15+ roles open in HSR right now, including Founder's Office. If you're tired of sifting through generic job-board resumes, happy to get you direct access to BLR builders on Tal Boss.">Copy DM</button>
+    </div>
+
+    <div class="bento-card" data-tags="yc seed eng">
+      <div class="card-meta">
+        <span class="card-company">Cekura AI</span>
+        <span class="card-stage">YC F24 · Seed $2.4M</span>
+      </div>
+      <div class="card-founder">Tarush Agarwal</div>
+      <div class="card-roles">
+        <span class="role-pill">MTS</span>
+        <span class="role-pill">Fwd Deployed AI Eng</span>
+        <span class="role-pill">Backend Dev</span>
+      </div>
+      <p class="card-signal">Opening a new Bengaluru office with 75+ customers — hiring the founding local eng team.</p>
+      <div class="dm-box">
+        <div class="dm-box-label">Outreach DM</div>
+        <div class="dm-box-text">Congrats on the new BLR office, Tarush. Building the first local eng pod from scratch is brutal on LinkedIn. Want me to send over a few founding-eng profiles currently active on Tal Boss?</div>
+      </div>
+      <button class="copy-btn" data-pitch="Congrats on the new BLR office, Tarush. Building the first local eng pod from scratch is brutal on LinkedIn. Want me to send over a few founding-eng profiles currently active on Tal Boss?">Copy DM</button>
+    </div>
+
+    <div class="bento-card" data-tags="seed eng">
+      <div class="card-meta">
+        <span class="card-company">Potpie AI</span>
+        <span class="card-stage">Pre-Seed $2.2M</span>
+      </div>
+      <div class="card-founder">Aditi Kothari &amp; Dhiren Mathur</div>
+      <div class="card-roles">
+        <span class="role-pill">Founding Eng</span>
+        <span class="role-pill">Head of Eng</span>
+        <span class="role-pill">Product Designer</span>
+      </div>
+      <p class="card-signal">Top 5% Wellfound responders actively scaling a 10-person team after their $2.2M raise.</p>
+      <div class="dm-box">
+        <div class="dm-box-label">Outreach DM</div>
+        <div class="dm-box-text">Hey Aditi, noticed you guys are top 5% responders on Wellfound. Since you actually care about fast founder-led hiring, Tal Boss lets you message senior BLR devs directly without the inbound noise. Worth a look?</div>
+      </div>
+      <button class="copy-btn" data-pitch="Hey Aditi, noticed you guys are top 5% responders on Wellfound. Since you actually care about fast founder-led hiring, Tal Boss lets you message senior BLR devs directly without the inbound noise. Worth a look?">Copy DM</button>
+    </div>
+
+    <div class="bento-card" data-tags="seed gtm">
+      <div class="card-meta">
+        <span class="card-company">Meolaa</span>
+        <span class="card-stage">General Catalyst</span>
+      </div>
+      <div class="card-founder">Ishita Sawant</div>
+      <div class="card-roles">
+        <span class="role-pill">AI Product Lead</span>
+        <span class="role-pill">Head of Growth</span>
+        <span class="role-pill">Ops Associate</span>
+      </div>
+      <p class="card-signal">Scaling from 15 to 100+ people — Ishita publicly paused everything for two weeks just to focus on hiring.</p>
+      <div class="dm-box">
+        <div class="dm-box-label">Outreach DM</div>
+        <div class="dm-box-text">Hey Ishita, read that you paused everything for two weeks just to focus on hiring. Tal Boss is built for founders who want to talk directly to operators without agency lag. Happy to set up your boss profile in 2 mins.</div>
+      </div>
+      <button class="copy-btn" data-pitch="Hey Ishita, read that you paused everything for two weeks just to focus on hiring. Tal Boss is built for founders who want to talk directly to operators without agency lag. Happy to set up your boss profile in 2 mins.">Copy DM</button>
+    </div>
+
+    <div class="bento-card" data-tags="yc eng">
+      <div class="card-meta">
+        <span class="card-company">Flux Auto</span>
+        <span class="card-stage">YC</span>
+      </div>
+      <div class="card-founder">Pranav Manpuria &amp; Abhishek Gupta</div>
+      <div class="card-roles">
+        <span class="role-pill">Deep Learning Eng</span>
+        <span class="role-pill">Robotics Eng</span>
+        <span class="role-pill">DL Intern</span>
+      </div>
+      <p class="card-signal">6 open deep-tech roles in Bengaluru — reposted their Deep Learning internship 5 days ago.</p>
+      <div class="dm-box">
+        <div class="dm-box-label">Outreach DM</div>
+        <div class="dm-box-text">Hey Pranav, saw you just reposted the DL internship alongside 5 other eng roles. Niche ML folks rarely browse job boards, so we built Tal Boss for direct founder outreach. Want an invite?</div>
+      </div>
+      <button class="copy-btn" data-pitch="Hey Pranav, saw you just reposted the DL internship alongside 5 other eng roles. Niche ML folks rarely browse job boards, so we built Tal Boss for direct founder outreach. Want an invite?">Copy DM</button>
+    </div>
+
+    <div class="bento-card" data-tags="yc eng">
+      <div class="card-meta">
+        <span class="card-company">Narrative</span>
+        <span class="card-stage">YC W23</span>
+      </div>
+      <div class="card-founder">Suchit Dubey</div>
+      <div class="card-roles">
+        <span class="role-pill">Founding Engineer</span>
+      </div>
+      <p class="card-signal">Cross-posting the same Founding Engineer role across 4 separate job boards simultaneously.</p>
+      <div class="dm-box">
+        <div class="dm-box-label">Outreach DM</div>
+        <div class="dm-box-text">Hey Suchit, spotted the Founding Eng role cross-posted across 4 different boards. Instead of managing 4 inboxes, Tal Boss lets you DM vetted BLR engineers directly. Want to test it for this role?</div>
+      </div>
+      <button class="copy-btn" data-pitch="Hey Suchit, spotted the Founding Eng role cross-posted across 4 different boards. Instead of managing 4 inboxes, Tal Boss lets you DM vetted BLR engineers directly. Want to test it for this role?">Copy DM</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ DIVIDER ═══ -->
+<style>
+.divider {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+}
+.divider-line {
+  height: 1px;
+  background: var(--border);
+}
+</style>
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- ═══ SECTION 02 — ACTIVATION FIX ═══ -->
+<style>
+.activation-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+.activation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+}
+.activation-col {
+  padding: 32px;
+}
+.activation-divider {
+  background: var(--border);
+}
+.activation-label {
+  font-family: var(--font-mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.label-today { color: var(--muted); }
+.label-fix { color: var(--vermilion); }
+.label-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.label-dot.red { background: #E0564B; }
+.label-dot.green { background: #2DB563; }
+.mock-window {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mock-titlebar {
+  background: rgba(20,18,16,0.04);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.mock-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.mock-dot.r { background: #E0564B; }
+.mock-dot.y { background: #E5A940; }
+.mock-dot.g { background: #2DB563; }
+.mock-body { padding: 16px; }
+.mock-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.mock-check {
+  font-size: 12px;
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.mock-check.pass { color: #2DB563; }
+.mock-check.fail { color: #E0564B; }
+.mock-text { color: var(--ink); }
+.mock-text.dim { color: var(--muted); }
+.activation-insight {
+  margin-top: 20px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.55;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+/* flow arrow */
+.mock-flow {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+.mock-flow .arrow {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+.mock-input {
+  display: flex; align-items: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  gap: 8px;
+}
+.mock-input .icon { font-size: 13px; }
+.mock-prefilled {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+.mock-prefilled .label { color: var(--muted); min-width: 70px; }
+.mock-prefilled .value {
+  color: var(--ink);
+  background: rgba(45,181,99,0.08);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+@media (max-width: 680px) {
+  .activation-grid {
+    grid-template-columns: 1fr;
+  }
+  .activation-divider { display: none; }
+  .activation-col { padding: 24px 20px; }
+  .activation-col + .activation-divider + .activation-col {
+    border-top: 1px solid var(--border);
+  }
+}
+</style>
+
+<section class="section" id="activation">
+  <div class="section-eyebrow">02 / Activation Fix</div>
+  <h2 class="section-title">The onboarding cliff nobody sees</h2>
+  <p class="section-desc">LinkedIn import fetches the photo and experience. It leaves the headline, about, and featured builds empty. Busy builders bounce instead of rewriting their bio from scratch.</p>
+
+  <div class="activation-container">
+    <div class="activation-grid">
+      <div class="activation-col">
+        <div class="activation-label label-today"><span class="label-dot red"></span> What happens today</div>
+        <div class="mock-window">
+          <div class="mock-titlebar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-row"><span class="mock-check pass">&#10003;</span><span class="mock-text">Photo fetched</span></div>
+            <div class="mock-row"><span class="mock-check pass">&#10003;</span><span class="mock-text">Experience fetched</span></div>
+            <div class="mock-row"><span class="mock-check fail">&#10007;</span><span class="mock-text dim">Headline empty</span></div>
+            <div class="mock-row"><span class="mock-check fail">&#10007;</span><span class="mock-text dim">About empty</span></div>
+            <div class="mock-row"><span class="mock-check fail">&#10007;</span><span class="mock-text dim">Featured builds empty</span></div>
+          </div>
+        </div>
+        <p class="activation-insight">Activation cliff: busy builders bounce instead of rewriting their bio from scratch.</p>
+      </div>
+      <div class="activation-divider"></div>
+      <div class="activation-col">
+        <div class="activation-label label-fix"><span class="label-dot green"></span> The 60-sec editable mirror fix</div>
+        <div class="mock-window">
+          <div class="mock-titlebar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-input"><span class="icon">&#128279;</span> linkedin.com/in/builder-name</div>
+            <div class="mock-flow"><span class="arrow">&#8594;</span> PDF fallback if API rate-limited</div>
+            <div style="height: 8px;"></div>
+            <div class="mock-prefilled"><span class="label">Headline</span><span class="value">Pre-filled &#10003;</span></div>
+            <div class="mock-prefilled"><span class="label">About</span><span class="value">Pre-filled &#10003;</span></div>
+            <div class="mock-prefilled"><span class="label">Featured</span><span class="value">Pre-filled &#10003;</span></div>
+          </div>
+        </div>
+        <p class="activation-insight">Time-to-live-profile drops from 10 mins to 60 secs. Builders only tweak what's specific to Tal Boss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div></div>
+
+<!-- ═══ SECTION 03 — ZERO-AD GTM ═══ -->
+<style>
+.gtm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gtm-divider { background: var(--border); }
+.gtm-card {
+  padding: 36px 28px;
+  display: flex; flex-direction: column;
+}
+.gtm-num {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+  color: rgba(20,18,16,0.08);
+  margin-bottom: 16px;
+}
+.gtm-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+.gtm-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  flex: 1;
+}
+@media (max-width: 768px) {
+  .gtm-grid {
+    grid-template-columns: 1fr;
+  }
+  .gtm-divider { display: none; }
+  .gtm-card + .gtm-card { border-top: 1px solid var(--border); }
+  .gtm-card { padding: 28px 24px; }
+}
+</style>
+
+<section class="section" id="gtm">
+  <div class="section-eyebrow">03 / Zero-Ad GTM</div>
+  <h2 class="section-title">Three growth loops that cost nothing</h2>
+  <p class="section-desc">No paid ads. No agency contracts. Just timing, context, and the network effects already sitting inside the product.</p>
+
+  <div class="gtm-grid">
+    <div class="gtm-card">
+      <div class="gtm-num">01</div>
+      <div class="gtm-title">YC Demo Day Sprint</div>
+      <p class="gtm-desc">Onboard the 15–20 BLR startups from every YC batch the week they announce funding — before they default to Wellfound or recruiters. First-mover advantage with founders who haven't started hiring yet.</p>
+    </div>
+    <div class="gtm-divider"></div>
+    <div class="gtm-card">
+      <div class="gtm-num">02</div>
+      <div class="gtm-title">Closed-Role Referral Loop</div>
+      <p class="gtm-desc">Trigger a 1-click "Know another founder hiring?" prompt the moment a boss closes a hire on Tal — turning 1 close in Koramangala/HSR into 2–3 warm intros.</p>
+    </div>
+    <div class="gtm-divider"></div>
+    <div class="gtm-card">
+      <div class="gtm-num">03</div>
+      <div class="gtm-title">48-Hr Post-Raise Builder Drop</div>
+      <p class="gtm-desc">Track BLR raises &gt;$500K on Inc42/YourStory. Send founders 5 matching Tal Boss builder profiles within 48 hours — before agency spam hits their inbox.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER CTA ═══ -->
+<style>
+.cta-strip {
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 64px 24px;
+}
+.cta-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.cta-text {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.2;
+  font-weight: 400;
+  max-width: 520px;
+}
+.cta-text em { font-style: italic; color: var(--vermilion); }
+.cta-links {
+  display: flex; gap: 12px;
+  flex-wrap: wrap;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.cta-btn.primary {
+  background: var(--vermilion);
+  color: #fff;
+}
+.cta-btn.primary:hover { background: #e64400; }
+.cta-btn.secondary {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(245,242,237,0.2);
+}
+.cta-btn.secondary:hover { border-color: rgba(245,242,237,0.5); }
+.footer-sub {
+  max-width: 1200px; margin: 0 auto;
+  padding: 24px 24px 0;
+  display: flex; gap: 24px; flex-wrap: wrap;
+}
+.footer-link {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(245,242,237,0.35);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.footer-link:hover { color: rgba(245,242,237,0.7); }
+@media (max-width: 680px) {
+  .cta-strip { padding: 48px 20px; }
+  .cta-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<section class="cta-strip">
+  <div class="cta-inner">
+    <div class="cta-text">Built in an afternoon.<br>Imagine what <em>a month</em> looks like.</div>
+    <div class="cta-links">
+      <a class="cta-btn primary" href="mailto:chiraglodhi13@gmail.com">Email me</a>
+      <a class="cta-btn secondary" href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cta-btn secondary" href="https://chiraglodhi.github.io" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+  <div class="footer-sub">
+    <a class="footer-link" href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a>
+    <a class="footer-link" href="https://www.linkedin.com/in/chiraglodhi" target="_blank" rel="noopener">linkedin.com/in/chiraglodhi</a>
+    <a class="footer-link" href="https://chiraglodhi.github.io" target="_blank" rel="noopener">chiraglodhi.github.io</a>
+  </div>
+</section>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+// — Nav tab active state on scroll —
+(function() {
+  var tabs = document.querySelectorAll('.nav-tab');
+  var sections = ['pipeline', 'activation', 'gtm'].map(function(id) { return document.getElementById(id); });
+
+  function updateActive() {
+    var current = 0;
+    var offset = 100;
+    sections.forEach(function(sec, i) {
+      if (sec && sec.getBoundingClientRect().top <= offset) current = i;
+    });
+    tabs.forEach(function(tab, i) {
+      tab.classList.toggle('active', i === current);
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+})();
+
+// — Filter pills —
+(function() {
+  var pills = document.querySelectorAll('.filter-pill');
+  var cards = document.querySelectorAll('.bento-card');
+
+  pills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      pills.forEach(function(p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+      var filter = pill.dataset.filter;
+
+      cards.forEach(function(card) {
+        if (filter === 'all') {
+          card.style.display = '';
+        } else {
+          var tags = card.dataset.tags || '';
+          card.style.display = tags.includes(filter) ? '' : 'none';
+        }
+      });
+    });
+  });
+})();
+
+// — Copy DM buttons with execCommand fallback —
+(function() {
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var pitch = btn.dataset.pitch;
+      var success = false;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pitch).then(function() {
+          btn.textContent = 'Copied \u2713';
+          btn.classList.add('copied');
+          setTimeout(function() { btn.textContent = 'Copy DM'; btn.classList.remove('copied'); }, 2000);
+        }).catch(function() {
+          if (fallbackCopy(pitch)) {
+            btn.textContent = 'Copied \u2713';
+            btn.classList.add('copied');
+            setTimeout(function() { btn.textContent = 'Copy DM'; btn.classList.remove('copied'); }, 2000);
+          } else {
+            btn.textContent = 'Copy failed';
+            setTimeout(function() { btn.textContent = 'Copy DM'; }, 1500);
+          }
+        });
+      } else {
+        if (fallbackCopy(pitch)) {
+          btn.textContent = 'Copied \u2713';
+          btn.classList.add('copied');
+          setTimeout(function() { btn.textContent = 'Copy DM'; btn.classList.remove('copied'); }, 2000);
+        } else {
+          btn.textContent = 'Copy failed';
+          setTimeout(function() { btn.textContent = 'Copy DM'; }, 1500);
+        }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
