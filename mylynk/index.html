@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mylynk GTM Briefing Room — For Sumanyu Madaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--cream:#FAF8F4;--vermilion:#FF3B1D;--jet:#0F0F11;--charcoal:#161618;
+--ink:#141414;--lime:#C8FF00;--cobalt:#2563EB;--marigold:#FDE047;
+--coral:#FF5C77;--light-blue:#DBEAFE;--stone:#9CA3AF;--hairline:#E5E5E5;
+--serif:'Instrument Serif',Georgia,serif;
+--sans:'Plus Jakarta Sans',system-ui,sans-serif;
+--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);overflow-x:hidden}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+a{color:inherit;text-decoration:none}
+
+/* ───── STICKY NAV ───── */
+.topnav{position:fixed;top:0;right:0;z-index:100;display:flex;gap:8px;padding:16px 24px}
+.topnav .pill{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;padding:8px 16px;border-radius:100px;transition:all .25s;white-space:nowrap;text-transform:uppercase}
+.topnav .pill.active{background:var(--ink);color:#fff}
+.topnav .pill:not(.active){background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.topnav .pill:not(.active):hover{background:var(--ink);color:#fff}
+
+/* ───── BAND 1: HERO ───── */
+.hero{background:var(--cream);padding:40px 48px 48px;min-height:70vh;display:flex;flex-direction:column;justify-content:space-between}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px}
+.hero-eyebrow{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--ink)}
+.hero-eyebrow .mono-tag{font-family:var(--mono);font-style:normal;font-size:10px;font-weight:500;color:var(--stone);display:block;margin-top:4px;letter-spacing:.03em}
+.hero-split{display:flex;gap:48px;align-items:flex-end}
+.hero-left{flex:0 0 65%}
+.hero-headline{font-family:var(--serif);font-size:clamp(3rem,6.2vw,5.6rem);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink);margin-bottom:20px}
+.hero-sub{font-family:var(--sans);font-size:clamp(.85rem,1.1vw,1rem);color:#555;line-height:1.5;max-width:720px}
+.hero-right{flex:0 0 35%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.kpi-cell{padding:20px 12px 16px;border-right:1px solid var(--hairline)}
+.kpi-cell:last-child{border-right:none}
+.kpi-num{font-family:var(--sans);font-size:2.4rem;font-weight:800;color:var(--ink);line-height:1}
+.kpi-label{font-family:var(--mono);font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--stone);margin-top:6px;line-height:1.2}
+
+/* ───── BAND 2: LEDGER ───── */
+.ledger{background:var(--vermilion);padding:64px 48px 48px}
+.ledger-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap;gap:24px}
+.ledger-heading{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);color:#fff}
+.ledger-subline{font-family:var(--sans);font-size:.9rem;color:rgba(255,255,255,.8);margin-top:6px;max-width:560px}
+.filter-group{display:flex;flex-direction:column;gap:10px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.filter-pill{font-family:var(--mono);font-size:10px;font-weight:600;padding:7px 14px;border-radius:100px;letter-spacing:.03em;transition:all .2s;text-transform:uppercase;border:1.5px solid transparent}
+.filter-pill.light{background:#fff;color:var(--ink)}
+.filter-pill.dark{background:var(--ink);color:#fff}
+.filter-pill.lime-bg{background:var(--lime);color:var(--ink)}
+.filter-pill.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.filter-pill:hover,.filter-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filter-pill.active.lime-bg{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:1100px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.card-grid{grid-template-columns:1fr}}
+.card-full-width{grid-column:1/-1}
+
+/* Account Card */
+.account-card{background:#fff;border-radius:16px;border:1.5px solid var(--ink);padding:28px 24px 0;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s;min-width:0;box-sizing:border-box}
+.account-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.card-index{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--ink);opacity:.85}
+.card-sticker{font-family:var(--mono);font-size:9px;font-weight:700;padding:5px 12px;border-radius:6px;letter-spacing:.04em;text-transform:uppercase;display:inline-block;white-space:nowrap}
+.sticker-lime{background:var(--lime);color:var(--ink);transform:rotate(3deg)}
+.sticker-marigold{background:var(--marigold);color:var(--ink);transform:rotate(-2deg)}
+.sticker-coral{background:var(--coral);color:#fff;transform:rotate(3deg)}
+.sticker-blue{background:var(--light-blue);color:var(--ink);transform:rotate(-2deg)}
+.sticker-dark{background:var(--ink);color:#fff;transform:rotate(3deg)}
+
+.card-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.startup-name{font-family:var(--sans);font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.vc-pill{font-family:var(--mono);font-size:9px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--ink);color:#fff;letter-spacing:.04em}
+.score-chip{font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;border:1.5px solid var(--ink);letter-spacing:.02em}
+
+.motion-pill{font-family:var(--mono);font-size:9.5px;font-weight:700;padding:5px 14px;border-radius:100px;letter-spacing:.04em;display:inline-block;margin-bottom:14px;text-transform:uppercase}
+.motion-warm{background:var(--lime);color:var(--ink)}
+.motion-direct{background:var(--cobalt);color:#fff}
+.motion-dinner{background:#1E3A8A;color:#fff}
+.motion-disqualified{background:var(--ink);color:#fff}
+
+.hero-stat{font-family:var(--sans);font-size:1.6rem;font-weight:800;color:var(--ink);line-height:1.1}
+.sub-metric{font-family:var(--mono);font-size:10px;color:#44403C;margin-top:4px;letter-spacing:.02em}
+.operator-note{font-family:var(--serif);font-style:italic;font-size:.88rem;color:#444;line-height:1.45;margin:14px 0 18px;flex:1}
+
+.card-actions{border-top:1px solid var(--hairline);padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card-btn{font-family:var(--mono);font-size:10px;font-weight:600;padding:7px 14px;border-radius:8px;letter-spacing:.03em;transition:all .2s;text-transform:uppercase;white-space:nowrap}
+.btn-dossier{background:var(--ink);color:#fff}.btn-dossier:hover{background:#333}
+.btn-router{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}.btn-router:hover{background:var(--ink);color:#fff}
+.btn-copy{background:var(--lime);color:var(--ink)}.btn-copy:hover{background:#b8ef00}
+.btn-copy.copied{background:var(--lime);color:var(--ink)}
+
+/* Competitive Alert */
+.comp-alert{background:var(--ink);border-radius:16px;padding:28px 28px;display:flex;align-items:flex-start;gap:16px;box-sizing:border-box;width:100%;margin-top:24px}
+/* Card 07 full-width — same vertical layout as other cards, just spans all columns */
+.card-full-width{max-width:100%;overflow:hidden;box-sizing:border-box}
+.comp-badge{font-family:var(--mono);font-size:9px;font-weight:700;padding:5px 12px;border-radius:100px;background:var(--lime);color:var(--ink);white-space:nowrap;letter-spacing:.04em;flex-shrink:0}
+.comp-text{font-family:var(--sans);font-size:.85rem;color:rgba(255,255,255,.85);line-height:1.55}
+
+/* ───── BAND 3: ROUTER ───── */
+.router{background:var(--jet);padding:64px 48px;position:relative;overflow:hidden}
+.router::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.router-header{position:relative;margin-bottom:40px}
+.router-heading{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);color:#fff}
+.router-subline{font-family:var(--sans);font-size:.85rem;color:var(--stone);margin-top:6px;max-width:620px}
+
+.preset-strip{display:flex;gap:8px;margin-bottom:36px;flex-wrap:wrap;position:relative}
+.preset-pill{font-family:var(--mono);font-size:10px;font-weight:600;padding:8px 16px;border-radius:100px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border:1.5px solid transparent;letter-spacing:.03em;transition:all .25s;text-transform:uppercase}
+.preset-pill:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.preset-pill.active{color:var(--lime);border-color:var(--lime)}
+
+.router-console{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative}
+@media(max-width:1023px){.router-console{grid-template-columns:1fr}}
+
+/* Switch Panel */
+.switch-panel{display:flex;flex-direction:column;gap:12px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border-radius:12px;padding:14px 18px;border:1.5px solid rgba(255,255,255,.08);transition:border-color .3s}
+.switch-row.gate-off{border-color:var(--vermilion)}
+.switch-label{font-family:var(--sans);font-size:.8rem;color:rgba(255,255,255,.8);flex:1;margin-right:12px;line-height:1.3}
+.switch-label .pts{font-family:var(--mono);font-size:10px;color:var(--lime);margin-left:6px}
+.switch-label .pts.gate-pts{color:var(--vermilion)}
+.toggle{position:relative;width:48px;height:26px;border-radius:13px;background:rgba(255,255,255,.12);transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--lime)}
+.toggle.on.gate-toggle{background:var(--lime)}
+.toggle .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.toggle.on .knob{transform:translateX(22px)}
+
+/* Telemetry */
+.telemetry{display:flex;flex-direction:column;gap:24px}
+.score-readout{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.score-big{font-family:var(--mono);font-size:clamp(3rem,5vw,4.5rem);font-weight:700;line-height:1}
+.score-big.lime{color:var(--lime)}
+.score-big.red{color:var(--vermilion)}
+.score-motion{display:flex;flex-direction:column;gap:6px}
+.score-motion .motion-pill{margin:0}
+.routing-rationale{font-family:var(--sans);font-size:.82rem;color:var(--stone);line-height:1.5}
+
+/* Flow Graph */
+.flow-graph{display:flex;align-items:center;gap:0;padding:16px 0;overflow-x:auto}
+.flow-node{font-family:var(--mono);font-size:9px;font-weight:600;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);text-align:center;white-space:nowrap;transition:all .3s;letter-spacing:.03em;text-transform:uppercase;min-width:90px}
+.flow-node.active{border-color:var(--lime);color:var(--lime);box-shadow:0 0 16px rgba(200,255,0,.15)}
+.flow-node.gate-fail{border-color:var(--vermilion);color:var(--vermilion);box-shadow:0 0 16px rgba(255,59,29,.2)}
+.flow-node.cobalt{border-color:var(--cobalt);color:var(--cobalt);box-shadow:0 0 16px rgba(37,99,235,.15)}
+.flow-connector{width:28px;height:2px;background:rgba(255,255,255,.12);flex-shrink:0}
+.flow-connector.active{background:var(--lime)}
+.flow-connector.gate-fail{background:var(--vermilion)}
+
+/* Output Switcher */
+.output-switcher{margin-top:8px}
+.output-tabs{display:flex;gap:6px;margin-bottom:12px}
+.output-tab{font-family:var(--mono);font-size:10px;font-weight:600;padding:6px 14px;border-radius:100px;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.12);transition:all .2s;text-transform:uppercase;letter-spacing:.03em}
+.output-tab.active{color:var(--lime);border-color:var(--lime)}
+.output-tab:hover{color:#fff}
+.output-content{background:rgba(0,0,0,.3);border-radius:12px;padding:16px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.75);line-height:1.6;max-height:260px;overflow-y:auto;position:relative}
+.output-content pre{white-space:pre-wrap;word-break:break-word}
+.copy-json-btn{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:9px;font-weight:600;padding:5px 12px;border-radius:6px;background:var(--lime);color:var(--ink);letter-spacing:.03em;text-transform:uppercase;transition:all .2s}
+.copy-json-btn:hover{background:#b8ef00}
+.slack-card{background:rgba(255,255,255,.06);border-radius:8px;padding:14px;border-left:3px solid var(--lime)}
+.slack-card .slack-title{font-family:var(--sans);font-size:.85rem;font-weight:700;color:#fff;margin-bottom:6px}
+.slack-card .slack-field{margin-top:6px}
+.slack-card .slack-field-label{font-family:var(--mono);font-size:9px;font-weight:600;color:var(--stone);text-transform:uppercase;letter-spacing:.04em}
+.slack-card .slack-field-value{font-family:var(--sans);font-size:.82rem;color:rgba(255,255,255,.8);margin-top:2px}
+
+/* ───── BAND 4: TEARDOWN ───── */
+.teardown{background:var(--charcoal);padding:64px 48px}
+.teardown-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap;gap:24px}
+.teardown-heading{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);color:#fff}
+.teardown-subline{font-family:var(--sans);font-size:.85rem;color:var(--stone);margin-top:6px;max-width:560px}
+
+.diff-toggle{display:flex;align-items:center;gap:0;border-radius:100px;overflow:hidden;border:1.5px solid rgba(255,255,255,.15)}
+.diff-btn{font-family:var(--mono);font-size:10px;font-weight:600;padding:10px 20px;letter-spacing:.03em;transition:all .3s;text-transform:uppercase;white-space:nowrap}
+.diff-btn.current.active{background:var(--vermilion);color:#fff}
+.diff-btn.fixed.active{background:var(--lime);color:var(--ink)}
+.diff-btn:not(.active){background:transparent;color:rgba(255,255,255,.5)}
+
+/* UI Mockup */
+.ui-mockup-container{max-width:640px;margin:0 auto 40px;position:relative}
+.ui-mockup{background:#fff;border-radius:16px;padding:28px 24px;color:var(--ink);position:relative;box-shadow:0 12px 48px rgba(0,0,0,.3)}
+.mock-header{font-family:var(--sans);font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-wrap:break-word;word-break:break-word;max-width:100%}
+.mock-dropdown{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:6px;background:#f3f3f3;border:1px solid var(--hairline);color:var(--ink)}
+.mock-field{margin-bottom:14px}
+.mock-label{font-family:var(--sans);font-size:.78rem;font-weight:600;color:#666;margin-bottom:4px}
+.mock-input{font-family:var(--mono);font-size:.85rem;padding:8px 12px;border-radius:8px;border:1.5px solid var(--hairline);background:#fafafa;width:100%;color:var(--ink)}
+.mock-input.broken{border-color:var(--vermilion)}
+.mock-question{font-family:var(--sans);font-size:.82rem;color:#444;margin-bottom:14px;line-height:1.4}
+.mock-question .typo{color:var(--vermilion);text-decoration:underline wavy var(--vermilion)}
+.mock-toast{font-family:var(--sans);font-size:.8rem;padding:12px 16px;border-radius:8px;margin-top:16px}
+.mock-toast.broken{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
+.mock-toast.fixed{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+
+/* Leak Callouts */
+.leak-callout{font-family:var(--mono);font-size:8.5px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--vermilion);color:#fff;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;flex-shrink:0}
+.fix-callout{font-family:var(--mono);font-size:8.5px;font-weight:700;padding:4px 10px;border-radius:100px;background:var(--lime);color:var(--ink);letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;flex-shrink:0}
+.mock-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+
+/* Fixed-state elements */
+.mock-track-switcher{display:flex;gap:0;border-radius:100px;overflow:hidden;border:1.5px solid var(--ink);margin-bottom:16px;width:fit-content}
+.mock-track-btn{font-family:var(--mono);font-size:9px;font-weight:600;padding:6px 14px;letter-spacing:.03em;text-transform:uppercase}
+.mock-track-btn.active{background:var(--ink);color:#fff}
+.mock-track-btn:not(.active){background:transparent;color:var(--ink)}
+.mock-unit-row{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.mock-unit-input{font-family:var(--mono);font-size:.85rem;padding:8px 12px;border-radius:8px;border:1.5px solid var(--lime);background:#F7FEE7;width:80px;color:var(--ink)}
+.mock-unit-select{font-family:var(--mono);font-size:10px;padding:6px 10px;border-radius:6px;border:1.5px solid var(--lime);background:#F7FEE7;color:var(--ink)}
+.mock-signal-field{border:1.5px dashed var(--lime);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.mock-signal-label{font-family:var(--sans);font-size:.78rem;font-weight:600;color:#065F46;margin-bottom:4px}
+.mock-signal-url{font-family:var(--mono);font-size:10px;color:var(--cobalt)}
+
+/* Missing field dashed box */
+.mock-missing{border:2px dashed var(--vermilion);border-radius:8px;padding:10px 14px;margin-bottom:14px;text-align:center}
+.mock-missing-text{font-family:var(--mono);font-size:10px;color:var(--vermilion);font-weight:600;letter-spacing:.03em}
+
+/* Patch Log */
+.patch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:32px}
+@media(max-width:900px){.patch-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.patch-grid{grid-template-columns:1fr 1fr}}
+.patch-card{background:rgba(255,255,255,.04);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.08)}
+.patch-num{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:var(--lime);margin-bottom:8px}
+.patch-label{font-family:var(--sans);font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.patch-value{font-family:var(--sans);font-size:.78rem;color:rgba(255,255,255,.75);line-height:1.4}
+
+.brand-callout{background:rgba(255,255,255,.04);border-radius:12px;padding:20px 24px;border:1px solid rgba(255,255,255,.08)}
+.brand-callout-title{font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--lime);margin-bottom:6px;text-transform:uppercase;letter-spacing:.03em}
+.brand-callout-text{font-family:var(--sans);font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.5}
+
+/* ───── BAND 5: FOOTER ───── */
+.footer{background:var(--cream);padding:48px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px}
+.footer-signoff{font-family:var(--serif);font-size:clamp(1rem,1.6vw,1.3rem);color:var(--ink);max-width:480px;line-height:1.3}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.footer-link{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px;letter-spacing:.02em;transition:color .2s}
+.footer-link:hover{color:var(--vermilion)}
+.footer-verify{font-family:var(--mono);font-size:10px;color:#44403C;line-height:1.5;margin-top:16px;width:100%}
+
+/* ───── MODAL ───── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-drawer{position:fixed;top:0;right:-520px;width:min(500px,90vw);height:100vh;background:#fff;z-index:201;transition:right .35s ease;overflow-y:auto;padding:36px 32px}
+.modal-drawer.open{right:0}
+.modal-close{position:absolute;top:16px;right:16px;font-size:1.4rem;color:var(--ink);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f3f3f3;transition:background .2s}
+.modal-close:hover{background:var(--hairline)}
+.modal-title{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin-bottom:24px}
+.modal-section{margin-bottom:20px}
+.modal-section-label{font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--stone);margin-bottom:6px}
+.modal-section-text{font-family:var(--sans);font-size:.85rem;color:#444;line-height:1.55}
+.modal-outreach{background:#F7FEE7;border-radius:10px;padding:16px;margin-top:16px;border:1px solid #D9F99D}
+.modal-outreach-text{font-family:var(--sans);font-size:.85rem;color:var(--ink);line-height:1.5;font-style:italic}
+.modal-outreach-label{font-family:var(--mono);font-size:9px;font-weight:600;text-transform:uppercase;color:#65A30D;margin-bottom:6px;letter-spacing:.04em}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:768px){
+.hero{padding:24px}
+.hero-split{flex-direction:column;gap:32px}
+.hero-left,.hero-right{flex:1 1 100%}
+.hero-right{grid-template-columns:repeat(2,1fr)}
+.topnav{position:relative;padding:12px 24px;flex-wrap:wrap;justify-content:center;background:var(--cream)}
+.ledger,.router,.teardown,.footer{padding:40px 24px}
+.router-console{grid-template-columns:1fr}
+.teardown-header{flex-direction:column}
+.patch-grid{grid-template-columns:1fr 1fr}
+.comp-alert{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ STICKY NAV ═══ -->
+<nav class="topnav" id="topnav">
+<button class="pill active" data-target="ledger" onclick="smoothNav('ledger')">01 / Signal Ledger</button>
+<button class="pill" data-target="router" onclick="smoothNav('router')">02 / RevOps Router</button>
+<button class="pill" data-target="teardown" onclick="smoothNav('teardown')">03 / app.mylynk.ai Teardown</button>
+</nav>
+
+<!-- ═══ BAND 1: HERO ═══ -->
+<section class="hero" id="hero">
+<div class="hero-top">
+<div class="hero-eyebrow">MYLYNK GTM BRIEFING ROOM<span class="mono-tag">FOR SUMANYU MADAAN · 23 DEC 2026</span></div>
+</div>
+<div class="hero-split">
+<div class="hero-left">
+<h1 class="hero-headline">You Said: Signals, RevOps, No Playbook. So I Shipped One.</h1>
+<p class="hero-sub">Seven accounts live-verified across Peak XV, Z47, General Catalyst, and Stellaris—paired with a deterministic signal router and a live UI diff of app.mylynk.ai.</p>
+</div>
+<div class="hero-right">
+<div class="kpi-cell"><div class="kpi-num">7</div><div class="kpi-label">VC-Backed Accounts</div></div>
+<div class="kpi-cell"><div class="kpi-num">2</div><div class="kpi-label">Warm Mutuals</div></div>
+<div class="kpi-cell"><div class="kpi-num">3</div><div class="kpi-label">Agency Spend</div></div>
+<div class="kpi-cell"><div class="kpi-num">5</div><div class="kpi-label">Funnel Leaks</div></div>
+</div>
+</div>
+</section>
+
+<!-- ═══ BAND 2: LEDGER ═══ -->
+<section class="ledger" id="ledger">
+<div class="ledger-header">
+<div>
+<div class="ledger-heading">01 / THE LEDGER</div>
+<div class="ledger-subline">Oversized signal dossiers. Every headcount, agency spend, and mutual line verified 23 Dec 2026.</div>
+</div>
+<div class="filter-group">
+<div class="filter-row" id="motionFilters">
+<button class="filter-pill light active" data-motion="all">All (7)</button>
+<button class="filter-pill outline" data-motion="warm">Warm (2)</button>
+<button class="filter-pill outline" data-motion="direct">Direct Brief (3)</button>
+<button class="filter-pill outline" data-motion="dinner">Dinner (1)</button>
+<button class="filter-pill outline" data-motion="skipped">Skipped (1)</button>
+</div>
+<div class="filter-row" id="vcFilters">
+<button class="filter-pill light active" data-vc="all">All VCs</button>
+<button class="filter-pill outline" data-vc="Z47">Z47</button>
+<button class="filter-pill outline" data-vc="General Catalyst">General Catalyst</button>
+<button class="filter-pill outline" data-vc="Peak XV">Peak XV</button>
+<button class="filter-pill outline" data-vc="Stellaris">Stellaris</button>
+</div>
+</div>
+</div>
+
+<div class="card-grid" id="cardGrid">
+<!-- Cards 01-07 injected by JS -->
+</div>
+<div id="compAlertContainer"></div>
+</section>
+
+<!-- ═══ BAND 3: ROUTER ═══ -->
+<section class="router" id="router">
+<div class="router-header">
+<div class="router-heading">02 / THE REVOPS ROUTER</div>
+<div class="router-subline">Deterministic signal-to-motion engine. LLMs extract raw facts; code enforces the geo gate so bad leads never hit your calendar.</div>
+</div>
+
+<div class="preset-strip" id="presetStrip">
+<button class="preset-pill active" data-preset="Trackk">Trackk</button>
+<button class="preset-pill" data-preset="Oolka">Oolka</button>
+<button class="preset-pill" data-preset="PineGap">PineGap</button>
+<button class="preset-pill" data-preset="Matiks">Matiks</button>
+<button class="preset-pill" data-preset="Superleap">Superleap</button>
+<button class="preset-pill" data-preset="Different">Different</button>
+<button class="preset-pill" data-preset="Curium">Curium</button>
+</div>
+
+<div class="router-console">
+<div class="switch-panel" id="switchPanel">
+<!-- Switches injected by JS -->
+</div>
+<div class="telemetry">
+<div class="score-readout">
+<div class="score-big lime" id="scoreBig">75 <span style="font-size:.5em;opacity:.5">/ 100</span></div>
+<div class="score-motion">
+<span class="motion-pill motion-warm" id="scoreMotion">WARM RE-ENGAGEMENT</span>
+<div class="routing-rationale" id="routingRationale">1st-degree network edge verified. Route directly to Sumanyu's personal LinkedIn DM instead of cold outbound.</div>
+</div>
+</div>
+<div class="flow-graph" id="flowGraph">
+<!-- Flow nodes injected by JS -->
+</div>
+<div class="output-switcher">
+<div class="output-tabs">
+<button class="output-tab active" data-output="slack" onclick="switchOutput('slack')">Slack #gtm-signals</button>
+<button class="output-tab" data-output="json" onclick="switchOutput('json')">n8n Webhook JSON</button>
+</div>
+<div id="outputSlack" class="output-content"></div>
+<div id="outputJson" class="output-content" style="display:none"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ═══ BAND 4: TEARDOWN ═══ -->
+<section class="teardown" id="teardown">
+<div class="teardown-header">
+<div>
+<div class="teardown-heading">03 / app.mylynk.ai TEARDOWN</div>
+<div class="teardown-subline">I didn't guess from your landing page. I applied via <wbr>/apply/1797914417055-euxtun0qv1 on 23 Dec and logged 5 leaks.</div>
+</div>
+<div class="diff-toggle">
+<button class="diff-btn current active" onclick="setDiff('current')">Current Live Flow (5 Leaks)</button>
+<button class="diff-btn fixed" onclick="setDiff('fixed')">Fixed Mylynk GTM Flow</button>
+</div>
+</div>
+
+<div class="ui-mockup-container">
+<div class="ui-mockup" id="uiMockup">
+<!-- Injected by JS -->
+</div>
+</div>
+
+<div class="patch-grid">
+<div class="patch-card">
+<div class="patch-num">01</div>
+<div class="patch-label">Observed</div><div class="patch-value">CTC fields show raw "0" / "10" with no currency or unit</div>
+<div class="patch-label" style="margin-top:8px">Impact</div><div class="patch-value">Recruiter cannot compare INR LPA vs USD vs monthly stipend</div>
+<div class="patch-label" style="margin-top:8px">Fix</div><div class="patch-value">Unit-locked dropdown: INR LPA + Intern/Monthly Stipend toggle</div>
+</div>
+<div class="patch-card">
+<div class="patch-num">02</div>
+<div class="patch-label">Observed</div><div class="patch-value">No portfolio, GitHub, or build URL field</div>
+<div class="patch-label" style="margin-top:8px">Impact</div><div class="patch-value">Zero proof-of-work signal captured at intake</div>
+<div class="patch-label" style="margin-top:8px">Fix</div><div class="patch-value">Optional URL field: "Link to 1 thing you built or shipped"</div>
+</div>
+<div class="patch-card">
+<div class="patch-num">03</div>
+<div class="patch-label">Observed</div><div class="patch-value">Fresher (0-1 YoE) applying to 3-8 YoE role</div>
+<div class="patch-label" style="margin-top:8px">Impact</div><div class="patch-value">DM-sourced candidates land in wrong client pool</div>
+<div class="patch-label" style="margin-top:8px">Fix</div><div class="patch-value">Track switcher: Internal @ Mylynk vs Portfolio Company</div>
+</div>
+<div class="patch-card">
+<div class="patch-num">04</div>
+<div class="patch-label">Observed</div><div class="patch-value">"if get selected?" — grammatical error in Q4</div>
+<div class="patch-label" style="margin-top:8px">Impact</div><div class="patch-value">Erodes professional credibility with senior candidates</div>
+<div class="patch-label" style="margin-top:8px">Fix</div><div class="patch-value">"Earliest start date if selected?"</div>
+</div>
+<div class="patch-card">
+<div class="patch-num">05</div>
+<div class="patch-label">Observed</div><div class="patch-value">Passive "keep an eye on your inbox" post-submit</div>
+<div class="patch-label" style="margin-top:8px">Impact</div><div class="patch-value">ATS black hole — no next step, no timeline</div>
+<div class="patch-label" style="margin-top:8px">Fix</div><div class="patch-value">Instant AI micro-screen CTA + 48h human review SLA</div>
+</div>
+</div>
+
+<div class="brand-callout">
+<div class="brand-callout-title">Brand Surface Separation</div>
+<div class="brand-callout-text">Public app.mylynk.ai links currently mix high-volume Tele-Collections roles with elite Series A Founding Eng/GTM roles while legacy "AI culture-fit" copy lingers in directories—split volume hiring onto a client-branded subdomain so Series A CTOs only see Mylynk's premium surface.</div>
+</div>
+</section>
+
+<!-- ═══ BAND 5: FOOTER ═══ -->
+<footer class="footer" id="footer">
+<div class="footer-signoff">Built in one evening by Chirag Lodhi — Founding GTM & AI Ops Builder (relocating to Bengaluru).</div>
+<div class="footer-links">
+<a href="https://chiraglodhi.github.io" target="_blank" class="footer-link">chiraglodhi.github.io</a>
+<a href="https://github.com/chiraglodhi" target="_blank" class="footer-link">GitHub</a>
+<a href="https://www.linkedin.com/in/chiraglodhi" target="_blank" class="footer-link">LinkedIn</a>
+<a href="mailto:chiraglodhi13@gmail.com" class="footer-link">chiraglodhi13@gmail.com</a>
+</div>
+<div class="footer-verify">Verification log: All 7 accounts verified manually on 23 Dec 2026 via live LinkedIn People/Jobs/Activity checks, Instahyre, Rippling, binary.so, and primary press releases. Zero fabricated data; zero automated LinkedIn scraping used.</div>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal-drawer" id="modalDrawer">
+<button class="modal-close" onclick="closeModal()">×</button>
+<div id="modalContent"></div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════
+const accounts = [
+{
+  id:'Trackk', index:'01', vc:'Z47', score:75, motion:'warm', motionLabel:'WARM RE-ENGAGEMENT',
+  sticker:{text:'SUMANYU MUTUAL',cls:'sticker-lime'},
+  heroStat:'35 BLR / 30 MH', subMetric:'$8M Series A (Dec 7) · Solo HC · Agency Spend',
+  operatorNote:'You already know their sole Human Capital lead Anindya J. Vrihaspati on LinkedIn. Fresh Z47 cash just hit a 35-person Bengaluru hub—ping her directly instead of going cold.',
+  toggles:[1,1,1,1,0,0,1],
+  dossier:{
+    evidence:'Raised $8M Series A led by Z47 on Dec 7, 2026 (with Lightspeed India, Info Edge Ventures). 69 associated members—35 in Bengaluru/Karnataka vs. 30 in Maharashtra. 0 LinkedIn Jobs posted; proven external recruiting agency spend on Instahyre (Anzy Careers).',
+    taSetup:'Solo Human Capital operator across 69 people: Anindya J. Vrihaspati ("Building Human Capital at Trackk").',
+    contact:'Anindya J. Vrihaspati (Human Capital) / Vedant Gupte (Founder)',
+    outreach:'"Anindya, congrats on the $8M Z47 round. Scaling a 35-person Bengaluru team as a solo HC lead right after Series A gets noisy fast—happy to take one hard Eng or Product brief off your plate this month so you only meet claim-verified finalists."'
+  }
+},
+{
+  id:'Oolka', index:'02', vc:'Z47', score:75, motion:'direct', motionLabel:'DIRECT BRIEF CAPTURE',
+  sticker:{text:'PAYING FREELANCER',cls:'sticker-marigold'},
+  heroStat:'+154% GROWTH', subMetric:'$45M Series B (Dec 10) · 3,415 binary.so Apps',
+  operatorNote:'Already paying a freelance recruiter alongside a 2-person TA team while 3,415 backend applications flood binary.so. Active overflow budget—pitch absorbing their hardest AI Engineer briefs.',
+  toggles:[1,1,0,1,1,1,0],
+  dossier:{
+    evidence:'Raised $45M Series B on Dec 10, 2026 (Bessemer, Prosus, returning Z47, Accel, Lightspeed). 51–200 employees in Bengaluru, +154% growth (Dec 2025–Nov 2026). 0 LinkedIn Jobs—hires off-platform via binary.so (3,415 applicants on SE/SSE Backend, 61 on AI/Senior AI Engineer, 298 on Associate Business Manager) and exec posts (Growth lead Sandesh Gupta and CFO Jatin Mazalcar hiring Head of Legal within the last week).',
+    taSetup:'2-person in-house TA (TA Lead Maroof Saifi + generalist Recruiter Nivetha Velu) ALREADY supplemented by Freelance Recruiter Sharrathapriya Chandrakumar.',
+    contact:'Utkrishta Kumar (Founder & CEO) / Maroof Saifi (TA Lead)',
+    outreach:'"Utkrishta, congrats on the $45M Series B. Noticed your team is already leaning on freelance recruiting while sifting through 3,400+ binary.so applications—we can absorb your hardest AI Engineer briefs and hand Maroof claim-verified shortlists instead of raw CVs."'
+  }
+},
+{
+  id:'PineGap', index:'03', vc:'Stellaris', score:75, motion:'direct', motionLabel:'DIRECT BRIEF CAPTURE',
+  sticker:{text:'AGENCY SPEND',cls:'sticker-marigold'},
+  heroStat:'13 BLR ROLES', subMetric:'$8M Series A (Aug 2026) · 0 In-House TA',
+  operatorNote:'Zero recruiters across 34 people, yet 13 live Bangalore roles on Instahyre—with AI Engineer already outsourced to Magna Hire. Proven agency buyer with zero internal coverage.',
+  toggles:[1,1,1,1,0,1,0],
+  dossier:{
+    evidence:'Raised $8M Series A led by Stellaris Venture Partners (Aug 2026; Inventus Capital, SVQ, DeVC). 34 associated members (24 US, 10 India). 0 LinkedIn Jobs, but 13 active Bangalore roles on Instahyre (AI Engineer, Backend, US-Market Sr. AE, BDR/SDR)—with Bangalore AI Engineer posted via external agency Magna Hire.',
+    taSetup:'0 internal TA, Recruiter, or HR staff across all 34 associated members.',
+    contact:'Ankit Varmani / Deepak Sharma (Co-Founders)',
+    outreach:'"Ankit, noticed PineGap has zero in-house TA and is already using external agencies for your Bangalore AI Engineer and US-market AE build-out. We specialize in VC-backed Bengaluru AI & GTM briefs with claim-verified shortlists—open to running one parallel search?"'
+  }
+},
+{
+  id:'Matiks', index:'04', vc:'General Catalyst', score:70, motion:'warm', motionLabel:'WARM RE-ENGAGEMENT',
+  sticker:{text:'SUMANYU MUTUAL',cls:'sticker-lime'},
+  heroStat:'+149% GROWTH', subMetric:'$10M Pre-Series A (Oct 26) · 0 TA / 97 Staff',
+  operatorNote:'You are already connected to Sudhanshu Bhatia. He just vented about candidates faking fancy-company claims—lead with claim-verification + an Indiranagar dinner invite, NOT a cold agency pitch.',
+  toggles:[1,1,1,0,0,1,1],
+  dossier:{
+    evidence:'Raised $10M Pre-Series A led by General Catalyst (Oct 26, 2026; Info Edge, Tanglin, Untitled). 97 associated members (36 in Bengaluru), +149% employee growth. #3 LinkedIn Top Startups India 2026. 0 LinkedIn Jobs posted.',
+    taSetup:'0 dedicated TA, Recruiter, or HR staff across 97 associated members. Sudhanshu also noted ~2mo ago firing an external marketing agency to go in-house—so generic agency outreach will bounce.',
+    contact:'Sudhanshu Bhatia (Co-Founder)',
+    outreach:'"Sudhanshu, saw your post on candidates inflating fancy-company claims—that exact resume-signal gap is why we built claim-verification reports into Mylynk. Would love to host you at our next 8-person Indiranagar founder dinner ahead of your Q1 US push."'
+  }
+},
+{
+  id:'Superleap', index:'05', vc:'Peak XV', score:60, motion:'direct', motionLabel:'DIRECT BRIEF CAPTURE',
+  sticker:{text:'CEO TIME BLEED',cls:'sticker-coral'},
+  heroStat:'5 CEO POSTS / 30D', subMetric:'₹36 Cr Pre-Series A · +54% Growth · 100+ Apps',
+  operatorNote:'They DO have internal TA, so don\'t pitch "no recruiter." Pitch Easy Apply noise—promoted Bengaluru SDR crossed 100+ clicks and CEO Subham still pushed 5 hiring posts this month.',
+  toggles:[1,1,0,0,1,1,0],
+  dossier:{
+    evidence:'Raised ₹36 Cr Pre-Series A led by Peak XV\'s Surge (Aug 2026; Gruhas, Supermorpheus). 51–200 employees, +54% growth, Bengaluru HQ. Shipped Lexis 1 STT (1w ago) & Voice AI Agents (4w ago). 4 active Easy Apply roles: Bengaluru SDR (Promoted, reposted 1w ago, 100+ applicants), Sr. Brand & Content (reposted 1w ago), Sr. Designer (open 1mo), Enterprise AE.',
+    taSetup:'Internal People/TA exists (Vishnuprasad V, Muskan Gulwaney, Umer Khan), yet CEO Subham Kumar Boundia still personally posted/reposted hiring calls 5 times in the last 30 days (including 5 days ago for outbound SDRs).',
+    contact:'Subham Kumar Boundia (Co-Founder & CEO)',
+    outreach:'"Subham, saw you\'ve personally pushed 5 hiring posts this month while your promoted Bengaluru SDR listing crossed 100+ Easy Apply clicks. If your TA team is sifting through noisy outbound resumes, we can run an AI-screened shortlist for your SDR/AE pod this week."'
+  }
+},
+{
+  id:'Different', index:'06', vc:'General Catalyst', score:60, motion:'dinner', motionLabel:'FOUNDER DINNER INVITE',
+  sticker:{text:'OPEN TALENT SEAT',cls:'sticker-blue'},
+  heroStat:'10 LIVE ROLES', subMetric:'$48M Seed (Oct 20) · SF + BLR Hub',
+  operatorNote:'2x unicorn CEO Ajeet Singh is personally anchored on SF GTM hires while their Bangalore Eng/PM build-out ramps up with an unseated Talent lead. They love intimate dinners—invite CTO Abhinav.',
+  toggles:[1,1,1,0,0,1,0],
+  dossier:{
+    evidence:'Raised $48M Seed led by General Catalyst & Lightspeed (Oct 20, 2026). 67 associated members; SF HQ with official Bangalore, Karnataka office. 10 live roles across SF & Bangalore (Full Stack BLR, AI PM BLR, UX Designer BLR) plus open Founder\'s Office Talent seat in SF. CEO Ajeet Singh posted 23h ago for Founding Growth Marketer SF and noted personally hiring 2 SF roles.',
+    taSetup:'Internal Founder\'s Office Talent lead role is still open while Bangalore engineering/product reqs scale in parallel.',
+    contact:'Abhinav Yajurvedi (Co-Founder & CTO) / Ajeet Singh (CEO)',
+    outreach:'"Abhinav, saw Different is scaling 10 roles across SF and Bangalore while Ajeet is personally driving the SF GTM hires. Would love to host you at our next 8-person Indiranagar engineering/founder dinner and help bridge Q1 Bangalore sourcing."'
+  }
+},
+{
+  id:'Curium', index:'07', vc:'General Catalyst', score:30, motion:'skipped', motionLabel:'DISQUALIFIED · WATCHLIST',
+  sticker:{text:'SF-ONLY · SKIP',cls:'sticker-dark'},
+  heroStat:'11 US / 2 INDIA', subMetric:'$9M Seed (Dec 9) · Negative Control',
+  operatorNote:'Press claimed "most engineers in Bengaluru," but live LinkedIn shows 11 US vs. 2 India and SF-only Ashby roles ($180K–$250K). Kept intentionally to prove we filter out noisy PR headlines.',
+  toggles:[0,1,1,0,0,0,0],
+  dossier:{
+    evidence:'Raised $9M Seed led by General Catalyst (Dec 9, 2026; Nexus, Vicus). Live LinkedIn check shows 14 associated members (11 US, 2 India). Both open Ashby/LinkedIn roles are SF On-Site ($200K–$250K Senior AI Engineer open 2mo with 100+ clicks; $180K–$230K Founding Forward Deployed Strategist 1w ago).',
+    taSetup:'0 internal TA/HR staff. Automated re-entry rule triggers only when >=2 Bengaluru roles appear on Ashby.',
+    contact:'Ameet Deshpande (Co-Founder) — Re-check Q2 2027',
+    outreach:'[DO NOT OUTREACH YET — Automated re-entry rule triggers only when >=2 Bengaluru roles appear on Curium\'s Ashby board.]'
+  }
+}
+];
+
+const signalLabels = [
+  {name:'Confirmed Bengaluru Hub (≥10 BLR Staff or Live BLR Roles)',pts:'+20 Base · FAIL = Cap 30',isGate:true},
+  {name:'Target VC Round (Peak XV / Z47 / GC / Stellaris, Aug–Dec 2026)',pts:'+15'},
+  {name:'TA Bottleneck (Zero TA, Solo HC, or Open Talent Seat)',pts:'+15'},
+  {name:'Proven External Spend (Agency or Freelance Recruiter)',pts:'+15'},
+  {name:'Founder Time Bleed or Screening Noise (100+ Apps / Exec Posts)',pts:'+15'},
+  {name:'High Velocity (>50% YoY Growth or 10+ Open Roles)',pts:'+10'},
+  {name:'Sumanyu 1st-Degree Warm Connection',pts:'+10 · Overrides to Warm'}
+];
+
+// ════════════════════════════════════════
+// RENDER CARDS
+// ════════════════════════════════════════
+function motionClass(m){return m==='warm'?'motion-warm':m==='direct'?'motion-direct':m==='dinner'?'motion-dinner':'motion-disqualified'}
+
+function renderCards(){
+  const grid=document.getElementById('cardGrid');
+  grid.innerHTML='';
+  accounts.forEach(a=>{
+    const card=document.createElement('div');
+    card.className='account-card'+(a.motion==='skipped'?' card-full-width':'');
+    card.dataset.motion=a.motion;
+    card.dataset.vc=a.vc;
+    card.innerHTML=`
+      <div class="card-top">
+        <div class="card-index">${a.index}</div>
+        <div class="card-sticker ${a.sticker.cls}">${a.sticker.text}</div>
+      </div>
+      <div class="card-name-row">
+        <span class="startup-name">${a.id}</span>
+        <span class="vc-pill">${a.vc}</span>
+        <span class="score-chip">${a.score}/100</span>
+      </div>
+      <span class="motion-pill ${motionClass(a.motion)}">${a.motionLabel}</span>
+      <div class="hero-stat">${a.heroStat}</div>
+      <div class="sub-metric">${a.subMetric}</div>
+      <div class="operator-note">Operator note: ${a.operatorNote}</div>
+      <div class="card-actions">
+        <div style="display:flex;gap:6px">
+          <button class="card-btn btn-dossier" onclick="openDossier('${a.id}')">Full Dossier</button>
+          <button class="card-btn btn-router" onclick="testInRouter('${a.id}')">Test in Router</button>
+        </div>
+        <button class="card-btn btn-copy" onclick="copyBrief(this,'${a.id}')">Copy Brief</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+  // Competitive alert block — placed OUTSIDE the grid in its own container
+  const compContainer=document.getElementById('compAlertContainer');
+  compContainer.innerHTML='';
+  const compEl=document.createElement('div');
+  compEl.className='comp-alert';
+  compEl.innerHTML=`<span class="comp-badge">COMPETITIVE RADAR · PEAK XV OVERLAP</span><div class="comp-text">Peak XV led a $3.71M Seed in Bengaluru AI-recruiting rival Kello (Dec 16, 2026; Surge 12; Mona Gandhi &amp; Subramanya Jingade)—on top of backing Round1 AI / Grapevine (Surge 11). Kello was explicitly excluded from prospects. Takeaway: Peak XV startups get warm intros to Kello/Grapevine by default, making Z47, General Catalyst, and Stellaris + Indiranagar founder dinners higher-leverage territory for Mylynk.</div>`;
+  compContainer.appendChild(compEl);
+}
+
+// ════════════════════════════════════════
+// FILTERS
+// ════════════════════════════════════════
+let activeMotion='all', activeVC='all';
+
+function applyFilters(){
+  document.querySelectorAll('.account-card').forEach(c=>{
+    const m=c.dataset.motion, v=c.dataset.vc;
+    const matchM=activeMotion==='all'||m===activeMotion;
+    const matchV=activeVC==='all'||v===activeVC;
+    c.style.display=(matchM&&matchV)?'':'none';
+  });
+}
+
+document.getElementById('motionFilters').addEventListener('click',e=>{
+  const btn=e.target.closest('.filter-pill');if(!btn)return;
+  activeMotion=btn.dataset.motion;
+  document.querySelectorAll('#motionFilters .filter-pill').forEach(p=>{p.classList.remove('active');p.classList.add('outline');p.classList.remove('light')});
+  btn.classList.add('active','light');btn.classList.remove('outline');
+  applyFilters();
+});
+document.getElementById('vcFilters').addEventListener('click',e=>{
+  const btn=e.target.closest('.filter-pill');if(!btn)return;
+  activeVC=btn.dataset.vc;
+  document.querySelectorAll('#vcFilters .filter-pill').forEach(p=>{p.classList.remove('active');p.classList.add('outline');p.classList.remove('light')});
+  btn.classList.add('active','light');btn.classList.remove('outline');
+  applyFilters();
+});
+
+// ════════════════════════════════════════
+// MODAL
+// ════════════════════════════════════════
+function openDossier(id){
+  const a=accounts.find(x=>x.id===id);if(!a)return;
+  const d=a.dossier;
+  const isDoNotOutreach=a.motion==='skipped';
+  document.getElementById('modalContent').innerHTML=`
+    <div class="modal-title">${a.id} — Full Dossier</div>
+    <div class="modal-section"><div class="modal-section-label">Verified Evidence</div><div class="modal-section-text">${d.evidence}</div></div>
+    <div class="modal-section"><div class="modal-section-label">TA/HR Setup</div><div class="modal-section-text">${d.taSetup}</div></div>
+    <div class="modal-section"><div class="modal-section-label">Primary Contact</div><div class="modal-section-text">${d.contact}</div></div>
+    <div class="modal-outreach"><div class="modal-outreach-label">${isDoNotOutreach?'Automated Re-Entry Rule':'Trigger Outreach Brief'}</div><div class="modal-outreach-text">${d.outreach}</div></div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalDrawer').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('modalDrawer').classList.remove('open');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// ════════════════════════════════════════
+// COPY BRIEF
+// ════════════════════════════════════════
+function copyBrief(btn,id){
+  const a=accounts.find(x=>x.id===id);if(!a)return;
+  navigator.clipboard.writeText(a.dossier.outreach).then(()=>{
+    btn.textContent='COPIED';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='COPY BRIEF';btn.classList.remove('copied')},2000);
+  });
+}
+
+// ════════════════════════════════════════
+// ROUTER ENGINE
+// ════════════════════════════════════════
+let toggleState=[1,1,1,1,0,0,1]; // Default: Trackk
+
+function renderSwitches(){
+  const panel=document.getElementById('switchPanel');
+  panel.innerHTML='';
+  signalLabels.forEach((s,i)=>{
+    const on=toggleState[i];
+    const row=document.createElement('div');
+    row.className='switch-row'+(s.isGate&&!on?' gate-off':'');
+    row.innerHTML=`
+      <div class="switch-label">${s.isGate?'<strong>Hard Gate:</strong> ':'Signal '+(s.isGate?'':i)+': '}${s.name}<span class="pts${s.isGate?' gate-pts':''}">${s.pts}</span></div>
+      <div class="toggle ${on?'on':''} ${s.isGate?'gate-toggle':''}" data-idx="${i}"><div class="knob"></div></div>`;
+    panel.appendChild(row);
+  });
+  panel.querySelectorAll('.toggle').forEach(t=>{
+    t.addEventListener('click',()=>{
+      const idx=parseInt(t.dataset.idx);
+      toggleState[idx]=toggleState[idx]?0:1;
+      // Clear active preset
+      document.querySelectorAll('.preset-pill').forEach(p=>p.classList.remove('active'));
+      renderSwitches();
+      recalcScore();
+    });
+  });
+}
+
+function recalcScore(){
+  const gate=toggleState[0];
+  const pts=[0,15,15,15,15,10,10];
+  let otherSum=0;
+  for(let i=1;i<7;i++){if(toggleState[i])otherSum+=pts[i]}
+  let score,motion,motionLabel,rationale;
+  if(!gate){
+    score=Math.min(otherSum,30);
+    motion='skipped';motionLabel='DISQUALIFIED · WATCHLIST';
+    rationale='Blocked by Bengaluru Geo Gate. Press headlines never reach Sumanyu\'s calendar until local hiring or ≥10 Bengaluru headcount is confirmed.';
+  }else{
+    score=20+otherSum;
+    if(toggleState[6]){
+      motion='warm';motionLabel='WARM RE-ENGAGEMENT';
+      rationale='1st-degree network edge verified. Route directly to Sumanyu\'s personal LinkedIn DM instead of cold outbound.';
+    }else if(toggleState[3]||toggleState[4]){
+      motion='direct';motionLabel='DIRECT BRIEF CAPTURE';
+      rationale='Proven external budget or acute screening drag detected. Pitch one parallel claim-verified shortlist this week.';
+    }else{
+      motion='dinner';motionLabel='FOUNDER DINNER INVITE';
+      rationale='Fresh capital and upcoming hiring ramp without acute req panic yet. Warm up via an 8-person Indiranagar founder dinner.';
+    }
+  }
+  // Update UI
+  const sb=document.getElementById('scoreBig');
+  sb.innerHTML=score+' <span style="font-size:.5em;opacity:.5">/ 100</span>';
+  sb.className='score-big '+(motion==='skipped'?'red':'lime');
+
+  const sm=document.getElementById('scoreMotion');
+  sm.textContent=motionLabel;
+  sm.className='motion-pill '+motionClass(motion);
+
+  document.getElementById('routingRationale').textContent=rationale;
+
+  renderFlowGraph(gate,motion);
+  renderOutput(score,motion,motionLabel,rationale);
+}
+
+function renderFlowGraph(gate,motion){
+  const fg=document.getElementById('flowGraph');
+  const nodes=['01 SIGNAL','02 GEO GATE','03 SCORER','04 ROUTER','05 SLACK / NOTION'];
+  let html='';
+  nodes.forEach((n,i)=>{
+    let cls='flow-node';
+    if(!gate&&i===1)cls+=' gate-fail';
+    else if(!gate&&i>1)cls+=' ';
+    else if(motion==='direct'&&i>=3)cls+=' cobalt';
+    else cls+=' active';
+    html+=`<div class="${cls}">${n}</div>`;
+    if(i<nodes.length-1){
+      let cc='flow-connector';
+      if(!gate&&i>=1)cc+=' gate-fail';
+      else cc+=' active';
+      html+=`<div class="${cc}"></div>`;
+    }
+  });
+  fg.innerHTML=html;
+}
+
+function renderOutput(score,motion,motionLabel,rationale){
+  // Find matching account name from preset if any
+  const activePreset=document.querySelector('.preset-pill.active');
+  const name=activePreset?activePreset.dataset.preset:'Custom';
+  const a=accounts.find(x=>x.id===name);
+
+  // Slack card
+  const slackEl=document.getElementById('outputSlack');
+  slackEl.innerHTML=`<div class="slack-card">
+    <div class="slack-title">🔔 GTM Signal Alert — ${name}</div>
+    <div class="slack-field"><div class="slack-field-label">Score</div><div class="slack-field-value">${score} / 100</div></div>
+    <div class="slack-field"><div class="slack-field-label">Motion</div><div class="slack-field-value">${motionLabel}</div></div>
+    <div class="slack-field"><div class="slack-field-label">Routing Rationale</div><div class="slack-field-value">${rationale}</div></div>
+    ${a?`<div class="slack-field"><div class="slack-field-label">Contact</div><div class="slack-field-value">${a.dossier.contact}</div></div>`:''}
+  </div>`;
+
+  // JSON
+  const jsonObj={
+    startup:name,
+    score:score,
+    motion:motionLabel,
+    rationale:rationale,
+    gate_pass:!!toggleState[0],
+    signals:{
+      vc_round:!!toggleState[1],
+      ta_bottleneck:!!toggleState[2],
+      external_spend:!!toggleState[3],
+      founder_bleed:!!toggleState[4],
+      high_velocity:!!toggleState[5],
+      warm_connection:!!toggleState[6]
+    },
+    contact:a?a.dossier.contact:null,
+    timestamp:new Date().toISOString()
+  };
+  const jsonEl=document.getElementById('outputJson');
+  const jsonStr=JSON.stringify(jsonObj,null,2);
+  jsonEl.innerHTML=`<button class="copy-json-btn" onclick="copyJson(this)">Copy JSON</button><pre>${syntaxHighlight(jsonStr)}</pre>`;
+}
+
+function syntaxHighlight(json){
+  return json.replace(/(".*?")(\s*:\s*)/g,'<span style="color:#C8FF00">$1</span>$2')
+    .replace(/:\s*(".*?")/g,': <span style="color:#93C5FD">$1</span>')
+    .replace(/:\s*(true|false)/g,': <span style="color:#FDE047">$1</span>')
+    .replace(/:\s*(\d+)/g,': <span style="color:#FF5C77">$1</span>')
+    .replace(/:\s*(null)/g,': <span style="color:#9CA3AF">$1</span>');
+}
+
+function copyJson(btn){
+  const pre=btn.parentElement.querySelector('pre');
+  navigator.clipboard.writeText(pre.textContent).then(()=>{
+    btn.textContent='COPIED';setTimeout(()=>{btn.textContent='COPY JSON'},2000);
+  });
+}
+
+function switchOutput(type){
+  document.querySelectorAll('.output-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector(`.output-tab[data-output="${type}"]`).classList.add('active');
+  document.getElementById('outputSlack').style.display=type==='slack'?'':'none';
+  document.getElementById('outputJson').style.display=type==='json'?'':'none';
+}
+
+// Presets
+function loadPreset(id){
+  const a=accounts.find(x=>x.id===id);if(!a)return;
+  toggleState=[...a.toggles];
+  document.querySelectorAll('.preset-pill').forEach(p=>p.classList.remove('active'));
+  document.querySelector(`.preset-pill[data-preset="${id}"]`).classList.add('active');
+  renderSwitches();
+  recalcScore();
+}
+
+document.getElementById('presetStrip').addEventListener('click',e=>{
+  const btn=e.target.closest('.preset-pill');if(!btn)return;
+  loadPreset(btn.dataset.preset);
+});
+
+function testInRouter(id){
+  document.getElementById('router').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>loadPreset(id),400);
+}
+
+// ════════════════════════════════════════
+// TEARDOWN DIFF
+// ════════════════════════════════════════
+let diffState='current';
+
+function setDiff(state){
+  diffState=state;
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.diff-btn.${state}`).classList.add('active');
+  renderMockup();
+}
+
+function renderMockup(){
+  const mock=document.getElementById('uiMockup');
+  if(diffState==='current'){
+    mock.innerHTML=`
+      <div class="mock-row">
+        <div class="mock-header" style="margin-bottom:0">Founders Office / Founding GTM (3–8 YoE Portfolio Client PDF) <span class="mock-dropdown">Fresher (0-1 years)</span></div>
+        <span class="leak-callout">LEAK 03: DM-TO-CLIENT-POOL MISMATCH</span>
+      </div>
+      <div class="mock-row" style="align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <div class="mock-field">
+            <div class="mock-label">Current CTC</div>
+            <input class="mock-input broken" value="0" readonly>
+          </div>
+          <div class="mock-field" style="margin-top:8px">
+            <div class="mock-label">Expected CTC</div>
+            <input class="mock-input broken" value="10" readonly>
+          </div>
+        </div>
+        <span class="leak-callout">LEAK 01: NO UNIT (LPA vs INR vs USD)</span>
+      </div>
+      <div class="mock-row">
+        <div class="mock-missing"><div class="mock-missing-text">No Portfolio / GitHub / Build URL Field</div></div>
+        <span class="leak-callout">LEAK 02: ZERO SIGNAL CAPTURE</span>
+      </div>
+      <div class="mock-row">
+        <div style="flex:1;min-width:0">Q4: "What is the earliest you can join a company <span class="typo">if get selected?</span>"</div>
+        <span class="leak-callout">LEAK 04: COPY BUG</span>
+      </div>
+      <div class="mock-row">
+        <div class="mock-toast broken" style="flex:1;min-width:0">"Application submitted. Keep an eye on your inbox if shortlisted."</div>
+        <span class="leak-callout">LEAK 05: PASSIVE ATS BLACK HOLE</span>
+      </div>`;
+  }else{
+    mock.innerHTML=`
+      <div class="mock-row">
+        <div class="mock-track-switcher" style="flex:1;min-width:0">
+          <span class="mock-track-btn active">Internal @ Mylynk.ai</span>
+          <span class="mock-track-btn">Portfolio Company Network</span>
+        </div>
+        <span class="fix-callout">FIX 03: TRACK ROUTING</span>
+      </div>
+      <div class="mock-header">Founders Office / Founding GTM</div>
+      <div class="mock-row" style="align-items:flex-start">
+        <div style="flex:1;min-width:0">
+          <div class="mock-label">Compensation Range</div>
+          <div class="mock-unit-row">
+            <input class="mock-unit-input" value="5 - 6" readonly>
+            <select class="mock-unit-select"><option>INR LPA</option></select>
+            <select class="mock-unit-select"><option>Intern / Monthly Stipend</option></select>
+          </div>
+        </div>
+        <span class="fix-callout">FIX 01: UNIT-LOCKED</span>
+      </div>
+      <div class="mock-row">
+        <div class="mock-signal-field" style="flex:1;min-width:0">
+          <div class="mock-signal-label">Link to 1 thing you built or shipped (Optional, fast-tracks review)</div>
+          <div class="mock-signal-url">chiraglodhi.github.io/mylynk/</div>
+        </div>
+        <span class="fix-callout">FIX 02: SIGNAL CAPTURE</span>
+      </div>
+      <div class="mock-row">
+        <div style="flex:1;min-width:0">Q4: "Earliest start date if selected?"</div>
+        <span class="fix-callout">FIX 04: COPY FIXED</span>
+      </div>
+      <div class="mock-row">
+        <div class="mock-toast fixed" style="flex:1;min-width:0">"Received on Founding GTM Track · Start 3-min async Lynk voice micro-screen now or expect human review within 48h."</div>
+        <span class="fix-callout">FIX 05: AI-NATIVE CTA</span>
+      </div>`;
+  }
+}
+
+// ════════════════════════════════════════
+// NAV
+// ════════════════════════════════════════
+function smoothNav(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Active section highlighting
+const sections=['ledger','router','teardown'];
+function updateNav(){
+  const scrollY=window.scrollY+120;
+  let active='ledger';
+  sections.forEach(s=>{
+    const el=document.getElementById(s);
+    if(el&&el.offsetTop<=scrollY)active=s;
+  });
+  document.querySelectorAll('.topnav .pill').forEach(p=>{
+    p.classList.toggle('active',p.dataset.target===active);
+  });
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+renderCards();
+renderSwitches();
+recalcScore();
+renderMockup();
+</script>
+</body>
+</html>
