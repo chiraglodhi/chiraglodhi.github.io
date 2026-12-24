@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab0 — GTM Briefing Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--canvas:#111214;
+--surface:#17181B;
+--border:rgba(234,231,225,0.11);
+--border-active:rgba(200,169,106,0.45);
+--text-primary:#EAE7E1;
+--text-secondary:#9A968E;
+--text-meta:#68655F;
+--accent:#C8A96A;
+--font-headline:'Newsreader',Georgia,serif;
+--font-body:'DM Sans','Helvetica Neue',sans-serif;
+--font-mono:'IBM Plex Mono','Courier New',monospace;
+}
+html{scroll-behavior:smooth;background:var(--canvas);color:var(--text-primary)}
+body{font-family:var(--font-body);font-size:16px;line-height:1.6;background:var(--canvas);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+
+/* ── HEADER ── */
+.header{position:sticky;top:0;z-index:100;background:var(--canvas);border-bottom:1px solid var(--border);padding:0 clamp(20px,4vw,56px);height:52px;display:flex;align-items:center;justify-content:space-between}
+.header-brand{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-primary);white-space:nowrap}
+.header-nav{display:flex;align-items:center;gap:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase}
+.header-nav a{color:var(--text-secondary);transition:color 0.2s}
+.header-nav a:hover{color:var(--text-primary)}
+.header-nav .sep{color:var(--text-meta)}
+.header-nav .name{color:var(--text-meta)}
+
+/* ── SECTIONS ── */
+.section{padding:clamp(48px,8vw,96px) clamp(20px,4vw,56px)}
+.section+.section{border-top:1px solid var(--border)}
+
+/* ── SECTION 01: THESIS ── */
+.eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.headline{font-family:var(--font-headline);font-weight:400;font-size:clamp(2.4rem,4.8vw,4.2rem);line-height:1.08;color:var(--text-primary);margin-bottom:24px;max-width:900px}
+.headline em{font-style:italic;color:var(--accent)}
+.subhead{font-family:var(--font-body);font-size:clamp(15px,1.1vw,17px);line-height:1.65;color:var(--text-secondary);max-width:640px;margin-bottom:56px}
+
+.proof-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.proof-col{padding:28px 32px}
+.proof-col+.proof-col{border-left:1px solid var(--border)}
+.proof-num{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-meta);margin-bottom:10px}
+.proof-title{font-family:var(--font-headline);font-weight:500;font-size:16px;color:var(--text-primary);margin-bottom:8px}
+.proof-body{font-family:var(--font-body);font-size:14px;line-height:1.55;color:var(--text-secondary)}
+.proof-link{display:inline-block;margin-top:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;color:var(--accent);border-bottom:1px solid transparent;transition:border-color 0.2s}
+.proof-link:hover{border-bottom-color:var(--accent)}
+
+/* ── SECTION 02: DEAL ROOM ── */
+.deal-room{display:grid;grid-template-columns:40% 1fr;gap:0;min-height:600px}
+.deal-room-left{border-right:1px solid var(--border)}
+.deal-room-right{background:var(--surface);position:sticky;top:52px;align-self:start;max-height:calc(100vh - 52px);overflow-y:auto}
+
+.filter-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0}
+.filter-tab{font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-meta);padding:14px 20px;cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px;transition:color 0.2s,border-color 0.2s;white-space:nowrap;user-select:none}
+.filter-tab:hover{color:var(--text-secondary)}
+.filter-tab.active{color:var(--text-primary);border-bottom-color:var(--accent)}
+
+.account-queue{list-style:none}
+.account-row{padding:20px 24px;border-bottom:1px solid var(--border);cursor:pointer;border-left:2px solid transparent;transition:background 0.15s,border-color 0.15s}
+.account-row:hover{background:rgba(23,24,27,0.6)}
+.account-row.active{border-left-color:var(--accent);background:var(--surface)}
+.account-row-name{font-family:var(--font-headline);font-weight:500;font-size:17px;color:var(--text-primary);margin-bottom:4px}
+.account-row-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.account-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-meta)}
+.account-row-signal{font-family:var(--font-body);font-size:13px;line-height:1.5;color:var(--text-secondary)}
+
+/* Dossier panel */
+.dossier{padding:32px 36px}
+.dossier-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.dossier-name{font-family:var(--font-headline);font-weight:500;font-size:28px;color:var(--text-primary)}
+.dossier-motion{font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-meta);margin-left:16px}
+.copy-btn{font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-meta);background:none;border:1px solid var(--border);padding:6px 14px;cursor:pointer;border-radius:2px;transition:color 0.2s,border-color 0.2s;white-space:nowrap}
+.copy-btn:hover{color:var(--text-primary);border-color:var(--border-active)}
+.copy-btn.copied{color:var(--accent);border-color:var(--accent)}
+
+.wedge-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin:20px 0 0 0;padding:0}
+.wedge-tab{font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-meta);padding:12px 18px;cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px;transition:color 0.2s,border-color 0.2s;white-space:nowrap;user-select:none}
+.wedge-tab:hover{color:var(--text-secondary)}
+.wedge-tab.active{color:var(--text-primary);border-bottom-color:var(--accent)}
+
+.dossier-content{padding-top:24px}
+.dossier-block{margin-bottom:24px}
+.dossier-block:last-child{margin-bottom:0}
+.dossier-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-meta);margin-bottom:8px}
+.dossier-value{font-family:var(--font-body);font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.dossier-value strong{color:var(--text-primary);font-weight:500}
+.dossier-question{border-left:2px solid var(--accent);padding-left:16px;font-family:var(--font-body);font-size:14px;line-height:1.6;color:var(--text-secondary);font-style:italic}
+.dossier-receipt{font-family:var(--font-mono);font-size:12px;letter-spacing:0.02em;color:var(--accent);word-break:break-all}
+.dossier-receipt:hover{text-decoration:underline}
+
+.mena-guardrail{border:1px solid var(--border-active);padding:12px 16px;font-family:var(--font-body);font-size:13px;color:var(--accent);line-height:1.5;border-radius:2px;margin-bottom:24px}
+
+.dossier-hr{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ── SECTION 03: PUSHBACKS ── */
+.pushback-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0;margin-bottom:0}
+.pushback-tab{font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;color:var(--text-meta);padding:14px 20px;cursor:pointer;border-bottom:1px solid transparent;margin-bottom:-1px;transition:color 0.2s,border-color 0.2s;user-select:none}
+.pushback-tab:hover{color:var(--text-secondary)}
+.pushback-tab.active{color:var(--text-primary);border-bottom-color:var(--accent)}
+.pushback-content{padding:32px 0;max-width:720px}
+.pushback-objection{font-family:var(--font-headline);font-style:italic;font-size:20px;color:var(--text-primary);margin-bottom:16px;line-height:1.35}
+.pushback-counter{font-family:var(--font-body);font-size:15px;line-height:1.65;color:var(--text-secondary)}
+
+.governance-rail{border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px}
+.governance-col{padding:20px 24px}
+.governance-col+.governance-col{border-left:1px solid var(--border)}
+.governance-num{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.governance-text{font-family:var(--font-body);font-size:14px;color:var(--text-primary);line-height:1.5}
+.governance-sub{font-family:var(--font-mono);font-size:11px;color:var(--text-meta);letter-spacing:0.04em;margin-top:16px;text-transform:uppercase}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border);padding:20px clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-left{font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;color:var(--text-meta)}
+.footer-right{display:flex;gap:20px}
+.footer-right a{font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;color:var(--text-secondary);transition:color 0.2s}
+.footer-right a:hover{color:var(--text-primary)}
+
+.section-label{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-meta);margin-bottom:32px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .proof-strip{grid-template-columns:1fr}
+  .proof-col+.proof-col{border-left:none;border-top:1px solid var(--border)}
+  .deal-room{grid-template-columns:1fr}
+  .deal-room-right{position:static;max-height:none}
+  .deal-room-left{border-right:none;border-bottom:1px solid var(--border)}
+  .governance-rail{grid-template-columns:repeat(2,1fr)}
+  .governance-col:nth-child(3){border-left:none}
+  .governance-col:nth-child(n+3){border-top:1px solid var(--border)}
+  .header-nav{display:none}
+  .filter-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .wedge-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pushback-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:600px){
+  .governance-rail{grid-template-columns:1fr}
+  .governance-col+.governance-col{border-left:none;border-top:1px solid var(--border)}
+  .dossier{padding:24px 20px}
+  .dossier-top{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="header-brand">Lab0 — GTM Briefing Room</div>
+  <nav class="header-nav">
+    <a href="#thesis">01 Thesis</a>
+    <a href="#dealroom">02 Deal Room</a>
+    <a href="#pushbacks">03 SI Pushbacks</a>
+    <span class="sep">·</span>
+    <span class="name">Chirag Lodhi</span>
+  </nav>
+</header>
+
+<!-- ═══ SECTION 01: THESIS ═══ -->
+<section class="section" id="thesis">
+  <div class="eyebrow">YC P26 · Founder's Office / GTM Ops Brief · Dec 2026</div>
+  <h1 class="headline">Oracle migrations hide behind SI NDAs.<br><em>MENA SAP rollouts don't.</em></h1>
+  <p class="subhead">Oracle's 2037 EBS and PeopleSoft support extension keeps most Fusion migrations inside SI factories rather than public press releases—while MENA RISE with SAP rollouts are colliding directly with the Jan 1, 2027 UAE e-invoicing deadline. This briefing room turns both motions for <strong>[SI] powered by Lab0</strong> into founder-ready dossiers and partner counters.</p>
+
+  <div class="proof-strip">
+    <div class="proof-col">
+      <div class="proof-num">01 / SI Channel</div>
+      <div class="proof-title">Oracle Fusion (Deepest Track)</div>
+      <div class="proof-body">Co-deliver inside existing SI accelerators (Glide 4.0, Path-to-Cloud, ACT 4.0, WEGA) without displacing SI client ownership.</div>
+    </div>
+    <div class="proof-col">
+      <div class="proof-num">02 / Regulatory Wedge</div>
+      <div class="proof-title">UAE 5-Corner PINT AE</div>
+      <div class="proof-body">AED 50M+ businesses go live <strong style="color:var(--accent)">Jan 1, 2027</strong> across 12+ ERPs.</div>
+      <a class="proof-link" href="https://lab0.ai/case-studies/business-central-uae-e-invoicing" target="_blank" rel="noopener noreferrer">lab0.ai/case-studies/business-central-uae-e-invoicing ↗</a>
+    </div>
+    <div class="proof-col">
+      <div class="proof-num">03 / Delivery Proof</div>
+      <div class="proof-title">3 Months → 2 Weeks</div>
+      <div class="proof-body">Adobe AEM journey UAT compressed for a major bank.</div>
+      <a class="proof-link" href="https://lab0.ai/adobe-aem-implementation-partner-for-banks" target="_blank" rel="noopener noreferrer">lab0.ai/adobe-aem-implementation-partner-for-banks ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 02: DEAL ROOM ═══ -->
+<section class="section" id="dealroom">
+  <div class="section-label">02 — The 7-Account Deal Room</div>
+
+  <div class="deal-room">
+    <!-- LEFT: Account Queue -->
+    <div class="deal-room-left">
+      <div class="filter-tabs" id="filterTabs">
+        <div class="filter-tab active" data-filter="all">All (7)</div>
+        <div class="filter-tab" data-filter="si">SI Channel (4)</div>
+        <div class="filter-tab" data-filter="enterprise">Enterprise (3)</div>
+        <div class="filter-tab" data-filter="mena">MENA Wedge (2)</div>
+      </div>
+      <ul class="account-queue" id="accountQueue"></ul>
+    </div>
+
+    <!-- RIGHT: Executive Dossier -->
+    <div class="deal-room-right">
+      <div class="dossier" id="dossierPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 03: SI PUSHBACKS ═══ -->
+<section class="section" id="pushbacks">
+  <div class="section-label">03 — SI Partner Pushbacks & Governance Rail</div>
+
+  <div class="pushback-tabs" id="pushbackTabs">
+    <div class="pushback-tab active" data-idx="0">"We already have Glide / ACT 4.0 / WEGA"</div>
+    <div class="pushback-tab" data-idx="1">"Clients won't let AI touch prod ERP"</div>
+    <div class="pushback-tab" data-idx="2">"Why split margin with a startup?"</div>
+  </div>
+  <div class="pushback-content" id="pushbackContent"></div>
+
+  <div class="governance-rail">
+    <div class="governance-col">
+      <div class="governance-num">01</div>
+      <div class="governance-text">Read-Only Start</div>
+    </div>
+    <div class="governance-col">
+      <div class="governance-num">02</div>
+      <div class="governance-text">Dry Run (SAP / ServiceNow)</div>
+    </div>
+    <div class="governance-col">
+      <div class="governance-num">03</div>
+      <div class="governance-text">Isolated Test Sandbox</div>
+    </div>
+    <div class="governance-col">
+      <div class="governance-num">04</div>
+      <div class="governance-text">Consultant Sign-Off Before Prod</div>
+    </div>
+  </div>
+  <div class="governance-sub" style="padding:16px clamp(0px,2vw,24px)">Zero model training on client data</div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-left">Prepared by Chirag Lodhi · Founder's Office / GTM Ops · December 2026</div>
+  <div class="footer-right">
+    <a href="mailto:chiraglodhi13@gmail.com">Email</a>
+    <a href="https://github.com/chiraglodhi" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/chiraglodhi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA
+   ═══════════════════════════════════════ */
+var accounts = [
+  {
+    id: "mastek",
+    name: "Mastek",
+    category: "SI Channel",
+    motion: "Oracle Fusion · Global / MENA",
+    signal: "2,000+ Oracle Cloud consultants; Glide 4.0 & AdvantEdge accelerators.",
+    buyer: "SVP / Head of Oracle Cloud Practice",
+    receipt: "https://www.mastek.com/services/sap-to-oracle-migration/",
+    filters: ["all","si"],
+    menaGuardrail: false,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "Mastek's Glide 4.0 framework and AdvantEdge accelerators handle migration methodology and project governance. Lab0 slots in as the agentic execution and UAT harness—automating test-script authoring and journey validation inside Mastek's existing delivery cadence, not around it.",
+        question: "When your Oracle Cloud team runs Glide 4.0 on a Fusion ERP migration, how many consultant-weeks typically go into manual UAT script authoring and exception validation before go-live sign-off?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents start strictly read-only against Oracle Fusion environments, surface dry-run results for Mastek consultants to review, write only to isolated test instances, and require consultant sign-off before any action reaches production. Zero model training on client data.",
+        question: "What's the current approval gate between your UAT environment and production cutover—does the sign-off sit with the Mastek delivery lead or the client's IT governance board?"
+      },
+      "MENA / Regulatory": {
+        positioning: "Mastek's MENA presence positions them for the Jan 1, 2027 UAE e-invoicing mandate. Lab0 can automate the validation layer across Oracle Fusion's tax and invoicing modules for Mastek's MENA clients—testing compliance configurations against the 5-Corner PINT AE spec before go-live.",
+        question: "For your MENA Oracle Cloud clients subject to the UAE e-invoicing mandate, is the compliance validation being handled inside Glide 4.0 or as a separate workstream?"
+      }
+    }
+  },
+  {
+    id: "birlasoft",
+    name: "Birlasoft",
+    category: "SI Channel",
+    motion: "Oracle Cloud CoE · US / India",
+    signal: "Path-to-Cloud Fixed Scope Offerings (FSOs) & RPrIm rapid kits.",
+    buyer: "VP Oracle Practice / Alliances Head",
+    receipt: "https://www.birlasoft.com/services/enterprise-products/oracle/cloud",
+    filters: ["all","si"],
+    menaGuardrail: true,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "Birlasoft's Path-to-Cloud Fixed Scope Offerings (FSOs) and RPrIm rapid implementation kits define scope and timeline upfront. Lab0 compresses the UAT phase inside those fixed scopes—automating test-script generation and exception validation so FSO timelines hold without burning consultant hours on manual regression.",
+        question: "On a typical Path-to-Cloud FSO, what percentage of the fixed timeline is allocated to UAT and exception handling—and how often does that phase push the overall delivery date?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents operate read-only against Birlasoft's Oracle Cloud environments, surface dry-run outputs for Birlasoft delivery teams to review, write only to isolated sandboxes, and require consultant sign-off before any production move. No model training on client data.",
+        question: "Within your FSO delivery model, does the UAT sign-off authority sit with the Birlasoft project lead or the client's internal IT governance?"
+      },
+      "MENA / Regulatory": {
+        menaFallback: true,
+        positioning: "While Birlasoft's core Oracle Cloud practice is US/India-focused, their global client footprint means MENA-based subsidiaries may face the UAE e-invoicing mandate. Lab0 can support audit governance and compliance validation for Oracle Fusion tax configurations across those client entities.",
+        question: "Do any of your current Oracle Cloud clients have MENA subsidiaries that would fall under the Jan 2027 UAE e-invoicing mandate?"
+      }
+    }
+  },
+  {
+    id: "infosys",
+    name: "Infosys",
+    category: "SI Channel",
+    motion: "Oracle Global Partner · Global",
+    signal: "ACT 4.0 (Oracle AI Success Navigator) & HCM Cloud Migration Toolkit.",
+    buyer: "AVP Oracle Practice / Delivery Lead",
+    receipt: "https://www.infosys.com/services/oracle/offerings/ai-success-navigator.html",
+    filters: ["all","si"],
+    menaGuardrail: true,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "Infosys ACT 4.0 and the Oracle AI Success Navigator orchestrate migration methodology and risk assessment. Lab0 operates underneath—as the agentic UAT execution layer that automates test-script authoring and journey validation within ACT 4.0's delivery stages.",
+        question: "When ACT 4.0 moves an Oracle ERP migration into the validation phase, how much of the UAT effort is still manual script authoring versus automated?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents start read-only against Oracle Cloud instances, produce dry-run results for Infosys delivery leads to review, write only to isolated test environments, and require Infosys consultant sign-off before any production action. Zero model training on client data.",
+        question: "Within ACT 4.0's governance framework, does the validation sign-off gate sit with the Infosys delivery lead, or does the client's IT board hold final authority?"
+      },
+      "MENA / Regulatory": {
+        menaFallback: true,
+        positioning: "Infosys's global Oracle practice serves clients with MENA operations. Lab0 can extend audit governance and compliance testing for Oracle Fusion invoicing modules across those MENA entities as the Jan 2027 UAE e-invoicing deadline approaches.",
+        question: "Are any of your current Oracle Cloud engagement clients flagging the UAE e-invoicing mandate as a compliance risk for their MENA operations?"
+      }
+    }
+  },
+  {
+    id: "wipro",
+    name: "Wipro",
+    category: "SI Channel",
+    motion: "Oracle Partner · Global",
+    signal: "Wipro Intelligence + WEGA agent-native delivery across Fusion ERP/HCM/SCM.",
+    buyer: "Global Oracle Practice Head",
+    receipt: "https://www.wipro.com/applications/oracle-/offerings/ai-powered-oracle-transformation-with-wipro-intelligence/",
+    filters: ["all","si"],
+    menaGuardrail: true,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "Wipro Intelligence and the WEGA platform bring agent-native delivery to Oracle Fusion transformations across ERP, HCM, and SCM. Lab0 complements WEGA by handling the agentic UAT execution layer—automating test-script generation and journey validation inside Wipro's existing delivery methodology.",
+        question: "With WEGA running agent-native delivery on Fusion transformations, is the UAT and exception validation phase also agent-driven, or is that still a manual consultant workstream?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents operate read-only against Oracle Fusion environments, surface dry-run outputs for Wipro delivery teams, write only to isolated sandboxes, and require Wipro consultant sign-off before production moves. No model training on client data.",
+        question: "Within WEGA's agent-native framework, what's the governance gate between agent-generated outputs and production deployment—does Wipro's delivery lead hold sign-off?"
+      },
+      "MENA / Regulatory": {
+        menaFallback: true,
+        positioning: "Wipro's global Oracle practice covers clients with MENA operations. Lab0 can support compliance validation and audit governance for Oracle Fusion tax and invoicing modules across MENA entities facing the Jan 2027 UAE e-invoicing deadline.",
+        question: "For your Oracle Fusion clients with MENA subsidiaries, is the UAE e-invoicing compliance being handled as part of the main Fusion rollout or as a separate workstream?"
+      }
+    }
+  },
+  {
+    id: "emsteel",
+    name: "EMSTEEL",
+    category: "Enterprise",
+    motion: "SAP RISE + UAE E-Invoicing · UAE",
+    signal: "Adopted RISE with SAP Private Cloud (Jun 2026); UAE AED 50M+ Jan 2027 mandate.",
+    buyer: "CIO / VP Enterprise Applications",
+    receipt: "https://news.sap.com/mena/2026/06/emsteel-adopts-rise-with-sap-to-strengthen-cloud-foundation-for-industrial-growth/",
+    filters: ["all","enterprise","mena"],
+    menaGuardrail: false,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "EMSTEEL's RISE with SAP Private Cloud adoption means a full ERP cloud transformation is underway. Lab0 compresses the UAT and validation phase—automating test-script authoring across SAP modules so the migration stays on schedule without burning SI consultant hours on manual regression.",
+        question: "With the RISE with SAP migration underway since June, how much of the validation and UAT workstream is still manual—and is the SI delivery partner handling that internally?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents operate read-only against SAP environments, surface dry-run results for the delivery team to review, write only to isolated test instances, and require sign-off before any production action. Zero model training on client data.",
+        question: "What's the current governance gate between UAT results and production cutover—does sign-off sit with EMSTEEL's internal IT team or the SI delivery partner?"
+      },
+      "MENA / Regulatory": {
+        positioning: "EMSTEEL sits squarely in the UAE e-invoicing mandate zone—AED 50M+ businesses must comply with the 5-Corner PINT AE spec by Jan 1, 2027. Lab0 automates compliance validation across SAP's tax and invoicing modules, testing configurations against the PINT AE spec before go-live to prevent post-launch remediation.",
+        question: "Is the Jan 2027 UAE e-invoicing compliance being handled as part of the RISE migration timeline, or is it a separate workstream with its own validation cycle?"
+      }
+    }
+  },
+  {
+    id: "tmg",
+    name: "TMG Holding",
+    category: "Enterprise",
+    motion: "SAP Cloud ERP · Egypt / MENA",
+    signal: "Signed 5-year SAP Cloud ERP & Business AI rollout (Jul 2026) across 1.5M+ residents.",
+    buyer: "Group CIO / ERP Program Director",
+    receipt: "https://news.sap.com/mena/2026/07/tmg-signs-five-year-sap-agreement-to-adopt-cloud-erp-and-business-ai/",
+    filters: ["all","enterprise","mena"],
+    menaGuardrail: false,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "TMG Holding's 5-year SAP Cloud ERP and Business AI rollout spans operations serving 1.5M+ residents. Lab0 compresses the multi-phase UAT workstream—automating test-script generation and cross-module validation across each rollout wave so timelines hold without scaling consultant headcount linearly.",
+        question: "With a 5-year rollout across multiple business units, how is the UAT effort structured—sequential waves with dedicated validation teams, or a shared testing pool across phases?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents start read-only against SAP environments, produce dry-run outputs for delivery teams to review, write only to isolated sandboxes, and require sign-off before production moves. Zero model training on client data.",
+        question: "Across the multi-year rollout phases, does each wave have its own UAT governance gate, or is there a centralized sign-off authority for all go-live decisions?"
+      },
+      "MENA / Regulatory": {
+        positioning: "TMG Holding's Egypt and MENA operations place them in the broader MENA regulatory compliance landscape. As regional e-invoicing mandates expand beyond the UAE, Lab0 can automate compliance validation across SAP's invoicing and tax modules—testing configurations against evolving regional specs before each rollout phase.",
+        question: "Beyond the SAP Cloud ERP rollout, is TMG tracking any upcoming MENA e-invoicing or tax compliance requirements that would affect the SAP configuration across rollout phases?"
+      }
+    }
+  },
+  {
+    id: "astrazeneca",
+    name: "AstraZeneca",
+    category: "Enterprise (SI-Led)",
+    motion: "SAP ECC → Cloud ERP Private · Global",
+    signal: "Axial Business Transformation Programme (Nov 2026); pitch via SI delivery partner.",
+    buyer: "SI Account Delivery Director (AstraZeneca)",
+    receipt: "https://news.sap.com/2026/11/sap-expands-collaboration-astrazeneca-rise-with-sap-business-ai/",
+    filters: ["all","enterprise"],
+    menaGuardrail: true,
+    wedges: {
+      "SI Factory & UAT": {
+        positioning: "AstraZeneca's Axial Business Transformation Programme is a global SAP ECC to Cloud ERP migration—led through SI delivery partners. Lab0 fits inside the SI's delivery methodology as the agentic UAT harness, compressing test-script authoring and cross-module validation across the transformation phases.",
+        question: "On the Axial programme, how is UAT structured across the ECC-to-Cloud migration phases—and how much of the validation effort is still manual script authoring by the SI delivery team?"
+      },
+      "Read-Only Safety": {
+        positioning: "Lab0 agents operate read-only against SAP environments, produce dry-run results for the SI delivery team to review, write only to isolated test sandboxes, and require SI consultant sign-off before any production action. Zero model training on client data. For a pharma enterprise, this governance model aligns with existing validation and compliance requirements.",
+        question: "Given AstraZeneca's regulatory environment, does the SI delivery partner have a separate validation governance framework for the Axial programme, or does it follow AstraZeneca's internal IT sign-off process?"
+      },
+      "MENA / Regulatory": {
+        menaFallback: true,
+        positioning: "AstraZeneca's global SAP transformation may touch MENA operations as the programme rolls out regionally. Lab0 can support compliance validation and audit governance for SAP invoicing modules across MENA entities as regional e-invoicing mandates evolve.",
+        question: "As the Axial programme phases roll out regionally, are AstraZeneca's MENA operations on the migration roadmap—and would they face the UAE e-invoicing mandate on the new SAP platform?"
+      }
+    }
+  }
+];
+
+var pushbacks = [
+  {
+    objection: "\u201CWe already have Glide / ACT 4.0 / WEGA.\u201D",
+    counter: "Lab0 does not replace your accelerator or client relationship. It runs as the agentic execution and UAT harness inside your existing framework\u2014compressing manual test-script authoring and journey validation while keeping your delivery methodology intact."
+  },
+  {
+    objection: "\u201CClients won\u2019t let AI touch prod ERP.\u201D",
+    counter: "Agents start strictly read-only, show dry runs before acting on SAP and ServiceNow, write only to isolated test sandboxes, never train on client data, and require SI consultant sign-off before any production move."
+  },
+  {
+    objection: "\u201CWhy split margin with a startup?\u201D",
+    counter: "Multi-month UAT and exception validation are where ERP engagements burn consultant hours\u2014especially on fixed-scope deals like Birlasoft\u2019s FSOs. Compressing UAT from months to weeks protects SI gross margin without adding headcount."
+  }
+];
+
+/* ═══════════════════════════════════════
+   RENDER FUNCTIONS
+   ═══════════════════════════════════════ */
+var currentAccount = accounts[0];
+var currentFilter = "all";
+var currentWedge = "SI Factory & UAT";
+
+function renderQueue() {
+  var queue = document.getElementById("accountQueue");
+  queue.innerHTML = "";
+  accounts.forEach(function(a) {
+    if (currentFilter !== "all" && a.filters.indexOf(currentFilter) === -1) return;
+    var li = document.createElement("li");
+    li.className = "account-row" + (a.id === currentAccount.id ? " active" : "");
+    li.setAttribute("data-id", a.id);
+    li.innerHTML =
+      '<div class="account-row-name">' + a.name + '</div>' +
+      '<div class="account-row-tags">' +
+        '<span class="account-tag">' + a.category + '</span>' +
+        '<span class="account-tag">' + a.motion + '</span>' +
+      '</div>' +
+      '<div class="account-row-signal">' + a.signal + '</div>';
+    li.addEventListener("click", function() {
+      currentAccount = a;
+      currentWedge = "SI Factory & UAT";
+      renderQueue();
+      renderDossier();
+    });
+    queue.appendChild(li);
+  });
+}
+
+function renderDossier() {
+  var panel = document.getElementById("dossierPanel");
+  var a = currentAccount;
+  var wedgeKeys = Object.keys(a.wedges);
+  var w = a.wedges[currentWedge] || a.wedges[wedgeKeys[0]];
+  if (!a.wedges[currentWedge]) currentWedge = wedgeKeys[0];
+  w = a.wedges[currentWedge];
+
+  var tabsHtml = '<div class="wedge-tabs" id="wedgeTabs">';
+  wedgeKeys.forEach(function(k) {
+    tabsHtml += '<div class="wedge-tab' + (k === currentWedge ? ' active' : '') + '" data-wedge="' + k + '">' + k + '</div>';
+  });
+  tabsHtml += '</div>';
+
+  var guardrailHtml = "";
+  if (w.menaFallback) {
+    guardrailHtml = '<div class="mena-guardrail">Outside UAE PINT AE scope \u2014 pivoting to MENA client footprint & audit governance</div>';
+  }
+
+  panel.innerHTML =
+    '<div class="dossier-top">' +
+      '<div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">' +
+        '<div class="dossier-name">' + a.name + '</div>' +
+        '<div class="dossier-motion">' + a.category + '</div>' +
+      '</div>' +
+      '<button class="copy-btn" id="copyBtn">Copy Dossier</button>' +
+    '</div>' +
+    tabsHtml +
+    '<div class="dossier-content">' +
+      guardrailHtml +
+      '<div class="dossier-block"><div class="dossier-label">Target Buyer</div><div class="dossier-value"><strong>' + a.buyer + '</strong></div></div>' +
+      '<hr class="dossier-hr">' +
+      '<div class="dossier-block"><div class="dossier-label">Verified Signal</div><div class="dossier-value">' + a.signal + '</div></div>' +
+      '<hr class="dossier-hr">' +
+      '<div class="dossier-block"><div class="dossier-label">Positioning Wedge</div><div class="dossier-value">' + w.positioning + '</div></div>' +
+      '<hr class="dossier-hr">' +
+      '<div class="dossier-block"><div class="dossier-label">First-Call Question</div><div class="dossier-question">' + w.question + '</div></div>' +
+      '<hr class="dossier-hr">' +
+      '<div class="dossier-block"><div class="dossier-label">Direct Receipt</div><a class="dossier-receipt" href="' + a.receipt + '" target="_blank" rel="noopener noreferrer">' + a.receipt + ' \u2197</a></div>' +
+    '</div>';
+
+  // Wedge tab listeners
+  document.querySelectorAll("#wedgeTabs .wedge-tab").forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      currentWedge = this.getAttribute("data-wedge");
+      renderDossier();
+    });
+  });
+
+  // Copy button
+  document.getElementById("copyBtn").addEventListener("click", function() {
+    var btn = this;
+    var text =
+      a.name + " \u2014 " + a.category + "\n" +
+      "Motion: " + a.motion + "\n\n" +
+      "TARGET BUYER: " + a.buyer + "\n\n" +
+      "VERIFIED SIGNAL: " + a.signal + "\n\n" +
+      "POSITIONING WEDGE (" + currentWedge + "):\n" + w.positioning + "\n\n" +
+      "FIRST-CALL QUESTION:\n" + w.question + "\n\n" +
+      "SOURCE: " + a.receipt;
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = "Copied \u2713";
+      btn.classList.add("copied");
+      setTimeout(function() {
+        btn.textContent = "Copy Dossier";
+        btn.classList.remove("copied");
+      }, 2000);
+    });
+  });
+}
+
+function renderPushback(idx) {
+  var p = pushbacks[idx];
+  var el = document.getElementById("pushbackContent");
+  el.innerHTML =
+    '<div class="pushback-objection">' + p.objection + '</div>' +
+    '<div class="pushback-counter">' + p.counter + '</div>';
+}
+
+/* ═══════════════════════════════════════
+   EVENT LISTENERS
+   ═══════════════════════════════════════ */
+
+// Filter tabs
+document.querySelectorAll("#filterTabs .filter-tab").forEach(function(tab) {
+  tab.addEventListener("click", function() {
+    document.querySelectorAll("#filterTabs .filter-tab").forEach(function(t) { t.classList.remove("active"); });
+    this.classList.add("active");
+    currentFilter = this.getAttribute("data-filter");
+    // If current account is filtered out, select first visible
+    var visible = accounts.filter(function(a) { return currentFilter === "all" || a.filters.indexOf(currentFilter) !== -1; });
+    if (visible.length && visible.indexOf(currentAccount) === -1) {
+      currentAccount = visible[0];
+      currentWedge = "SI Factory & UAT";
+      renderDossier();
+    }
+    renderQueue();
+  });
+});
+
+// Pushback tabs
+document.querySelectorAll("#pushbackTabs .pushback-tab").forEach(function(tab) {
+  tab.addEventListener("click", function() {
+    document.querySelectorAll("#pushbackTabs .pushback-tab").forEach(function(t) { t.classList.remove("active"); });
+    this.classList.add("active");
+    renderPushback(parseInt(this.getAttribute("data-idx")));
+  });
+});
+
+/* ═══════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════ */
+renderQueue();
+renderDossier();
+renderPushback(0);
+</script>
+</body>
+</html>
