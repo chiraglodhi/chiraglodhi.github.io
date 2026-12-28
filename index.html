@@ -8,13 +8,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chiraglodhi.github.io/">
 <meta property="og:title" content="Chirag Lodhi — Founder's Office &amp; GTM Generalist">
-<meta property="og:description" content="I turn unowned founder bottlenecks into working systems. Pricing audits, buyer-path teardowns, ABM ops, and n8n prototypes.">
+<meta property="og:description" content="I turn founder bottlenecks into working systems. Pricing audits, buyer-path teardowns, ABM ops, and n8n prototypes.">
 <meta property="og:image" content="https://chiraglodhi.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chirag Lodhi — Founder's Office &amp; GTM Generalist">
-<meta name="twitter:description" content="I turn unowned founder bottlenecks into working systems. Pricing audits, ABM ops, and n8n prototypes.">
+<meta name="twitter:description" content="I turn founder bottlenecks into working systems. Pricing audits, ABM ops, and n8n prototypes.">
 <meta name="twitter:image" content="https://chiraglodhi.github.io/og.png">
 <script>try{var t=localStorage.getItem('cl-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}else{document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +69,7 @@ nav.links a.l:hover{color:var(--teal)}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:56px;align-items:center;padding:48px 0 72px}
-.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:1;margin-top:24px}
+.hero h1{font-size:clamp(42px,6.2vw,82px);line-height:1.02;margin-top:24px;max-width:11em}
 .hero h1 em{color:var(--accent)}
 .hero p.sub{margin:28px 0 0;max-width:520px;font-size:clamp(16px,2vw,18px);color:var(--muted)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -122,14 +122,82 @@ nav.links a.l:hover{color:var(--teal)}
 .note{margin:28px 0 0;font-size:14px;color:var(--muted)}
 .note a{text-decoration:underline;text-underline-offset:3px}
 
-/* work index */
-.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-top:36px}
-.work-card{display:flex;flex-direction:column;gap:10px;padding:28px 26px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
-.work-card .mono.muted{font-size:12px;letter-spacing:.1em}
-.work-card h3{font-size:clamp(20px,2.4vw,24px);line-height:1.2;margin:0}
-.work-card p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.55}
-.work-card .lane-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.lane-tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--accent)}
+/* workroom */
+.workroom{display:grid;grid-template-columns:260px 1fr;gap:0;margin-top:36px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface);min-height:520px}
+.wr-rail{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 0}
+.wr-tab{display:flex;align-items:center;gap:12px;padding:14px 20px;border:none;background:transparent;color:var(--muted);font-family:var(--sans);font-size:14px;font-weight:500;text-align:left;border-left:3px solid transparent;transition:background .15s ease,color .15s ease}
+.wr-tab:hover{background:var(--surface);color:var(--ink)}
+.wr-tab[aria-selected="true"]{color:var(--ink);background:var(--surface);border-left-color:var(--accent)}
+.wr-tab .wr-num{font-family:var(--mono);font-size:11px;color:var(--accent);flex:none;width:20px}
+.wr-panel{padding:32px;overflow-y:auto;max-height:620px}
+.wr-panel[hidden]{display:none}
+.wr-panel h3{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 8px}
+.wr-panel .wr-desc{font-size:14px;color:var(--muted);margin:0 0 20px;max-width:560px}
+.wr-bottom{grid-column:1/-1;padding:16px 24px;border-top:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wr-bottom .wr-hint{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.wr-bottom .btn{min-height:42px;padding:0 20px;font-size:14px}
+
+/* workroom interactive elements */
+.wr-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.wr-pill{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);transition:all .15s ease}
+.wr-pill:hover,.wr-pill.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.wr-console{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;font-family:var(--mono);font-size:13px;line-height:1.6;min-height:140px}
+.wr-console .sev{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.08em;margin-right:8px}
+.wr-console .sev.crit{background:#B03A22;color:#fff}
+.wr-console .sev.high{background:#C88A4B;color:#1C1612}
+.wr-console .sev.med{background:var(--teal);color:#fff}
+.wr-console .sev.low{background:var(--muted);color:var(--bg)}
+.wr-console .wr-loading{color:var(--accent)}
+.wr-console .wr-line{margin:6px 0}
+
+/* signal router */
+.wr-toggles{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.wr-toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:var(--panel);font-size:14px}
+.wr-toggle label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.wr-switch{position:relative;width:40px;height:22px;border-radius:11px;background:var(--line2);cursor:pointer;border:none;padding:0;transition:background .2s ease}
+.wr-switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s ease}
+.wr-switch[aria-checked="true"]{background:var(--accent)}
+.wr-switch[aria-checked="true"]::after{transform:translateX(18px)}
+.wr-score-bar{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:var(--panel);margin:16px 0;font-family:var(--mono);font-size:14px}
+.wr-score-num{font-size:28px;font-family:var(--serif);color:var(--accent);min-width:48px}
+.wr-motion-label{padding:5px 12px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid var(--line2)}
+.wr-flow{display:flex;align-items:center;gap:0;margin-top:16px;flex-wrap:wrap}
+.wr-node{padding:8px 14px;border-radius:10px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--line2);background:var(--panel);white-space:nowrap}
+.wr-node.on{border-color:var(--accent);color:var(--accent)}
+.wr-node.gate{border-color:var(--leak);color:var(--leak)}
+.wr-arrow{color:var(--muted);font-size:14px;padding:0 4px}
+
+/* pipeline cards */
+.wr-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.wr-pcard{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.wr-pcard .wr-pname{font-family:var(--serif);font-size:18px;margin:0 0 4px}
+.wr-pcard .wr-ptag{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.06em;display:inline-block;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);margin-bottom:8px}
+.wr-pcard .wr-psig{font-size:13px;color:var(--muted);margin:0 0 10px}
+.wr-pcard .wr-dm-box{font-family:var(--mono);font-size:12px;color:var(--muted);padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px;line-height:1.5}
+.wr-copy-btn{font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--accent);letter-spacing:.06em;transition:all .15s ease}
+.wr-copy-btn:hover{background:var(--accent);color:var(--bg)}
+
+/* deal room */
+.wr-dealroom{display:grid;grid-template-columns:200px 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg);min-height:320px}
+.wr-queue{background:var(--panel);border-right:1px solid var(--line);padding:8px 0;overflow-y:auto;max-height:360px}
+.wr-queue-btn{display:block;width:100%;padding:10px 14px;border:none;background:transparent;color:var(--muted);font-family:var(--sans);font-size:13px;text-align:left;cursor:pointer;border-left:2px solid transparent;transition:all .12s ease}
+.wr-queue-btn:hover,.wr-queue-btn.active{background:var(--surface);color:var(--ink);border-left-color:var(--accent)}
+.wr-dossier{padding:20px;overflow-y:auto;max-height:360px}
+.wr-dossier h4{font-family:var(--serif);font-size:20px;margin:0 0 12px}
+.wr-wedge-tabs{display:flex;gap:6px;margin-bottom:14px}
+.wr-wedge-tab{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:all .12s ease}
+.wr-wedge-tab.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.wr-dblock{font-size:13px;color:var(--muted);line-height:1.6}
+.wr-dblock b{color:var(--ink);font-weight:600}
+
+/* objection + brief */
+.wr-counter{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-top:12px;font-size:14px;line-height:1.6}
+.wr-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wr-chip-sel{font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:all .12s ease}
+.wr-chip-sel:hover,.wr-chip-sel.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.wr-trace{margin-top:12px;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.7;min-height:80px}
+.wr-trace .wr-step{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease;margin:4px 0}
+.wr-trace .wr-step.show{opacity:1;transform:none}
 
 /* about + week one */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
@@ -143,6 +211,7 @@ nav.links a.l:hover{color:var(--teal)}
 .proto:hover{transform:translateY(-4px);box-shadow:0 12px 32px -8px rgba(42,127,111,.18)}
 .proto h3{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin-top:12px}
 .proto .stack{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--accent);line-height:1.8}
+.proto .spec-line{margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em;line-height:1.6}
 .proto .tag{display:inline-block;margin-top:14px;padding:5px 10px;border-radius:999px;border:1px dashed var(--line2);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
 .proto .go{margin-top:22px;font-size:14px;font-weight:600}
 
@@ -160,7 +229,6 @@ footer.end .c a+a{color:var(--muted)}
 /* ticker */
 .ticker{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--muted)}
 .ticker span{color:var(--teal)}
-/* .deadpan removed — unused */
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -170,6 +238,13 @@ footer.end .c a+a{color:var(--muted)}
   .hero{grid-template-columns:1fr;gap:40px;padding-top:32px}
   .route{transform:none}
   .two{grid-template-columns:1fr;gap:36px}
+  .workroom{grid-template-columns:1fr}
+  .wr-rail{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--line);padding:0}
+  .wr-tab{border-left:none;border-bottom:3px solid transparent;padding:12px 16px;white-space:nowrap;font-size:13px}
+  .wr-tab[aria-selected="true"]{border-left-color:transparent;border-bottom-color:var(--accent)}
+  .wr-panel{max-height:none;padding:24px}
+  .wr-dealroom{grid-template-columns:1fr}
+  .wr-queue{max-height:160px;border-right:none;border-bottom:1px solid var(--line)}
 }
 @media (max-width:480px){
   footer.end .cta{flex-direction:column;align-items:flex-start;gap:20px}
@@ -180,8 +255,8 @@ footer.end .c a+a{color:var(--muted)}
   .hero .eyebrow::before{width:24px}
   .brand{font-size:26px}
   .card,.proto{padding:24px}
-  .work-card{padding:22px 20px}
-  .work-grid{grid-template-columns:1fr}
+  .wr-panel{padding:18px}
+  .wr-card-grid{grid-template-columns:1fr}
   .meters i{height:26px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -189,6 +264,7 @@ footer.end .c a+a{color:var(--muted)}
   .btn,.card,.proto,.themebtn{transition:none}
   .btn:hover,.card:hover,.proto:hover{transform:none}
   .js .rv{opacity:1;transform:none;transition:none}
+  .wr-trace .wr-step{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
@@ -214,7 +290,7 @@ footer.end .c a+a{color:var(--muted)}
 <section class="hero" id="top">
   <div>
     <div class="mono eyebrow">Founder's Office &amp; GTM generalist</div>
-    <h1>I turn unowned founder bottlenecks <em>into working systems.</em></h1>
+    <h1>I turn founder bottlenecks <em>into working systems.</em></h1>
     <p class="sub">Pricing audits, buyer-path teardowns, outbound signal research, competitive call prep, and n8n prototypes.</p>
     <div class="ctas">
       <a class="btn solid" href="#work">See the work</a>
@@ -228,7 +304,8 @@ footer.end .c a+a{color:var(--muted)}
       <div class="r"><span>Audits &amp; teardowns</span><span>4</span></div>
       <div class="r"><span>Open-source prototypes</span><span>2</span></div>
     </div>
-    <div style="margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px"><span>Updated Dec 2026</span><span>·</span><span>Indore → Bengaluru</span></div>
+    <div style="margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em">Core stack: n8n, Supabase, OpenAI, Twilio, Slack</div>
+    <div style="margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px"><span>Updated Dec 2026</span><span>·</span><span>Indore → Bengaluru</span></div>
   </aside>
 </section>
 
@@ -236,46 +313,121 @@ footer.end .c a+a{color:var(--muted)}
   <div class="sechead rv">
     <div>
       <div class="mono eyebrow">Operational builds</div>
-      <h2>Five private builds, <em>all walkthrough on request.</em></h2>
+      <h2>Five operator builds, <em>sanitized for public view.</em></h2>
     </div>
     <p class="muted" style="margin:0;max-width:380px;font-size:15px">Company names are held back. Each build was scoped, researched and shipped independently.</p>
   </div>
 
-  <div class="work-grid">
-    <article class="work-card rv">
-      <div class="lane-tag">Telephony &amp; ABM</div>
-      <h3>AI Telephony Compliance &amp; Trigger-Based ABM</h3>
-      <p>Telephony triage webhook simulator across 4 compliance scenarios + 6-account trigger-based ABM ledger.</p>
-      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
-    </article>
+  <div class="workroom rv" id="workroom">
+    <div class="wr-rail" role="tablist" aria-label="Operational builds">
+      <button class="wr-tab" role="tab" id="wt1" aria-selected="true" aria-controls="wp1" tabindex="0"><span class="wr-num">01</span>Regulatory Triage</button>
+      <button class="wr-tab" role="tab" id="wt2" aria-selected="false" aria-controls="wp2" tabindex="-1"><span class="wr-num">02</span>Signal Router</button>
+      <button class="wr-tab" role="tab" id="wt3" aria-selected="false" aria-controls="wp3" tabindex="-1"><span class="wr-num">03</span>Outbound Plays</button>
+      <button class="wr-tab" role="tab" id="wt4" aria-selected="false" aria-controls="wp4" tabindex="-1"><span class="wr-num">04</span>Objection Briefs</button>
+      <button class="wr-tab" role="tab" id="wt5" aria-selected="false" aria-controls="wp5" tabindex="-1"><span class="wr-num">05</span>Deal Room</button>
+    </div>
 
-    <article class="work-card rv">
-      <div class="lane-tag">Signals &amp; Teardown</div>
-      <h3>Buying-Signal Ledger &amp; Product Teardown</h3>
-      <p>7-account buying-signal ledger, lead-routing workflow spec, and a teardown of 5 product UI leaks.</p>
-      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
-    </article>
+    <!-- Panel 1: Regulatory Triage Simulator -->
+    <div class="wr-panel" role="tabpanel" id="wp1" aria-labelledby="wt1">
+      <div class="lane-tag" style="margin-bottom:12px">Telephony &amp; Compliance</div>
+      <h3>Compliance Triage Simulator</h3>
+      <p class="wr-desc">Webhook-driven triage engine. Pick a scenario, see the deterministic severity routing, decision, and drafted escalation email.</p>
+      <div class="wr-pills" id="triagePills">
+        <button class="wr-pill active" data-idx="0">TRAI DND scrubbing miss</button>
+        <button class="wr-pill" data-idx="1">RBI calling-window breach</button>
+        <button class="wr-pill" data-idx="2">Recording consent gap</button>
+        <button class="wr-pill" data-idx="3">Unapproved corridor logging</button>
+      </div>
+      <div class="wr-console" id="triageConsole">
+        <span style="color:var(--muted)">Select a scenario above to run the triage engine.</span>
+      </div>
+    </div>
 
-    <article class="work-card rv">
-      <div class="lane-tag">Pipeline &amp; Activation</div>
-      <h3>Warm Outbound Pipeline &amp; Onboarding Fix</h3>
-      <p>6-founder warm outbound pipeline, LinkedIn onboarding drop-off fix spec, and 3 zero-ad growth loops.</p>
-      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
-    </article>
+    <!-- Panel 2: Signal-to-Motion Router -->
+    <div class="wr-panel" role="tabpanel" id="wp2" aria-labelledby="wt2" hidden>
+      <div class="lane-tag" style="margin-bottom:12px">Signal Scoring &amp; Routing</div>
+      <h3>Signal-to-Motion Router</h3>
+      <p class="wr-desc">Toggle buying signals on/off. The engine scores, routes to the right motion, and updates the pipeline flow graph.</p>
+      <div class="wr-toggles" id="signalToggles">
+        <div class="wr-toggle"><span>Hard gate: ICP fit</span><button class="wr-switch" role="switch" aria-checked="true" aria-label="Toggle ICP fit gate" data-sig="gate"></button></div>
+        <div class="wr-toggle"><span>Recent funding round</span><button class="wr-switch" role="switch" aria-checked="true" aria-label="Toggle recent funding" data-sig="funding"></button></div>
+        <div class="wr-toggle"><span>Hiring signal (eng or GTM)</span><button class="wr-switch" role="switch" aria-checked="true" aria-label="Toggle hiring signal" data-sig="hiring"></button></div>
+        <div class="wr-toggle"><span>Product launch or pivot</span><button class="wr-switch" role="switch" aria-checked="false" aria-label="Toggle product launch" data-sig="launch"></button></div>
+        <div class="wr-toggle"><span>Founder active on social</span><button class="wr-switch" role="switch" aria-checked="false" aria-label="Toggle founder social" data-sig="social"></button></div>
+        <div class="wr-toggle"><span>Warm intro available</span><button class="wr-switch" role="switch" aria-checked="false" aria-label="Toggle warm intro" data-sig="warm"></button></div>
+      </div>
+      <div class="wr-score-bar">
+        <span class="wr-score-num" id="routerScore">60</span>
+        <span>/ 100</span>
+        <span class="wr-motion-label" id="routerMotion">DIRECT OUTREACH</span>
+      </div>
+      <div class="wr-flow" id="routerFlow">
+        <span class="wr-node on">ICP Gate</span><span class="wr-arrow">&#8594;</span>
+        <span class="wr-node on">Score</span><span class="wr-arrow">&#8594;</span>
+        <span class="wr-node on">Route</span><span class="wr-arrow">&#8594;</span>
+        <span class="wr-node on">Motion</span><span class="wr-arrow">&#8594;</span>
+        <span class="wr-node on">Output</span>
+      </div>
+    </div>
 
-    <article class="work-card rv">
-      <div class="lane-tag">Competitive Intel</div>
-      <h3>Pre-Call Briefs &amp; Objection Playbooks</h3>
-      <p>21 pre-call briefs across 7 target accounts + 3 competitive objection playbooks.</p>
-      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
-    </article>
+    <!-- Panel 3: Pipeline & Outreach DMs -->
+    <div class="wr-panel" role="tabpanel" id="wp3" aria-labelledby="wt3" hidden>
+      <div class="lane-tag" style="margin-bottom:12px">Pipeline &amp; Activation</div>
+      <h3>Warm Outbound Pipeline</h3>
+      <p class="wr-desc">Filterable pipeline of anonymized B2B outbound plays. Each card shows a buying trigger and an opening angle.</p>
+      <div class="wr-pills" id="pipePills">
+        <button class="wr-pill active" data-filter="all">All</button>
+        <button class="wr-pill" data-filter="seed">Seed</button>
+        <button class="wr-pill" data-filter="seriesA">Series A</button>
+        <button class="wr-pill" data-filter="growth">Growth</button>
+      </div>
+      <div class="wr-card-grid" id="pipeGrid"></div>
+    </div>
 
-    <article class="work-card rv">
-      <div class="lane-tag">Enterprise &amp; Regulatory</div>
-      <h3>ERP Migration Thesis &amp; SI Deal Room</h3>
-      <p>ERP migration regulatory thesis, 7-account deal room, and SI partner objection handling.</p>
-      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
-    </article>
+    <!-- Panel 4: Objection Counters & Pre-Call Briefs -->
+    <div class="wr-panel" role="tabpanel" id="wp4" aria-labelledby="wt4" hidden>
+      <div class="lane-tag" style="margin-bottom:12px">Competitive Intel</div>
+      <h3>Objection Playbook &amp; Pre-Call Briefs</h3>
+      <p class="wr-desc">Select an objection to see the counter. Pick an account to auto-generate a pre-call brief.</p>
+      <div class="wr-pills" id="objPills">
+        <button class="wr-pill active" data-idx="0">Competitor has free tier</button>
+        <button class="wr-pill" data-idx="1">Pricing jump too steep</button>
+        <button class="wr-pill" data-idx="2">We built evals in-house</button>
+      </div>
+      <div class="wr-counter" id="objCounter"></div>
+      <div style="margin-top:24px;border-top:1px solid var(--line);padding-top:20px">
+        <p style="font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px">Pre-Call Brief</p>
+        <div class="wr-chip-row" id="briefTargets">
+          <button class="wr-chip-sel active" data-t="0">Series A Support AI</button>
+          <button class="wr-chip-sel" data-t="1">Enterprise DevTools</button>
+          <button class="wr-chip-sel" data-t="2">BFSI Voice Agent</button>
+          <button class="wr-chip-sel" data-t="3">Mid-Market SaaS</button>
+        </div>
+        <div class="wr-trace" id="briefTrace"></div>
+      </div>
+    </div>
+
+    <!-- Panel 5: Enterprise Deal Room -->
+    <div class="wr-panel" role="tabpanel" id="wp5" aria-labelledby="wt5" hidden>
+      <div class="lane-tag" style="margin-bottom:12px">Enterprise &amp; Regulatory</div>
+      <h3>SI Deal Room</h3>
+      <p class="wr-desc">Account queue on the left, dossier on the right. Filter by channel, pick an account, read the wedge and first-call question.</p>
+      <div class="wr-pills" id="dealFilters">
+        <button class="wr-pill active" data-filter="all">All</button>
+        <button class="wr-pill" data-filter="si">SI Channel</button>
+        <button class="wr-pill" data-filter="enterprise">Enterprise</button>
+        <button class="wr-pill" data-filter="regional">Regional Wedge</button>
+      </div>
+      <div class="wr-dealroom" id="dealRoom">
+        <div class="wr-queue" id="dealQueue"></div>
+        <div class="wr-dossier" id="dealDossier"><span style="color:var(--muted);font-size:14px">Select an account from the queue.</span></div>
+      </div>
+    </div>
+
+    <div class="wr-bottom">
+      <span class="wr-hint">Sanitized preview · Live deck &amp; workflow walkthrough on request.</span>
+      <a class="btn solid" id="wrCta" href="mailto:chiraglodhi13@gmail.com?subject=Walkthrough%20request%20-%20Regulatory%20Triage" style="font-size:13px;min-height:38px;padding:0 18px">Request walkthrough</a>
+    </div>
   </div>
 </section>
 
@@ -292,7 +444,7 @@ footer.end .c a+a{color:var(--muted)}
     <article class="card rv">
       <div class="mono muted">Audit 01 · Voice AI evaluation · 5-peer benchmark</div>
       <div class="num leak">404</div>
-      <p>Three pages a buyer checks first return 404, and compliance is still “working toward”.</p>
+      <p>Three pages a buyer checks first return 404, and compliance is still "working toward".</p>
       <div class="chips"><span class="chip">ISO 27001</span><span class="chip">SOC 2 Type II</span><span class="chip">HIPAA</span></div>
       <ul class="pts"><li>Every call to action routes to the founder's calendar.</li><li>4 of 5 peers publish rates and let buyers start without a call.</li></ul>
       <div class="fix"><b>The fix</b>A one-page Security Brief, a starting-price anchor with a downloadable sample eval report, and a one-page Integrations Quickstart.</div>
@@ -302,10 +454,10 @@ footer.end .c a+a{color:var(--muted)}
     <article class="card alt rv">
       <div class="mono muted">Audit 02 · AI agent tooling · 4-peer benchmark</div>
       <div class="num">16</div>
-      <p>The $29/mo Pro tier stacks 16 priced meters with no bill calculator. The paid $18/seat/mo plan is marked “Coming soon”.</p>
+      <p>The $29/mo Pro tier stacks 16 priced meters with no bill calculator. The paid $18/seat/mo plan is marked "Coming soon".</p>
       <div class="meters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="add"></i><i class="add"></i><i class="add"></i><i class="add"></i><i class="add"></i></div>
       <div class="legend mono"><span>11 usage</span><span>5 add-ons</span></div>
-      <ul class="pts"><li>Upgrading does not migrate managed OAuth connections to custom OAuth.</li><li>Hosted MCP skips SDK execution hooks, and Firewall checks are marked “Coming soon”.</li></ul>
+      <ul class="pts"><li>Upgrading does not migrate managed OAuth connections to custom OAuth.</li><li>Hosted MCP skips SDK execution hooks, and Firewall checks are marked "Coming soon".</li></ul>
       <div class="fix"><b>The fix</b>A 3-input Bill Estimator with a routing note on the disabled paid card, a Managed-to-Custom OAuth migration runbook, and a Hosted MCP vs SDK governance matrix.</div>
       <div class="meta mono"><span>Snapshot · Dec 2026</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2002%20(Agent%20tooling)">Request Unredacted PDF</a></div>
     </article>
@@ -336,7 +488,7 @@ footer.end .c a+a{color:var(--muted)}
       <div class="mono eyebrow">Week one</div>
       <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">What I'd do in <em style="color:var(--accent)">week one.</em></h2>
       <ol>
-        <li>Walk the buyer path (onboarding, pricing, sign-up) and ship concrete fixes for the top conversion leaks.</li>
+        <li>Audit the buyer path (onboarding, pricing, sign-up), ship every fix that doesn't need engineering (copy, routing, docs), and hand eng clean specs for the rest.</li>
         <li>Build trigger-based account lists, pre-call briefs, and competitive objection docs ahead of founder calls.</li>
         <li>Ship one n8n or webhook triage workflow to kill a recurring manual step in the pipeline.</li>
       </ol>
@@ -355,12 +507,14 @@ footer.end .c a+a{color:var(--muted)}
       <div class="mono muted">Prototype 01</div>
       <h3>Post-Call Voice AI Reply Loop</h3>
       <div class="stack">n8n Cloud · Supabase (Postgres) · OpenAI (gpt-4o-mini) · Slack · Twilio WhatsApp Sandbox</div>
+      <div class="spec-line">HMAC-SHA1 webhook verify &#8594; Supabase RLS &#8594; GPT intent routing &#8594; Slack alert + WhatsApp reply</div>
       <div class="go">View repository →</div>
     </a>
     <a class="proto rv" href="https://github.com/chiraglodhi/whatsapp-lead-followup-n8n">
       <div class="mono muted">Prototype 02</div>
       <h3>Bilingual Real Estate Lead Follow-Up</h3>
       <div class="stack">n8n Cloud · Supabase (Postgres) · OpenAI (gpt-4o-mini) · Slack · Twilio WhatsApp Sandbox</div>
+      <div class="spec-line">Inbound WhatsApp &#8594; language detect &#8594; GPT bilingual reply &#8594; Supabase log + Slack escalation</div>
       <div class="go">View repository →</div>
     </a>
   </div>
@@ -404,6 +558,253 @@ footer.end .c a+a{color:var(--muted)}
     },{threshold:.12});
     els.forEach(function(el){io.observe(el)});
   }
+
+  /* ── Workroom tablist ── */
+  var tabs=document.querySelectorAll('.wr-tab');
+  var panels=document.querySelectorAll('.wr-panel');
+  var ctaBtn=document.getElementById('wrCta');
+  var ctaSubjects=[
+    'Walkthrough%20request%20-%20Regulatory%20Triage',
+    'Walkthrough%20request%20-%20Signal%20Router',
+    'Walkthrough%20request%20-%20Pipeline%20DMs',
+    'Walkthrough%20request%20-%20Objection%20Briefs',
+    'Walkthrough%20request%20-%20Deal%20Room'
+  ];
+  function activateTab(idx){
+    tabs.forEach(function(t,i){
+      var sel=i===idx;
+      t.setAttribute('aria-selected',sel?'true':'false');
+      t.setAttribute('tabindex',sel?'0':'-1');
+      panels[i].hidden=!sel;
+    });
+    ctaBtn.href='mailto:chiraglodhi13@gmail.com?subject='+ctaSubjects[idx];
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){activateTab(i);t.focus()});
+  });
+  document.querySelector('.wr-rail').addEventListener('keydown',function(e){
+    var cur=Array.prototype.indexOf.call(tabs,document.activeElement);
+    if(cur<0)return;
+    var next=-1;
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){next=(cur+1)%tabs.length}
+    else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){next=(cur-1+tabs.length)%tabs.length}
+    else if(e.key==='Home'){next=0}
+    else if(e.key==='End'){next=tabs.length-1}
+    if(next>=0){e.preventDefault();activateTab(next);tabs[next].focus()}
+  });
+
+  /* ── Tab 1: Regulatory Triage Simulator ── */
+  var triageData=[
+    {sev:'crit',sevLabel:'CRITICAL',decision:'Halt campaign. 1,200 numbers hit without DND scrubbing in the last 24 hours.',reason:'TRAI mandates scrubbing against the NCPR (National Customer Preference Register) before every outbound batch. Unscrubbed calls to DND-registered numbers carry per-call penalties up to \u20B92,500 under TRAI regulations.',email:'Subject: TRAI DND scrubbing failure - immediate campaign halt\n\nSeverity: CRITICAL\nAction: Freeze all outbound campaigns using the affected list immediately.\nNext: Re-scrub full target list against latest NCPR dump. Compliance to file incident report within 24h.'},
+    {sev:'high',sevLabel:'HIGH',decision:'Quarantine dialer queue. Calls placed outside RBI-permitted 9 AM \u2013 7 PM window.',reason:'RBI Fair Practices Code restricts customer-facing calls to 9:00\u201319:00 IST. The flagged batch triggered at 20:14 IST, violating the calling-window policy for 340 numbers.',email:'Subject: RBI calling-window breach - dialer queue quarantined\n\nSeverity: HIGH\nAction: Pull all call records from the 19:01\u201320:30 IST window. Notify compliance.\nNext: Adjust dialer scheduler hard-stop to 18:45 IST with 15-min buffer.'},
+    {sev:'med',sevLabel:'MEDIUM',decision:'Flag consent gap. 3-hour recording pipeline outage means no stored consent proof for that window.',reason:'TRAI and RBI require verifiable call recordings for consent audit trails. A 3-hour storage gap leaves 87 calls without evidence. No complaints yet, but any dispute in that window is indefensible.',email:'Subject: Recording consent gap - storage pipeline review required\n\nSeverity: MEDIUM\nAction: Engineering to inspect recording pipeline for the 11:00\u201314:00 IST window.\nNext: Backfill from hot-spare if available; document gap in compliance log for next audit.'},
+    {sev:'low',sevLabel:'LOW',decision:'Log for quarterly review. Calls routed through an approved corridor but logging was incomplete.',reason:'Outbound calls used an approved TRAI-licensed corridor. No violation, but 12 calls lacked proper corridor-ID tagging in the CDR logs, which auditors flag as an observation.',email:'Subject: Approved corridor - incomplete CDR logging noted\n\nSeverity: LOW\nAction: No immediate action. Tag gap logged for quarterly compliance review.\nNext: Confirm corridor license is current; patch CDR tagging rule in dialer config.'}
+  ];
+  var triagePills=document.querySelectorAll('#triagePills .wr-pill');
+  var triageConsole=document.getElementById('triageConsole');
+  triagePills.forEach(function(p){
+    p.addEventListener('click',function(){
+      triagePills.forEach(function(x){x.classList.remove('active')});
+      p.classList.add('active');
+      var idx=parseInt(p.getAttribute('data-idx'));
+      triageConsole.innerHTML='<div class="wr-loading">Processing scenario...</div>';
+      setTimeout(function(){
+        var d=triageData[idx];
+        triageConsole.innerHTML=
+          '<div class="wr-line"><span class="sev '+d.sev+'">'+d.sevLabel+'</span></div>'+
+          '<div class="wr-line" style="margin-top:10px"><b style="color:var(--ink)">Decision:</b> '+d.decision+'</div>'+
+          '<div class="wr-line" style="margin-top:8px"><b style="color:var(--ink)">Reason:</b> '+d.reason+'</div>'+
+          '<div class="wr-line" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><b style="color:var(--ink)">Escalation draft:</b></div>'+
+          '<pre style="white-space:pre-wrap;margin:6px 0 0;font-size:12px;color:var(--muted)">'+d.email+'</pre>';
+      },800);
+    });
+  });
+  /* pre-select first scenario */
+  triagePills[0].classList.add('active');
+  (function(){var d=triageData[0];triageConsole.innerHTML='<div class="wr-line"><span class="sev '+d.sev+'">'+d.sevLabel+'</span></div>'+'<div class="wr-line" style="margin-top:10px"><b style="color:var(--ink)">Decision:</b> '+d.decision+'</div>'+'<div class="wr-line" style="margin-top:8px"><b style="color:var(--ink)">Reason:</b> '+d.reason+'</div>'+'<div class="wr-line" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><b style="color:var(--ink)">Escalation draft:</b></div>'+'<pre style="white-space:pre-wrap;margin:6px 0 0;font-size:12px;color:var(--muted)">'+d.email+'</pre>';})();
+
+  /* ── Tab 2: Signal-to-Motion Router ── */
+  var sigWeights={gate:30,funding:15,hiring:15,launch:12,social:10,warm:18};
+  var switches=document.querySelectorAll('#signalToggles .wr-switch');
+  var scoreEl=document.getElementById('routerScore');
+  var motionEl=document.getElementById('routerMotion');
+  var flowEl=document.getElementById('routerFlow');
+  function calcRouter(){
+    var gateOn=false;var score=0;
+    switches.forEach(function(s){
+      var on=s.getAttribute('aria-checked')==='true';
+      var sig=s.getAttribute('data-sig');
+      if(sig==='gate'){gateOn=on;if(on)score+=sigWeights.gate}
+      else if(on){score+=sigWeights[sig]}
+    });
+    if(!gateOn){score=Math.min(score,30);scoreEl.textContent=score;motionEl.textContent='BLOCKED';motionEl.style.borderColor='var(--leak)';motionEl.style.color='var(--leak)'}
+    else{
+      scoreEl.textContent=score;
+      var motion,col;
+      if(score>=75){motion='WARM INTRO';col='var(--teal)'}
+      else if(score>=55){motion='DIRECT OUTREACH';col='var(--accent)'}
+      else if(score>=40){motion='NURTURE';col='var(--muted)'}
+      else{motion='GATE PASS';col='var(--ink)'}
+      motionEl.textContent=motion;motionEl.style.borderColor=col;motionEl.style.color=col
+    }
+    var nodes=flowEl.querySelectorAll('.wr-node');
+    nodes.forEach(function(n,i){
+      n.classList.remove('on','gate');
+      if(i===0){n.classList.add(gateOn?'on':'gate')}
+      else if(gateOn&&score>30){n.classList.add('on')}
+    });
+  }
+  switches.forEach(function(s){
+    s.addEventListener('click',function(){
+      var on=s.getAttribute('aria-checked')==='true';
+      s.setAttribute('aria-checked',on?'false':'true');
+      calcRouter();
+    });
+  });
+
+  /* ── Tab 3: Outbound Plays ── */
+  var pipeData=[
+    {name:'Seed Voice AI',tags:['seed'],stage:'Seed',signal:'Closed seed, hiring first SDR.',hook:'Outbound bottleneck: no ICP scoring, founder doing all prospecting manually. Run a signal audit on their first 50 target accounts.'},
+    {name:'Series A FinTech',tags:['seriesA'],stage:'Series A',signal:'Series A closed, expanding BFSI vertical.',hook:'New vertical = zero pipeline. Map top 20 BFSI accounts by compliance buying trigger, build first outbound sequence against audit cycle.'},
+    {name:'Pre-Seed DevTool',tags:['seed'],stage:'Pre-Seed',signal:'Launched on Product Hunt, 200 sign-ups in 48h.',hook:'Sign-ups without activation path. Identify top 10 enterprise prospects from sign-up list by domain, draft warm outbound with usage data as proof.'},
+    {name:'Series A B2B SaaS',tags:['seriesA'],stage:'Series A',signal:'Posted Head of Growth role on LinkedIn.',hook:'Growth hire means pipeline gap right now. Run competitor teardown on their pricing page and package a 1-week outbound sprint proposal.'},
+    {name:'Seed AI Infra',tags:['seed'],stage:'Seed',signal:'Accelerator demo day in 3 weeks.',hook:'Demo day = investor pipeline, not customer pipeline. Build a 15-account target list with buying triggers so post-demo outbound is ready day one.'},
+    {name:'Growth-Stage Logistics',tags:['growth'],stage:'Growth',signal:'Raised Series B, entering Middle East market.',hook:'New geo with zero brand. Identify top 10 logistics enterprises in UAE/KSA by fleet size, map decision-makers, draft localized outbound angles.'}
+  ];
+  var pipeGrid=document.getElementById('pipeGrid');
+  var pipePills=document.querySelectorAll('#pipePills .wr-pill');
+  function renderPipe(filter){
+    pipeGrid.innerHTML='';
+    pipeData.forEach(function(c){
+      if(filter!=='all'&&c.tags.indexOf(filter)<0)return;
+      var card=document.createElement('div');card.className='wr-pcard';
+      card.innerHTML='<div class="wr-ptag">'+c.stage+'</div><div class="wr-pname">'+c.name+'</div><div class="wr-psig"><strong>Trigger:</strong> '+c.signal+'</div><div class="wr-psig" style="margin-top:6px"><strong>Angle:</strong> '+c.hook+'</div>';
+      pipeGrid.appendChild(card);
+    });
+  }
+  renderPipe('all');
+  pipePills.forEach(function(p){
+    p.addEventListener('click',function(){
+      pipePills.forEach(function(x){x.classList.remove('active')});
+      p.classList.add('active');
+      renderPipe(p.getAttribute('data-filter'));
+    });
+  });
+
+  /* ── Tab 4: Objection Counters & Pre-Call Briefs ── */
+  var objData=[
+    {obj:'Competitor has a free tier',counter:'Free tier caps at basic logging. The moment you need eval orchestration, trace-level debugging, or team RBAC, you are on a paid plan. Our observability layer sits above the free tier and replaces the upgrade you would hit in 60 days.'},
+    {obj:'Pricing jump from free to $499 is too steep',counter:'That gap is exactly the wedge. A $99-$149 builder tier does not exist yet, so mid-stage teams either stay on free and lose visibility or jump to enterprise. We position the mid-tier option as the natural next step.'},
+    {obj:'We already built evals in-house',counter:'In-house evals cover the cases you thought of. The gap is the edge cases: multi-turn regressions, latency spikes under load, and model drift between deployments. The platform catches what hand-rolled suites miss.'}
+  ];
+  var objPills=document.querySelectorAll('#objPills .wr-pill');
+  var objCounter=document.getElementById('objCounter');
+  objPills.forEach(function(p){
+    p.addEventListener('click',function(){
+      objPills.forEach(function(x){x.classList.remove('active')});
+      p.classList.add('active');
+      var d=objData[parseInt(p.getAttribute('data-idx'))];
+      objCounter.innerHTML='<b style="color:var(--ink);display:block;margin-bottom:6px">'+d.obj+'</b>'+d.counter;
+    });
+  });
+  objCounter.innerHTML='<b style="color:var(--ink);display:block;margin-bottom:6px">'+objData[0].obj+'</b>'+objData[0].counter;
+
+  var briefAccounts=[
+    {name:'Series A Support AI',trigger:'Post-funding hiring spree, support ticket volume 3x in 90 days.',pushback:'We already have Zendesk + macros.',question:'What percentage of tickets are repetitive enough that a macro handles them end-to-end today?',proof:'Build a 15-min ticket-triage audit showing macro coverage gaps vs. AI deflection potential.'},
+    {name:'Enterprise DevTools',trigger:'Platform team halved; internal developer portal backlog growing.',pushback:'We need a full-time hire, not a tool.',question:'How many developer requests are stuck waiting for platform team bandwidth right now?',proof:'Map the top 5 blocked requests and show which ones a self-serve portal layer resolves without headcount.'},
+    {name:'BFSI Voice Agent',trigger:'RBI calling-window fines hit the P&L; compliance team is 2 people.',pushback:'Voice AI is not compliant enough for banking.',question:'How many DND-scrubbing misses did your dialer log in the last quarter?',proof:'Pull their TRAI DND miss rate from public NCPR data, show penalty math, demo a compliant routing rule.'},
+    {name:'Mid-Market SaaS',trigger:'PLG motion stalling at activation; onboarding drop-off at 60%.',pushback:'We just need better docs.',question:'At which onboarding step does the biggest drop-off happen, and have you tested in-app guidance there?',proof:'Record a 5-min walkthrough of their onboarding flow, annotate the 3 highest-friction screens.'}
+  ];
+  var briefTargetBtns=document.querySelectorAll('#briefTargets .wr-chip-sel');
+  var briefTrace=document.getElementById('briefTrace');
+  function renderBrief(idx){
+    var a=briefAccounts[idx];
+    var lines=[
+      {label:'Trigger',val:a.trigger},
+      {label:'Likely Pushback',val:a.pushback},
+      {label:'First Question',val:a.question},
+      {label:'Proof Angle',val:a.proof}
+    ];
+    briefTrace.innerHTML='';
+    lines.forEach(function(l,i){
+      var div=document.createElement('div');div.className='wr-step';
+      div.innerHTML='<span style="color:var(--accent);font-weight:600">'+l.label+':</span> '+l.val;
+      briefTrace.appendChild(div);
+      setTimeout(function(){div.classList.add('show')},reduce?0:300*(i+1));
+    });
+    if(!reduce){briefTrace.querySelector('.wr-step').classList.add('show')}
+  }
+  briefTargetBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      briefTargetBtns.forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');renderBrief(parseInt(b.getAttribute('data-t')));
+    });
+  });
+  renderBrief(0);
+
+  /* ── Tab 5: Enterprise Deal Room ── */
+  var dealData=[
+    {name:'Global SI \u00b7 Oracle Practice',cat:'si',wedges:['Factory UAT','Read-Only Safety','Regulatory Review'],buyer:'VP of Delivery',signal:'Expanding cloud migration practice, 3 open Oracle Cloud ERP projects.',positioning:'Position as the testing layer that removes go-live risk from ERP migrations.',question:'What is your current UAT failure rate on migration projects, and who owns the sign-off?'},
+    {name:'Tier-2 Systems Integrator',cat:'si',wedges:['Consultant Sign-Off','Sandbox Testing','Governance Rail'],buyer:'Practice Director',signal:'Lost 2 deals to competitors on delivery speed.',positioning:'Faster delivery with automated pre-prod validation. Consultants sign off on sandbox results, not manual test logs.',question:'How long does your current consultant sign-off process take, and where are the bottlenecks?'},
+    {name:'GCC Industrial Conglomerate',cat:'enterprise',wedges:['Read-Only Start','Dry Run','Isolated Sandbox'],buyer:'CTO Office',signal:'Board mandate to reduce ERP migration risk by Q2.',positioning:'Start read-only, graduate to dry runs, never touch production until sandbox passes. Zero-risk adoption path.',question:'What is the current risk framework your board uses to evaluate migration tooling?'},
+    {name:'European Pharma Enterprise',cat:'enterprise',wedges:['Factory UAT','Regulatory Review','Compliance Layer'],buyer:'Head of IT',signal:'Regulatory audit flagged manual testing gaps.',positioning:'Automated UAT that generates audit-ready reports. Compliance layer maps test results to regulatory requirements.',question:'Which specific audit findings are you trying to remediate, and what is the deadline?'},
+    {name:'Regional Real Estate Group',cat:'regional',wedges:['E-Invoicing Mandate','Localization Layer','Data Residency'],buyer:'CFO',signal:'New e-invoicing regulation effective Q1 2027.',positioning:'Localization layer handles e-invoicing format requirements. Data residency built in, no cross-border data movement.',question:'Have you mapped which of your current invoicing workflows need to change for the new mandate?'},
+    {name:'Multi-Entity Manufacturing Group',cat:'regional',wedges:['Localization Layer','Regulatory Review','Sandbox Testing'],buyer:'VP of Finance',signal:'Expanding into new region, needs local compliance.',positioning:'Regional compliance built into the platform. Sandbox tests against local regulatory rules before go-live.',question:'Which regulatory requirements in the new region are you least confident about handling with your current stack?'},
+    {name:'Mid-Market Logistics Enterprise',cat:'enterprise',wedges:['Governance Rail','Read-Only Safety','Consultant Sign-Off'],buyer:'Director of Engineering',signal:'3 failed migration attempts in 18 months.',positioning:'Governance rail prevents the mistakes that caused previous failures. Each stage has explicit pass/fail criteria.',question:'What specifically went wrong in the previous migration attempts, and at which stage?'}
+  ];
+  var dealQueue=document.getElementById('dealQueue');
+  var dealDossier=document.getElementById('dealDossier');
+  var dealFilters=document.querySelectorAll('#dealFilters .wr-pill');
+  function renderDealQueue(filter){
+    dealQueue.innerHTML='';
+    dealData.forEach(function(d,i){
+      if(filter!=='all'&&d.cat!==filter)return;
+      var b=document.createElement('button');b.className='wr-queue-btn';b.textContent=d.name;b.setAttribute('data-idx',i);
+      b.addEventListener('click',function(){
+        dealQueue.querySelectorAll('.wr-queue-btn').forEach(function(x){x.classList.remove('active')});
+        b.classList.add('active');showDossier(i);
+      });
+      dealQueue.appendChild(b);
+    });
+  }
+  function showDossier(idx){
+    var d=dealData[idx];
+    var wedgeHtml='';
+    d.wedges.forEach(function(w,wi){
+      wedgeHtml+='<button class="wr-wedge-tab'+(wi===0?' active':'')+'" data-wi="'+wi+'">'+w+'</button>';
+    });
+    var positionings=[d.positioning,
+      'Governance and safety layer ensures compliance at every stage of the engagement.',
+      'Regulatory alignment built into the testing framework from day one.'
+    ];
+    dealDossier.innerHTML=
+      '<h4>'+d.name+'</h4>'+
+      '<div class="wr-wedge-tabs" id="dossierWedges">'+wedgeHtml+'</div>'+
+      '<div class="wr-dblock"><b>Target buyer:</b> '+d.buyer+'</div>'+
+      '<div class="wr-dblock" style="margin-top:8px"><b>Signal:</b> '+d.signal+'</div>'+
+      '<div class="wr-dblock" style="margin-top:8px" id="dossierPos"><b>Positioning wedge:</b> '+d.positioning+'</div>'+
+      '<div class="wr-dblock" style="margin-top:8px"><b>First-call question:</b> '+d.question+'</div>';
+    var wedgeTabs=dealDossier.querySelectorAll('.wr-wedge-tab');
+    wedgeTabs.forEach(function(wt){
+      wt.addEventListener('click',function(){
+        wedgeTabs.forEach(function(x){x.classList.remove('active')});
+        wt.classList.add('active');
+        var wi=parseInt(wt.getAttribute('data-wi'));
+        document.getElementById('dossierPos').innerHTML='<b>Positioning wedge ('+d.wedges[wi]+'):</b> '+(positionings[wi]||d.positioning);
+      });
+    });
+  }
+  renderDealQueue('all');
+  showDossier(0);
+  if(dealQueue.querySelector('.wr-queue-btn'))dealQueue.querySelector('.wr-queue-btn').classList.add('active');
+  dealFilters.forEach(function(f){
+    f.addEventListener('click',function(){
+      dealFilters.forEach(function(x){x.classList.remove('active')});
+      f.classList.add('active');
+      renderDealQueue(f.getAttribute('data-filter'));
+    });
+  });
+
 })();
 </script>
 </body>
