@@ -804,7 +804,7 @@ footer.end .c a+a{color:var(--muted)}
       f.classList.add('active');
       renderDealQueue(f.getAttribute('data-filter'));
       var firstBtn=dealQueue.querySelector('.wr-queue-btn');
-      if(firstBtn){firstBtn.classList.add('active');showDossier(Array.prototype.indexOf.call(dealQueue.querySelectorAll('.wr-queue-btn'),firstBtn));}
+      if(firstBtn){firstBtn.classList.add('active');showDossier(parseInt(firstBtn.getAttribute('data-idx')));}
     });
   });
 
