@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chirag Lodhi — Founder's Office &amp; GTM Generalist</title>
-<meta name="description" content="Founder's Office &amp; GTM generalist. Three audits of public AI startups, checked Dec 14–15, 2026, and two sandbox prototypes. Based in Indore, ready to relocate to Bengaluru.">
+<meta name="description" content="Founder's Office &amp; GTM generalist. Pricing audits, buyer-path teardowns, signal-based ABM, competitive pre-call briefs, and n8n workflow prototypes. Based in Indore, relocating to Bengaluru.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chiraglodhi.github.io/">
 <meta property="og:title" content="Chirag Lodhi — Founder's Office &amp; GTM Generalist">
-<meta property="og:description" content="I find where AI startups lose buyers, then write the fix. Three public audits and two sandbox prototypes.">
+<meta property="og:description" content="I turn unowned founder bottlenecks into working systems. Pricing audits, buyer-path teardowns, ABM ops, and n8n prototypes.">
 <meta property="og:image" content="https://chiraglodhi.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chirag Lodhi — Founder's Office &amp; GTM Generalist">
-<meta name="twitter:description" content="I find where AI startups lose buyers, then write the fix.">
+<meta name="twitter:description" content="I turn unowned founder bottlenecks into working systems. Pricing audits, ABM ops, and n8n prototypes.">
 <meta name="twitter:image" content="https://chiraglodhi.github.io/og.png">
 <script>try{var t=localStorage.getItem('cl-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}else{document.documentElement.setAttribute('data-theme','dark')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,20 +122,14 @@ nav.links a.l:hover{color:var(--teal)}
 .note{margin:28px 0 0;font-size:14px;color:var(--muted)}
 .note a{text-decoration:underline;text-underline-offset:3px}
 
-/* featured */
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;padding:clamp(24px,5vw,56px);border-radius:32px;background:var(--panel);border:1px solid var(--line)}
-.feat h2{font-size:clamp(36px,4.8vw,58px);line-height:1.06;margin-top:16px}
-.feat h2 em{color:var(--accent)}
-.seg{display:inline-flex;gap:6px;margin-top:28px;padding:6px;border-radius:999px;border:1px solid var(--line2)}
-.seg button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14px;font-weight:600}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.list{display:flex;flex-direction:column;gap:12px}
-.item{display:flex;gap:18px;padding:22px 24px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
-.item .n{font-family:var(--mono);font-size:13px;letter-spacing:.1em;padding-top:4px}
-.item .t{font-size:18px;font-weight:600;line-height:1.35}
-.item .d{margin-top:4px;font-size:15px;color:var(--muted)}
-.list.leak .n{color:var(--leak)}
-.list.fix .n{color:var(--accent)}
+/* work index */
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-top:36px}
+.work-card{display:flex;flex-direction:column;gap:10px;padding:28px 26px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.work-card .mono.muted{font-size:12px;letter-spacing:.1em}
+.work-card h3{font-size:clamp(20px,2.4vw,24px);line-height:1.2;margin:0}
+.work-card p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.55}
+.work-card .lane-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lane-tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--accent)}
 
 /* about + week one */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
@@ -175,7 +169,7 @@ footer.end .c a+a{color:var(--muted)}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:40px;padding-top:32px}
   .route{transform:none}
-  .feat,.two{grid-template-columns:1fr;gap:36px}
+  .two{grid-template-columns:1fr;gap:36px}
 }
 @media (max-width:480px){
   footer.end .cta{flex-direction:column;align-items:flex-start;gap:20px}
@@ -186,7 +180,8 @@ footer.end .c a+a{color:var(--muted)}
   .hero .eyebrow::before{width:24px}
   .brand{font-size:26px}
   .card,.proto{padding:24px}
-  .item{padding:18px}
+  .work-card{padding:22px 20px}
+  .work-grid{grid-template-columns:1fr}
   .meters i{height:26px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -206,6 +201,7 @@ footer.end .c a+a{color:var(--muted)}
 <header class="top">
   <a class="brand" href="#top">Chirag Lodhi</a>
   <nav class="links" aria-label="Primary">
+    <a class="l" href="#work">Work</a>
     <a class="l" href="#audits">Audits</a>
     <a class="l" href="#about">About</a>
     <a class="l" href="#prototypes">Prototypes</a>
@@ -217,26 +213,70 @@ footer.end .c a+a{color:var(--muted)}
 <main id="main">
 <section class="hero" id="top">
   <div>
-    <div class="mono eyebrow" title="yes, I had to Google what GTM meant once too">Founder's Office &amp; GTM generalist</div>
-    <h1>I find where AI startups <em>lose buyers</em>, then write the fix.</h1>
-    <p class="sub">I walked their sign-up flow, found where buyers drop, and wrote the fix. All public.</p>
+    <div class="mono eyebrow">Founder's Office &amp; GTM generalist</div>
+    <h1>I turn unowned founder bottlenecks <em>into working systems.</em></h1>
+    <p class="sub">Pricing audits, buyer-path teardowns, outbound signal research, competitive call prep, and n8n prototypes.</p>
     <div class="ctas">
-      <a class="btn solid" href="#audits">Read the audits</a>
+      <a class="btn solid" href="#work">See the work</a>
       <a class="btn line" href="mailto:chiraglodhi13@gmail.com">chiraglodhi13@gmail.com</a>
     </div>
-    <div class="strip mono"><span>3 audits</span><span>·</span><span>2 prototypes</span><span>·</span><span>0 stock photos of handshakes</span></div>
-    <div class="ticker"><span>currently:</span> in Indore. <span>soon:</span> Bengaluru. <span>eventually:</span> wherever the Series A is.</div>
   </div>
-  <aside class="route" aria-label="Audit 01 route check" title="this is the part where most portfolios would have a testimonial from their mom">
-    <div class="mono muted">Route check · Audit 01 · Dec 14, 2026</div>
+  <aside class="route" aria-label="Ship log">
+    <div class="mono muted">Ship log</div>
     <div class="rows">
-      <div class="r"><span>/pricing</span><span class="pill">404</span></div>
-      <div class="r"><span>/docs</span><span class="pill">404</span></div>
-      <div class="r"><span>/security</span><span class="pill">404</span></div>
+      <div class="r"><span>Private builds</span><span>5</span></div>
+      <div class="r"><span>Audits &amp; teardowns</span><span>4</span></div>
+      <div class="r"><span>Open-source prototypes</span><span>2</span></div>
     </div>
-    <div class="peers" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="no"></i></div>
-    <div style="font-size:14px;color:var(--muted)">4 of 5 peers publish rates and let buyers start without a call. This one doesn't.</div>
+    <div style="margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px"><span>Updated Dec 2026</span><span>·</span><span>Indore → Bengaluru</span></div>
   </aside>
+</section>
+
+<section class="sec" id="work">
+  <div class="sechead rv">
+    <div>
+      <div class="mono eyebrow">Operational builds</div>
+      <h2>Five private builds, <em>all walkthrough on request.</em></h2>
+    </div>
+    <p class="muted" style="margin:0;max-width:380px;font-size:15px">Company names are held back. Each build was scoped, researched and shipped independently.</p>
+  </div>
+
+  <div class="work-grid">
+    <article class="work-card rv">
+      <div class="lane-tag">Telephony &amp; ABM</div>
+      <h3>AI Telephony Compliance &amp; Trigger-Based ABM</h3>
+      <p>Telephony triage webhook simulator across 4 compliance scenarios + 6-account trigger-based ABM ledger.</p>
+      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
+    </article>
+
+    <article class="work-card rv">
+      <div class="lane-tag">Signals &amp; Teardown</div>
+      <h3>Buying-Signal Ledger &amp; Product Teardown</h3>
+      <p>7-account buying-signal ledger, lead-routing workflow spec, and a teardown of 5 product UI leaks.</p>
+      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
+    </article>
+
+    <article class="work-card rv">
+      <div class="lane-tag">Pipeline &amp; Activation</div>
+      <h3>Warm Outbound Pipeline &amp; Onboarding Fix</h3>
+      <p>6-founder warm outbound pipeline, LinkedIn onboarding drop-off fix spec, and 3 zero-ad growth loops.</p>
+      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
+    </article>
+
+    <article class="work-card rv">
+      <div class="lane-tag">Competitive Intel</div>
+      <h3>Pre-Call Briefs &amp; Objection Playbooks</h3>
+      <p>21 pre-call briefs across 7 target accounts + 3 competitive objection playbooks.</p>
+      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
+    </article>
+
+    <article class="work-card rv">
+      <div class="lane-tag">Enterprise &amp; Regulatory</div>
+      <h3>ERP Migration Thesis &amp; SI Deal Room</h3>
+      <p>ERP migration regulatory thesis, 7-account deal room, and SI partner objection handling.</p>
+      <div class="mono muted" style="font-size:13px">Walkthrough on request.</div>
+    </article>
+  </div>
 </section>
 
 <section class="sec" id="audits">
@@ -245,7 +285,7 @@ footer.end .c a+a{color:var(--muted)}
       <div class="mono eyebrow">The ledger</div>
       <h2>Three leaks, three companies, <em>all public.</em></h2>
     </div>
-    <p class="muted" style="margin:0;max-width:340px;font-size:15px">Company names are held back. Every number comes from the live public pages, checked Dec 14, 2026.</p>
+    <p class="muted" style="margin:0;max-width:340px;font-size:15px">Company names are held back. Every number comes from the live public pages.</p>
   </div>
 
   <div class="cards">
@@ -256,7 +296,7 @@ footer.end .c a+a{color:var(--muted)}
       <div class="chips"><span class="chip">ISO 27001</span><span class="chip">SOC 2 Type II</span><span class="chip">HIPAA</span></div>
       <ul class="pts"><li>Every call to action routes to the founder's calendar.</li><li>4 of 5 peers publish rates and let buyers start without a call.</li></ul>
       <div class="fix"><b>The fix</b>A one-page Security Brief, a starting-price anchor with a downloadable sample eval report, and a one-page Integrations Quickstart.</div>
-      <div class="meta mono"><span>Checked Dec 14 · memo Dec 15</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2001%20(Voice%20AI)">Request Unredacted PDF</a></div>
+      <div class="meta mono"><span>Snapshot · Dec 2026</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2001%20(Voice%20AI)">Request Unredacted PDF</a></div>
     </article>
 
     <article class="card alt rv">
@@ -267,7 +307,7 @@ footer.end .c a+a{color:var(--muted)}
       <div class="legend mono"><span>11 usage</span><span>5 add-ons</span></div>
       <ul class="pts"><li>Upgrading does not migrate managed OAuth connections to custom OAuth.</li><li>Hosted MCP skips SDK execution hooks, and Firewall checks are marked “Coming soon”.</li></ul>
       <div class="fix"><b>The fix</b>A 3-input Bill Estimator with a routing note on the disabled paid card, a Managed-to-Custom OAuth migration runbook, and a Hosted MCP vs SDK governance matrix.</div>
-      <div class="meta mono"><span>Checked Dec 14 · memo Dec 15</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2002%20(Agent%20tooling)">Request Unredacted PDF</a></div>
+      <div class="meta mono"><span>Snapshot · Dec 2026</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2002%20(Agent%20tooling)">Request Unredacted PDF</a></div>
     </article>
 
     <article class="card rv">
@@ -278,25 +318,10 @@ footer.end .c a+a{color:var(--muted)}
       <div class="blabels"><span>$69/mo peer</span><span>$499/mo Pro</span></div>
       <p style="margin:14px 0 0;font-size:14px">$0 Free (100K events/mo) jumps to $499/mo Pro (5M events/mo). Nothing in between.</p>
       <div class="fix"><b>The fix</b>A visible Startup Program on /pricing, an optional $99–$149/mo Builder tier with capped evals and BYOK judge models, metered overage above 5M events, and earlier upgrade prompts at 80% of the Free cap or 48h before a trial ends.</div>
-      <div class="meta mono"><span>Checked Dec 14 · memo Dec 15</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2003%20(Observability)">Request Unredacted PDF</a></div>
+      <div class="meta mono"><span>Snapshot · Dec 2026</span><a href="mailto:chiraglodhi13@gmail.com?subject=Unredacted%20PDF%20-%20Audit%2003%20(Observability)">Request Unredacted PDF</a></div>
     </article>
   </div>
-  <p class="note">Plus 1 additional Voice AI pricing-copy &amp; BYOK audit (Dec 15, 2026) <a href="mailto:chiraglodhi13@gmail.com?subject=Additional%20audit%20-%20Voice%20AI%20pricing-copy%20and%20BYOK">available on request</a>.</p>
-</section>
-
-<section class="sec">
-  <div class="feat rv">
-    <div>
-      <div class="mono eyebrow" style="font-size:15px">Featured audit · Audit 01</div>
-      <h2>Three pages every voice-AI buyer checks first <em>all returned 404.</em></h2>
-      <p class="muted" style="margin:22px 0 0;max-width:440px;font-size:16px">Flip the switch to see what I'd put in their place.</p>
-      <div class="seg" role="group" aria-label="Show the leak or the fix">
-        <button type="button" id="bleak" aria-pressed="true">The leak</button>
-        <button type="button" id="bfix" aria-pressed="false">The fix</button>
-      </div>
-    </div>
-    <div class="list leak" id="list" aria-live="polite"></div>
-  </div>
+  <p class="note">Plus 1 additional Voice AI pricing-copy &amp; BYOK audit <a href="mailto:chiraglodhi13@gmail.com?subject=Additional%20audit%20-%20Voice%20AI%20pricing-copy%20and%20BYOK">available on request</a>.</p>
 </section>
 
 <section class="sec" id="about">
@@ -304,17 +329,16 @@ footer.end .c a+a{color:var(--muted)}
     <div class="about rv">
       <div class="mono eyebrow">About</div>
       <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">About <em style="color:var(--accent)">me.</em></h2>
-      <p><span title="YouTube University, class of 2024">I'm Chirag, a Founder's Office and GTM generalist</span> based in Indore, ready to relocate to Bengaluru. Around Dec 14–15, 2026 I audited three public AI startups, looking at pricing pages, docs and sign-up flows to see where a buyer gets stuck, and wrote down what I'd change.</p>
-      <p>I've also built two hardened sandbox prototypes for WhatsApp follow-up with n8n, Supabase, OpenAI, Slack and the Twilio WhatsApp Sandbox. They are prototypes, not production systems.</p>
-      <p>I'm looking for a paid Founder's Office or GTM role at an early-stage AI company.</p>
+      <p>I'm Chirag, 21, based in Indore and relocating to Bengaluru. I build the operational systems that early-stage AI startups need but nobody owns yet. Everything on this page is work I scoped and shipped independently.</p>
+      <p>Five of those builds are unasked, speculative builds for live AI startups (walkthrough on request). Four are buyer-path and pricing audits. Two are open-source prototypes.</p>
     </div>
     <div class="week rv">
       <div class="mono eyebrow">Week one</div>
       <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">What I'd do in <em style="color:var(--accent)">week one.</em></h2>
       <ol>
-        <li>Walk the buyer's path from first click to first call, and list where it breaks.</li>
-        <li>Check what happens after every lead and every call, and fix what's slow or manual in n8n.</li>
-        <li>Send you one short written update each Friday: what I found, what I changed, what's next.</li>
+        <li>Walk the buyer path (onboarding, pricing, sign-up) and ship concrete fixes for the top conversion leaks.</li>
+        <li>Build trigger-based account lists, pre-call briefs, and competitive objection docs ahead of founder calls.</li>
+        <li>Ship one n8n or webhook triage workflow to kill a recurring manual step in the pipeline.</li>
       </ol>
     </div>
   </div>
@@ -322,23 +346,21 @@ footer.end .c a+a{color:var(--muted)}
 
 <section class="sec" id="prototypes">
   <div class="rv">
-    <div class="mono eyebrow" title="built these instead of sleeping">Prototypes</div>
-    <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">Sandbox prototypes, <em style="color:var(--accent)">both open source.</em></h2>
+    <div class="mono eyebrow">Prototypes</div>
+    <h2 style="font-size:clamp(40px,5.4vw,60px);line-height:1.04;margin-top:14px">Open-source prototypes, <em style="color:var(--accent)">both on GitHub.</em></h2>
+    <p class="muted" style="margin:12px 0 0;font-size:15px">Sandbox scope: built to prove the architecture, not deployed to production.</p>
   </div>
   <div class="cards">
-    <!-- Add screenshot / demo video for each prototype here when ready -->
     <a class="proto rv" href="https://github.com/chiraglodhi/bolna-whatsapp-reply-loop">
       <div class="mono muted">Prototype 01</div>
       <h3>Post-Call Voice AI Reply Loop</h3>
       <div class="stack">n8n Cloud · Supabase (Postgres) · OpenAI (gpt-4o-mini) · Slack · Twilio WhatsApp Sandbox</div>
-      <span class="tag">Hardened sandbox prototype · not production</span>
       <div class="go">View repository →</div>
     </a>
     <a class="proto rv" href="https://github.com/chiraglodhi/whatsapp-lead-followup-n8n">
       <div class="mono muted">Prototype 02</div>
       <h3>Bilingual Real Estate Lead Follow-Up</h3>
       <div class="stack">n8n Cloud · Supabase (Postgres) · OpenAI (gpt-4o-mini) · Slack · Twilio WhatsApp Sandbox</div>
-      <span class="tag">Hardened sandbox prototype · not production</span>
       <div class="go">View repository →</div>
     </a>
   </div>
@@ -350,7 +372,7 @@ footer.end .c a+a{color:var(--muted)}
   <img class="me" src="portrait.jpg" width="176" height="220" alt="Chirag Lodhi" loading="lazy">
   <div class="cta-text">
   <h2><em>Let's talk.</em></h2>
-  <p class="cta-sub">I've done three. The fourth one could be yours.</p>
+  <p class="cta-sub">Looking for a paid Founder's Office or Founding GTM seat at an early-stage AI startup in Bengaluru. Relocating from Indore.</p>
   </div>
   </div>
   <div class="c">
@@ -373,31 +395,6 @@ footer.end .c a+a{color:var(--muted)}
     root.setAttribute('data-theme',next);label();
     try{localStorage.setItem('cl-theme',next)}catch(e){}
   });
-
-  var data={
-    leak:[
-      ['01','/pricing, /docs and /security return 404','A buyer can\u2019t find a price, an integration guide or a security answer.'],
-      ['02','Compliance reads \u201Cworking toward\u201D','ISO 27001, SOC 2 Type II and HIPAA are all listed as in progress.'],
-      ['03','Every call to action routes to the founder\u2019s calendar','4 of 5 peers publish rates and let buyers start without a call.']
-    ],
-    fix:[
-      ['01','A one-page Security Brief','Answers the compliance question with a document, not a call.'],
-      ['02','A starting-price anchor and a downloadable sample eval report','Gives a buyer a number and proof before anyone books time.'],
-      ['03','A one-page Integrations Quickstart','Gives a technical buyer the first thing they need while docs are missing.']
-    ]
-  };
-  var list=document.getElementById('list'),bl=document.getElementById('bleak'),bf=document.getElementById('bfix');
-  function show(mode){
-    list.className='list '+mode;
-    list.innerHTML=data[mode].map(function(r){
-      return '<div class="item"><div class="n">'+r[0]+'</div><div><div class="t">'+r[1]+'</div><div class="d">'+r[2]+'</div></div></div>';
-    }).join('');
-    bl.setAttribute('aria-pressed',mode==='leak');
-    bf.setAttribute('aria-pressed',mode==='fix');
-  }
-  bl.addEventListener('click',function(){show('leak')});
-  bf.addEventListener('click',function(){show('fix')});
-  show('leak');
 
   var els=document.querySelectorAll('.rv');
   if(!reduce&&'IntersectionObserver' in window){
