@@ -46,6 +46,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .glow{position:absolute;top:-160px;right:-160px;width:min(900px,120vw);height:min(900px,120vw);border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
 .wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .mono{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.lane-tag{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .eyebrow{font-size:14px}
 .hero .eyebrow{font-size:16px;display:flex;align-items:center;gap:14px}
 .hero .eyebrow::before{content:"";width:36px;height:2px;background:var(--accent);flex:none}
@@ -566,7 +567,7 @@ footer.end .c a+a{color:var(--muted)}
   var ctaSubjects=[
     'Walkthrough%20request%20-%20Regulatory%20Triage',
     'Walkthrough%20request%20-%20Signal%20Router',
-    'Walkthrough%20request%20-%20Pipeline%20DMs',
+    'Walkthrough%20request%20-%20Outbound%20Plays',
     'Walkthrough%20request%20-%20Objection%20Briefs',
     'Walkthrough%20request%20-%20Deal%20Room'
   ];
@@ -596,8 +597,8 @@ footer.end .c a+a{color:var(--muted)}
   /* ── Tab 1: Regulatory Triage Simulator ── */
   var triageData=[
     {sev:'crit',sevLabel:'CRITICAL',decision:'Halt campaign. 1,200 numbers hit without DND scrubbing in the last 24 hours.',reason:'TRAI mandates scrubbing against the NCPR (National Customer Preference Register) before every outbound batch. Unscrubbed calls to DND-registered numbers carry per-call penalties up to \u20B92,500 under TRAI regulations.',email:'Subject: TRAI DND scrubbing failure - immediate campaign halt\n\nSeverity: CRITICAL\nAction: Freeze all outbound campaigns using the affected list immediately.\nNext: Re-scrub full target list against latest NCPR dump. Compliance to file incident report within 24h.'},
-    {sev:'high',sevLabel:'HIGH',decision:'Quarantine dialer queue. Calls placed outside RBI-permitted 9 AM \u2013 7 PM window.',reason:'RBI Fair Practices Code restricts customer-facing calls to 9:00\u201319:00 IST. The flagged batch triggered at 20:14 IST, violating the calling-window policy for 340 numbers.',email:'Subject: RBI calling-window breach - dialer queue quarantined\n\nSeverity: HIGH\nAction: Pull all call records from the 19:01\u201320:30 IST window. Notify compliance.\nNext: Adjust dialer scheduler hard-stop to 18:45 IST with 15-min buffer.'},
-    {sev:'med',sevLabel:'MEDIUM',decision:'Flag consent gap. 3-hour recording pipeline outage means no stored consent proof for that window.',reason:'TRAI and RBI require verifiable call recordings for consent audit trails. A 3-hour storage gap leaves 87 calls without evidence. No complaints yet, but any dispute in that window is indefensible.',email:'Subject: Recording consent gap - storage pipeline review required\n\nSeverity: MEDIUM\nAction: Engineering to inspect recording pipeline for the 11:00\u201314:00 IST window.\nNext: Backfill from hot-spare if available; document gap in compliance log for next audit.'},
+    {sev:'high',sevLabel:'HIGH',decision:'Quarantine dialer queue. Calls placed outside RBI-permitted 8 AM \u2013 7 PM window.',reason:'RBI Fair Practices Code restricts customer-facing calls to 08:00\u201319:00 IST. The flagged batch triggered at 20:14 IST, violating the calling-window policy for 340 numbers.',email:'Subject: RBI calling-window breach - dialer queue quarantined\n\nSeverity: HIGH\nAction: Pull all call records from the 19:01\u201320:30 IST window. Notify compliance.\nNext: Adjust dialer scheduler hard-stop to 18:45 IST with 15-min buffer.'},
+    {sev:'med',sevLabel:'MEDIUM',decision:'Flag consent gap. 3-hour recording pipeline outage means no stored consent proof for that window.',reason:'TRAI and RBI require verifiable call recordings for consent audit trails. A 3-hour storage gap leaves 87 calls without evidence. RBI mandates a minimum 6-month retention period for call recordings. No complaints yet, but any dispute in that window is indefensible.',email:'Subject: Recording consent gap - storage pipeline review required\n\nSeverity: MEDIUM\nAction: Engineering to inspect recording pipeline for the 11:00\u201314:00 IST window.\nNext: Backfill from hot-spare if available; document gap in compliance log for next audit.'},
     {sev:'low',sevLabel:'LOW',decision:'Log for quarterly review. Calls routed through an approved corridor but logging was incomplete.',reason:'Outbound calls used an approved TRAI-licensed corridor. No violation, but 12 calls lacked proper corridor-ID tagging in the CDR logs, which auditors flag as an observation.',email:'Subject: Approved corridor - incomplete CDR logging noted\n\nSeverity: LOW\nAction: No immediate action. Tag gap logged for quarterly compliance review.\nNext: Confirm corridor license is current; patch CDR tagging rule in dialer config.'}
   ];
   var triagePills=document.querySelectorAll('#triagePills .wr-pill');
@@ -712,7 +713,7 @@ footer.end .c a+a{color:var(--muted)}
   var briefAccounts=[
     {name:'Series A Support AI',trigger:'Post-funding hiring spree, support ticket volume 3x in 90 days.',pushback:'We already have Zendesk + macros.',question:'What percentage of tickets are repetitive enough that a macro handles them end-to-end today?',proof:'Build a 15-min ticket-triage audit showing macro coverage gaps vs. AI deflection potential.'},
     {name:'Enterprise DevTools',trigger:'Platform team halved; internal developer portal backlog growing.',pushback:'We need a full-time hire, not a tool.',question:'How many developer requests are stuck waiting for platform team bandwidth right now?',proof:'Map the top 5 blocked requests and show which ones a self-serve portal layer resolves without headcount.'},
-    {name:'BFSI Voice Agent',trigger:'RBI calling-window fines hit the P&L; compliance team is 2 people.',pushback:'Voice AI is not compliant enough for banking.',question:'How many DND-scrubbing misses did your dialer log in the last quarter?',proof:'Pull their TRAI DND miss rate from public NCPR data, show penalty math, demo a compliant routing rule.'},
+    {name:'BFSI Voice Agent',trigger:'RBI calling-window fines hit the P&L; compliance team is 2 people.',pushback:'Voice AI is not compliant enough for banking.',question:'How many DND-scrubbing misses did your dialer log in the last quarter?',proof:'Audit their dialer scrubbing and calling-window controls against TRAI TCCCPR and RBI 8 AM\u20137 PM rules, then demo a compliant webhook triage rule.'},
     {name:'Mid-Market SaaS',trigger:'PLG motion stalling at activation; onboarding drop-off at 60%.',pushback:'We just need better docs.',question:'At which onboarding step does the biggest drop-off happen, and have you tested in-app guidance there?',proof:'Record a 5-min walkthrough of their onboarding flow, annotate the 3 highest-friction screens.'}
   ];
   var briefTargetBtns=document.querySelectorAll('#briefTargets .wr-chip-sel');
@@ -802,6 +803,8 @@ footer.end .c a+a{color:var(--muted)}
       dealFilters.forEach(function(x){x.classList.remove('active')});
       f.classList.add('active');
       renderDealQueue(f.getAttribute('data-filter'));
+      var firstBtn=dealQueue.querySelector('.wr-queue-btn');
+      if(firstBtn){firstBtn.classList.add('active');showDossier(Array.prototype.indexOf.call(dealQueue.querySelectorAll('.wr-queue-btn'),firstBtn));}
     });
   });
 
