@@ -202,6 +202,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
 @media (max-width: 680px) {
   .diff-row { grid-template-columns: 1fr; }
   .diff-cell.before { border-right: none; border-bottom: 1px solid var(--border); }
+  .source-grid { grid-template-columns: 1fr; }
 }
 
 /* MODE: current-only / proposed-only */
@@ -225,7 +226,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
 .ch-pill.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 
 .source-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  display: grid; grid-template-columns: repeat(2, 1fr);
   gap: 20px; margin-bottom: 56px;
 }
 .source-card {
